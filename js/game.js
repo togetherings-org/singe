@@ -419,7 +419,7 @@
 
   /* =====================================================================
      1. SAVING AND SCORES: Edugame Kit's save helper (edugame.js)
-        SINGE is a "Scored Game" made with Edugame Kit (github.com/togetherings/edugame-kit). The helper
+        SINGE is a "Scored Game" made with Edugame Kit (github.com/togetherings-org/edugame-kit). The helper
         finds out where the game runs (Kolibri, Moodle and other SCORM systems, RACHEL, Kiwix, a web page...) and saves
         there. This file only does three things with it:
           EduGame.ready()    -> what was saved before (each board's best result)

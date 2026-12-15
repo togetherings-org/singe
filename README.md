@@ -2,9 +2,9 @@
 
 Singe stands for Studies in Geography (it was called SINGE until version 0.7.1).
 
-**[Play it](https://togetherings.github.io/singe/)** · [Download Singe Maps](https://github.com/togetherings/singe/releases/latest)
+**[Play it](https://faya.togetherings.org/singe/)** · [Download Singe Maps](https://github.com/togetherings-org/singe/releases/latest)
 
-A map game where you click the correct location of countries, capitals, and flags. It is plain HTML, CSS, and JavaScript (the globe maps use two small parts of D3, in `js/vendor/`), works offline, and is built to run inside the [Kolibri](https://learningequality.org/kolibri/) Offline Learning Platform as an HTML5 app. It is a *Scored Game* made with [Edugame Kit](https://github.com/togetherings/edugame-kit), so its scoreboards show on [Edugame Hub](https://github.com/togetherings/edugame-hub). Scores are saved through SCORM 1.2 in Kolibri (and in the browser when played elsewhere).
+A map game where you click the correct location of countries, capitals, and flags. It is plain HTML, CSS, and JavaScript (the globe maps use two small parts of D3, in `js/vendor/`), works offline, and is built to run inside the [Kolibri](https://learningequality.org/kolibri/) Offline Learning Platform as an HTML5 app. It is a *Scored Game* made with [Edugame Kit](https://github.com/togetherings-org/edugame-kit), so its scoreboards show on [Edugame Hub](https://github.com/togetherings-org/edugame-hub). Scores are saved through SCORM 1.2 in Kolibri (and in the browser when played elsewhere).
 
 **Maps:** Sierra Leone (18 districts, including the new Bandajuma and Kpanguima; the coast, rivers, and lakes; and the land and mountains), United States, British Isles (the UK's four nations, Ireland, the Crown Dependencies, Cornwall, the Isle of Wight, and Scotland's three island groups), France (18 regions, the overseas ones in boxes), Japan, Korea, and Taiwan (the six countries, with flags; 26 regions, the traditional ones of Japan and Korea, with Taiwan, Okinawa Island, and the Korean areas of China; their biggest cities; names in their own scripts too), the Guianas (Guayana, Guyana, Suriname, French Guiana, and Amapá: their capitals, flags, and main official languages), Africa (seven maps: the African Union's five regions, the whole continent, and every country and territory), Asia (seven maps: North and Central, East, Southeast, South, and West Asia, the whole continent, and every country and territory), Europe (eight maps: Northern, Western, Central, Southern, Southeast, and Eastern Europe, the whole continent, and every country and territory), Oceania (five maps), North America (six maps), South America (five maps), World: the countries (UN members only, every country, territory, and island, or only the places that aren't UN countries), and Physical world, on a globe that turns: the continents, the tectonic plates, the oceans, the seas and coasts (straits, canals, islands, reefs, peninsulas, and capes), the rivers and lakes, the mountains and landforms, the deserts, forests, and biomes, and the lines on the globe.
 **Modes:** Learn, Regions, Capitals, Flags (each can be turned on or off per map).
@@ -13,14 +13,14 @@ A map game where you click the correct location of countries, capitals, and flag
 **Current version: 0.6.0** (see [CHANGELOG.md](CHANGELOG.md)).
 
 ## Live preview
-**[▶ Play Singe Maps in your browser: togetherings.github.io/singe](https://togetherings.github.io/singe/)**
+**[▶ Play Singe Maps in your browser: faya.togetherings.org/singe](https://faya.togetherings.org/singe/)**
 
 The site is built from the current `main` branch by Edugame Kit (`edugame pages`). It opens on a menu of the sets of maps (the kit's menu page: `menu.html` and `menu/`), in English or French, and each set has its own address (`/en/france/`, `/fr/world/`). A set gets a tick on the menu once a round in it counts. Scores there are saved in your own browser only, shared by every page of the site. Updates to `main` appear within a few minutes.
 
 *(Maintainers: under Settings → Pages, set Source to "GitHub Actions"; the `GitHub Pages` workflow publishes the site.)*
 
 ## Play locally
-Install [Edugame Kit](https://github.com/togetherings/edugame-kit) (`pip install git+https://github.com/togetherings/edugame-kit.git`), then run `edugame preview .` in this folder (`--package world` for the World maps). The kit makes the files the page needs.
+Install [Edugame Kit](https://github.com/togetherings-org/edugame-kit) (`pip install git+https://github.com/togetherings-org/edugame-kit.git`), then run `edugame preview .` in this folder (`--package world` for the World maps). The kit makes the files the page needs.
 
 ## Use in Kolibri
 Singe Maps comes in separate zipped packages of maps. Download them from the [Releases](../../releases) page and upload the ones you want to a channel in Kolibri Studio as HTML5 apps (see Edugame Hub's docs). A release has `singe-all-languages-<version>.zip` with every package's zip, `singe-en-<version>.zip` and `singe-fr-<version>.zip` with each package in one language only, and `singe-standalone-<version>.zip`, the website to use on a computer without the internet (unzip it and open `index.html`). The package zips are:
@@ -64,7 +64,7 @@ Every pull request and every change to `main` builds the zips too: they're in th
 The `Build` workflow calls Edugame Kit's own (`game.yml`, at a kit release like `@v0.6.2`) on every pull request and every change to `main`: `edugame check`, a zip per package, `tests/e2e_browser.py` (each package in a browser, in English and French, then the website: its menu, a counted round ticking its set, and the menu in French), **Real Kolibri**: each package's zip in a throwaway Kolibri, played with `tests/kolibri_play.py` (a Capitals round of the package's first map), checking that the result is saved, comes back, and that a damaged save isn't written over, split between four jobs that run at the same time, and **Games page**: the first package on the Edugame Hub games page with the same play steps. A pull request that changes only some packages' maps plays only those in Kolibri, and one that changes only documents (`*.md`, `docs/`) skips the slow checks. When the kit has a new release, Dependabot opens a pull request moving it on; merge it when **Checks passed** passes, after reading the release's **What games need to do** (the kit's `docs/UPDATING.md`).
 
 To play the packages in Kolibri on your own computer: `pip install kolibri playwright && python -m playwright install chromium`, then `edugame kolibri-test .` (`--packages 1` for the first package only, `--package france` for one), or
-`edugame games-page-test .` for the games page (`pip install "edugame-hub @ git+https://github.com/togetherings/edugame-hub"`).
+`edugame games-page-test .` for the games page (`pip install "edugame-hub @ git+https://github.com/togetherings-org/edugame-hub"`).
 
 ## Documentation
 - [data/sierra_leone/](data/sierra_leone/README.md): an **unofficial** updated set of Sierra Leone boundary GeoJSON files (new districts, district capitals), free to reuse with attribution.

@@ -2,7 +2,7 @@
 
 Version 0.4.0 (see ../CHANGELOG.md). Older notes below that say v023 or v024 refer to builds made before version numbers (now 0.1.0).
 
-Singe Maps is a Scored Game made with [Edugame Kit](https://github.com/togetherings/edugame-kit). To play it from this folder, run `edugame preview .` (add `--package world` for the World maps, `--lang fr` for French only); the kit makes the files the page needs (`edugame.js`, `edugame-config.js`). Each map can offer four game modes: Learn, Regions, Capitals, and Flags (turned on or off per map).
+Singe Maps is a Scored Game made with [Edugame Kit](https://github.com/togetherings-org/edugame-kit). To play it from this folder, run `edugame preview .` (add `--package world` for the World maps, `--lang fr` for French only); the kit makes the files the page needs (`edugame.js`, `edugame-config.js`). Each map can offer four game modes: Learn, Regions, Capitals, and Flags (turned on or off per map).
 
 ## Folder layout
 Three kinds of material, each in its own place: words in `lang/`, content (the maps) in `maps/`, and settings in `config.js` and `edugame.json`.
