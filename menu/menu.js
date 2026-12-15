@@ -10,7 +10,9 @@
   order the packages come. pages.menu.groups in edugame.json can set their order, another title word, or "count": false
   for a card without "x of y done":  "groups": [{"id": "physical", "title": "menu.physical", "count": false}]
   Numbers run on through every card, in the order the menu shows the packages; "numbers": "card" in pages.menu starts
-  each card at 1 (each card a unit of lessons). "Next" follows edugame.json's order. The number keys 1-9 open the package with that number, and 0 the one numbered 10: with "numbers": "card",
+  each card at 1 (each card a unit of lessons); "numbers": "heading" makes each heading in a card a section of its
+  own (a path through a unit: Treble clef, Bass clef), numbered from 1 with its own "x of y done" by its heading, and
+  the number keys act on the section you're in. "Next" follows edugame.json's order. The number keys 1-9 open the package with that number, and 0 the one numbered 10: with "numbers": "card",
   in the card you're in (the one with the keyboard's focus, or else the one with "Next"). "number_keys": false in
   pages.menu turns them off. "mark_keys": true makes a package's mark a key too, when it's one letter or sign ("A" opens
   the package marked A, in either case; not ★, and not ? or /, the kit's list of keys). The menu's keys are in the
@@ -23,6 +25,8 @@
              a ★ in its circle (or its own "mark"), no number, and not counted in "3 of 8 done" (it can be "Next")
     wide     take a whole row (like a review after the lessons it covers)
     count    false: not counted in "3 of 8 done"
+    optional a lesson to take or leave, after its unit's (or section's) review: "Optional" by its name, not counted in
+             "3 of 8 done", and never "Next"
     mark     what shows in its circle instead of its number (a letter, a symbol): no number and no number key
     group    the card it's in (any name: see Cards above)
     heading  a heading in its card it's listed under (a word in lang/). A heading with one package gives it the whole
@@ -54,6 +58,8 @@
     return (k !== mark.toUpperCase() || /^[!-~]$/.test(mark)) ? k : null;
   }
 
+  var sections = false;                      // "numbers": "heading": each heading a section (see above)
+
   // One card: a heading, "x of y done", and its list (or lists, under headings).
   function card(title, counted) {
     var box = make("section", "eg-menu-card"), top = make("div", "eg-menu-top");
@@ -63,13 +69,25 @@
     box.appendChild(top);
     return { box: box, done: done, counted: counted, blocks: [], n: [0, 0], number: 0 };
   }
+  // A list in a card, under a heading or none. With sections ("numbers": "heading"), a heading's line has its own
+  // "x of y done", and its numbers start from 1.
   function block(c, heading) {
     var last = c.blocks[c.blocks.length - 1];
     if (last && last.heading === heading) { return last; }
-    if (heading) { c.box.appendChild(make("h3", "eg-menu-heading", t(heading))); }
+    var done = null;
+    if (heading) {
+      var h = make("h3", "eg-menu-heading");
+      h.appendChild(make("span", "eg-menu-heading-name", t(heading)));
+      if (sections && c.counted) {
+        done = make("span", "eg-menu-done");
+        h.appendChild(document.createTextNode(" "));
+        h.appendChild(done);
+      }
+      c.box.appendChild(h);
+    }
     var ul = make("ul", "eg-menu-list");
     c.box.appendChild(ul);
-    var b = { heading: heading, ul: ul, items: 0 };
+    var b = { heading: heading, ul: ul, items: 0, done: done, n: [0, 0], number: 0 };
     c.blocks.push(b);
     return b;
   }
@@ -112,11 +130,12 @@
       });
     }
     var perCard = menu.numbers === "card";
+    sections = menu.numbers === "heading";
     // "Next": the first package not done after the last one done (or else the first not done) that can be next: a
     // review, or a numbered package that's counted (in edugame.json's order)
     function canBeNext(pkg) {
       var o = (pkg.config && pkg.config.menu) || {};
-      return !pkg.done && (o.review === true || (!o.mark && !o.picture && o.count !== false));
+      return !pkg.done && o.optional !== true && (o.review === true || (!o.mark && !o.picture && o.count !== false));
     }
     var lastDone = -1, next = null;
     site.packages.forEach(function (pkg, i) { if (pkg.done) { lastDone = i; } });
@@ -132,6 +151,12 @@
         r.wide = true;
         r.count = false;
         opts = r;
+      }
+      if (opts.optional === true && opts.count !== false) {   // optional: not counted
+        var o2 = {};
+        for (var k2 in opts) { if (opts.hasOwnProperty(k2)) { o2[k2] = opts[k2]; } }
+        o2.count = false;
+        opts = o2;
       }
       return { pkg: pkg, opts: opts, card: cards.hasOwnProperty(opts.group || "") ? opts.group || "" : "", i: i };
     });
@@ -151,12 +176,17 @@
     var n = 0;
     entries.forEach(function (e) {
       var pkg = e.pkg, opts = e.opts, c = cards[e.card];
+      var bl = block(c, opts.heading || null);
       var numbered = !opts.mark && !opts.picture;
-      if (numbered) { n++; c.number++; }
-      if (opts.count !== false && c.counted) { c.n[1]++; if (pkg.done) { c.n[0]++; } }
+      if (numbered) { n++; c.number++; bl.number++; }
+      if (opts.count !== false && c.counted) {
+        c.n[1]++; bl.n[1]++;
+        if (pkg.done) { c.n[0]++; bl.n[0]++; }
+      }
+      var shown = sections ? bl.number : perCard ? c.number : n;   // the number it shows, and its key
       var b = make("button", "eg-menu-item" + (pkg.done ? " done" : "") + (opts.wide ? " wide" : ""));
       b.type = "button";
-      if (numbered) { b.setAttribute("data-number", String(perCard ? c.number : n)); }   // (its number key: 1-9, 0)
+      if (numbered) { b.setAttribute("data-number", String(shown)); }   // (its number key: 1-9, 0)
       var key = markKey(opts.mark);
       if (!numbered && key && menu.mark_keys === true) { b.setAttribute("data-key", key); }   // (its mark's key)
       var mark;
@@ -168,7 +198,7 @@
         img.src = pkg.url + opts.picture;
         mark.appendChild(img);
       } else {
-        mark = make("span", "eg-menu-mark", pkg.done ? "✓" : (opts.mark || String(perCard ? c.number : n)));
+        mark = make("span", "eg-menu-mark", pkg.done ? "✓" : (opts.mark || String(shown)));
         mark.className += " eg-symbol-ok";
       }
       mark.setAttribute("aria-hidden", "true");
@@ -181,13 +211,17 @@
         name.appendChild(document.createTextNode(" "));
         name.appendChild(make("span", "eg-menu-tag", t("kit.menu_next")));
       }
+      if (opts.optional === true) {
+        name.appendChild(document.createTextNode(" "));
+        name.appendChild(make("span", "eg-menu-tag eg-menu-optional", t("kit.menu_optional")));
+      }
       b.appendChild(mark);
       b.appendChild(text);
       b.addEventListener("click", function () { EduGame.goTo(pkg.url); });
       var li = make("li", opts.wide ? "wide" : null);
       if (opts.review) { li.setAttribute("data-review", ""); }
+      if (opts.optional === true) { li.setAttribute("data-optional", ""); }
       li.appendChild(b);
-      var bl = block(c, opts.heading || null);
       bl.ul.appendChild(li);
       bl.items++;
       addSoon(function (s) { return s.after === pkg.id; });
@@ -198,7 +232,11 @@
       if (!c.blocks.length) { return; }        // an empty card (no packages in this language)
       c.blocks.forEach(function (b) {          // a heading with one package: the whole row
         if (b.heading && b.ul.children.length === 1) { b.ul.firstChild.className = "wide"; }
+        if (b.done) { b.done.textContent = t("kit.menu_done", { n: b.n[0], total: b.n[1] }); }
       });
+      // With sections, a card whose packages all have headings shows no total of its own: each section has its own
+      var split = sections && c.blocks.every(function (b) { return b.heading; });
+      c.done.hidden = split;
       c.done.textContent = t("kit.menu_done", { n: c.n[0], total: c.n[1] });
       if (id === "") { c.done.id = "egMenuDone"; }
       holder.appendChild(c.box);
@@ -215,13 +253,15 @@
 
   // Keys: Tab and Enter as usual; the arrow keys go to the nearest package in that direction (from nowhere: to "Next"),
   // Home and End to the first and last (EduGame.arrowNav), and 1-9 and 0 (10) open the package with that number, in
-  // the card you're in with numbers per card; "number_keys": false turns them off. "mark_keys": true: a mark's key.
+  // the card you're in with numbers per card (the section you're in, with sections); "number_keys": false turns them
+  // off. "mark_keys": true: a mark's key.
   var keysMenu = (site && site.menu) || {}, numberKeys = keysMenu.number_keys !== false;
   var markKeys = keysMenu.mark_keys === true, cardKeys = keysMenu.numbers === "card";
+  var sectionKeys = keysMenu.numbers === "heading";
   EduGame.arrowNav(el("egMenuCards"), ".eg-menu-item", { start: ".next" });
-  function cardOf(node, holder) {
+  function cardOf(node, holder, cls) {         // the card (or with cls "eg-menu-list", the section) node is in
     for (var n = node; n && n !== holder; n = n.parentNode) {
-      if (n.className && String(n.className).indexOf("eg-menu-card") >= 0) { return n; }
+      if (n.className && String(n.className).indexOf(cls || "eg-menu-card") >= 0) { return n; }
     }
     return null;
   }
@@ -238,9 +278,10 @@
     }
     if (!selector) { return; }
     var box = holder;
-    if (cardKeys) {                            // the card with the focus, or else the one with "Next", or the first
+    if (cardKeys || sectionKeys) {             // the card (section) with the focus, or else with "Next", or the first
+      var cls = sectionKeys ? "eg-menu-list" : "eg-menu-card";
       var focused = holder.contains(document.activeElement) ? document.activeElement : holder.querySelector(".next");
-      box = (focused && cardOf(focused, holder)) || holder.querySelector(".eg-menu-card") || holder;
+      box = (focused && cardOf(focused, holder, cls)) || holder.querySelector("." + cls) || holder;
     }
     var item = box.querySelector(selector);
     if (item) { item.click(); }
@@ -262,7 +303,7 @@
     if (numbers.length) {
       rows.push({ keys: numbers.map(function (d) { return d === 10 ? "0" : String(d); }),
                   label: function () { return last === 1 ? "1" : last === 10 ? "1–9, 0" : "1–" + last; },
-                  does: cardKeys ? "kit.keys_menu_number_card" : "kit.keys_menu_number", run: openByKey });
+                  does: cardKeys || sectionKeys ? "kit.keys_menu_number_card" : "kit.keys_menu_number", run: openByKey });
     }
     if (marks.length) { rows.push({ keys: marks, does: "kit.keys_menu_mark", run: openByKey }); }
     EduGame.addKeys({ id: "eg-menu", title: "kit.menu", keys: rows });

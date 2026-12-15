@@ -14,7 +14,9 @@
   `_names` in `lang/en.json`.
 - Games run in sandboxed frames (Kolibri): no forms that submit, `alert()`, pop-ups or downloads, and no
   `focus()` without a tap. Save as the learner plays.
-- Every update: bump `version` in `edugame.json` and add a CHANGELOG section (or add to the unreleased one), then
-  run `edugame check .` and `python -m tests.e2e_browser`. GitHub also plays each package in a real Kolibri and the
-  first on the Edugame Hub games page (`tests/kolibri_play.py`).
+- **The version changes only in the first pull request after a release is published** (check the latest release
+  first), never again before the next release: a significant update bumps the minor number, a smaller one only the
+  patch; later pull requests add to that version's CHANGELOG section.
+- Every update: add to the CHANGELOG, then run `edugame check .` and `python -m tests.e2e_browser`. GitHub also
+  plays each package in a real Kolibri and the first on the Edugame Hub games page (`tests/kolibri_play.py`).
 - Changes reach `main` through pull requests only; the owner merges and publishes releases (tag `vX.Y.Z`).

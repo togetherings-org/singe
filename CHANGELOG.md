@@ -29,6 +29,7 @@ SINGE uses `major.minor.patch` version numbers. Builds made before versioning (v
 - **The site's menu:** each map's circle or flag sits in the middle of its button (the text stays at the top), and a finished map's tick is on a darker green, easier to read.
 - **Edugame Kit 0.6.2** (was 0.5.1): the list of keys and About now leave the page when closed, and Singe Maps asks the kit whether one of its panels is open (`EduGame.panelOpen`) before it takes a key. Kolibri Games is now Edugame Hub: the links and names say so.
 - **The site's menu is Edugame Kit's** (its `menu.html` and `menu/menu.js`, kit 0.6.2, unchanged), with Singe Maps' look (`menu/menu.css`). It looks as before. The three cards, the continents' headings and their order, the flags, and each set's short name are settings in `edugame.json` now (`pages.menu.groups` and `pages.menu.headings`, and each package's `group`, `heading`, `picture`, and `name`). The list of keys shows the kit's menu keys, in Singe Maps' words ("Go to the nearest set of maps that way"); the number keys open 1 to 8.
+- Edugame Kit 0.6.5 (was 0.6.2): the kit's menu.js again (sections and optional lessons, for later), the kit's fixes, and its addresses after the move to togetherings-org.
 
 ## 0.7.0
 ### Physical geography in its own set of maps
