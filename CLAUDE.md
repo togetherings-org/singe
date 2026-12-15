@@ -1,6 +1,6 @@
 # Notes for working on this repository
 
-- Singe Maps (was SINGE; Singe stands for Studies in Geography) is a **Scored Game** made with Edugame Kit (github.com/togetherings/edugame-kit):
+- Singe Maps (was SINGE; Singe stands for Studies in Geography) is a **Scored Game** made with Edugame Kit (github.com/togetherings-org/edugame-kit):
   plain HTML, CSS and JavaScript, at the top of the repository, built as one zip per **package** (a set of maps:
   `packages` in `edugame.json`). `docs/GUIDE.md` has the folder layout, the settings, and how to add a map.
 - **Which places are on a map, and what they're called, is decided by written rules:** document the criteria and

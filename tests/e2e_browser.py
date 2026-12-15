@@ -7,7 +7,7 @@ Fails on any error in the browser's console.
 
     python -m tests.e2e_browser [--screenshots DIR]
 
-Needs Edugame Kit (pip install git+https://github.com/togetherings/edugame-kit) and Playwright.
+Needs Edugame Kit (pip install git+https://github.com/togetherings-org/edugame-kit) and Playwright.
 """
 import argparse
 import functools
@@ -776,7 +776,7 @@ def check_site(browser, shots):
     """The website, as GitHub Pages gets it: the kit's menu page and a page for each set of maps."""
     out = tempfile.mkdtemp()
     site = os.path.join(out, "site")
-    subprocess.run([sys.executable, "-m", "edugame", "pages", ROOT, "-o", site, "--repo", "togetherings/singe"],
+    subprocess.run([sys.executable, "-m", "edugame", "pages", ROOT, "-o", site, "--repo", "togetherings-org/singe"],
                    check=True)
     class Quiet(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *args):

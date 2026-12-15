@@ -34,7 +34,7 @@ SOURCE = 'https://data.humdata.org/dataset/cod-ab-sle'
 NOTICE = ('UNOFFICIAL. Built on the best publicly available data at the time; not an official boundary. '
           'Original data: Sierra Leone - Subnational Administrative Boundaries (COD-AB), Government of Sierra Leone / '
           'OCHA / ITOS, via the Humanitarian Data Exchange (%s), licence CC BY-IGO. '
-          'Modified by SINGE (github.com/togetherings/singe); see README.md for the list of changes.' % SOURCE)
+          'Modified by SINGE (github.com/togetherings-org/singe); see README.md for the list of changes.' % SOURCE)
 CRS = {"type": "name", "properties": {"name": "urn:ogc:def:crs:OGC:1.3:CRS84"}}
 CHANGES = {
     'Bandajuma': 'New district. Made from the Wonde (Bo), Sowa, Pejeh (Futa Peje), Barri, Makpele and Soro Gbema (Pujehun), '
