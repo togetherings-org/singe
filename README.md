@@ -19,6 +19,11 @@ The site is built from the current `main` branch by Edugame Kit (`edugame pages`
 
 *(Maintainers: under Settings → Pages, set Source to "GitHub Actions"; the `GitHub Pages` workflow publishes the site.)*
 
+## Accessibility
+
+[ACCESSIBILITY.md](ACCESSIBILITY.md) says what it does so that everyone can play it (the keyboard, screen
+readers, colour, text size, motion, and touch), and what it doesn't do yet.
+
 ## Play locally
 Install [Edugame Kit](https://github.com/togetherings-org/edugame-kit) (`pip install git+https://github.com/togetherings-org/edugame-kit.git`), then run `edugame preview .` in this folder (`--package world` for the World maps). The kit makes the files the page needs.
 
