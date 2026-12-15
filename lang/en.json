@@ -66,6 +66,7 @@
   "_names": {"Game": ["Singe", "Studies in Geography"], "Places": ["Sierra Leone", "British Isles", "United States"], "Oceans": ["Atlantic", "Pacific", "Indian"]},
   "title": "Singe Maps",
   "description": "Find regions, capitals, and flags on maps.",
+  "subtitle": "Map game",
   "accuracy": "Accuracy",
   "time": "Time",
   "times_played": "Times played",
