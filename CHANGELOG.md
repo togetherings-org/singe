@@ -3,6 +3,8 @@
 SINGE uses `major.minor.patch` version numbers. Builds made before versioning (v001 to v024) are treated as 0.1.0.
 
 ## 0.7.1
+### Icon
+- **A new icon** in the Edugame house style (Edugame Kit's docs/ICONS.md): the globe on a blue rounded square, with an amber pin, so it shows on light and dark pages alike.
 ### SINGE is now Singe Maps
 - **The new name:** Singe Maps ("Cartes Singe" in French; "Mapas Singe", "Peta Singe", and "Ramani za Singe" in the drafts), in the header, on every platform, and in each set's title ("Singe Maps: France"). The About panel says that Singe stands for Studies in Geography. The game's id and its saves don't change, nor does the address of its website.
 ### Japan, Korea, and Taiwan; the Guianas; the Country maps by continent
