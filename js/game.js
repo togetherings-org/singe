@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SINGE: Studies In Geography - game logic (js/game.js)
+   Singe Maps: Studies In Geography - game logic (js/game.js)
    Loaded AFTER the map modules in maps/*.js (see index.html).
 
    GAME MODES (each map turns them on or off in its settings file; see modesFor() below)
@@ -21,7 +21,7 @@
 
   var EG = window.EduGame;             // the kit's helper (made by "edugame build" / "edugame preview")
   if (!EG) {
-    document.body.textContent = 'Open SINGE with "edugame preview ." or from a zip made with "edugame build": see docs/GUIDE.md.';
+    document.body.textContent = 'Open Singe Maps with "edugame preview ." or from a zip made with "edugame build": see docs/GUIDE.md.';
     return;
   }
   var CONFIG = loadConfig();           // game-wide settings from config.js (with defaults)
@@ -110,7 +110,7 @@
         MAPTEXT[m.file + '|' + L] = text;
         if (text && text.regions) Object.keys(text.regions).forEach(function (n) {
           if (!(m.known || {})[n] && !m.regions.some(function (r) { return r.name === n; })) {   // (any region of the shapes file: a part merged in this scope too)
-            console.warn('SINGE: maps/' + m.file + '/lang/' + L + '.json mentions "' + n + '", which is not a region of that map.');
+            console.warn('Singe Maps: maps/' + m.file + '/lang/' + L + '.json mentions "' + n + '", which is not a region of that map.');
           }
         });
       });
@@ -262,8 +262,8 @@
     var ids = {};
     [shape.pieces, shape.linepieces || {}, shape.points || {}].forEach(function (o) { Object.keys(o).forEach(function (p) { ids[p] = true; }); });
     (s.models || []).forEach(function (m) {
-      Object.keys(m.m).forEach(function (p) { if (!ids[p]) console.warn('SINGE: model ' + m.id + ' of ' + entry.id + ' has a piece "' + p + '" that the shapes file does not.'); });
-      Object.keys(ids).forEach(function (p) { if (m.m[p] === undefined) console.warn('SINGE: model ' + m.id + ' of ' + entry.id + ' leaves out the piece "' + p + '".'); });
+      Object.keys(m.m).forEach(function (p) { if (!ids[p]) console.warn('Singe Maps: model ' + m.id + ' of ' + entry.id + ' has a piece "' + p + '" that the shapes file does not.'); });
+      Object.keys(ids).forEach(function (p) { if (m.m[p] === undefined) console.warn('Singe Maps: model ' + m.id + ' of ' + entry.id + ' leaves out the piece "' + p + '".'); });
     });
     return { id: entry.id, file: entry.file, name: s.name || entry.id, blurb: s.blurb || '', credit: s.credit || '', globe: true,
              shapes: shape, models: s.models || [], groups: s.groups || {}, learn: s.learn || {}, rotate: s.rotate,
@@ -306,7 +306,7 @@
       var shape = shapes[entry.shapes];
       if (!shape) return;                                   // its file did not load (reported on the menu)
       var s = {}, base = settings[entry.file];
-      if (!base) console.warn('SINGE: no settings file for map "' + entry.file + '" - using defaults.');
+      if (!base) console.warn('Singe Maps: no settings file for map "' + entry.file + '" - using defaults.');
       Object.keys(base || {}).forEach(function (k) { s[k] = base[k]; });
       var variant = (s.variants || {})[entry.id] || {};                   // a map listed twice: each has its own name and blurb
       Object.keys(variant).forEach(function (k) { s[k] = variant[k]; });
@@ -331,7 +331,7 @@
         s.in_game.forEach(function (n) { inGame[n] = true; });
         list.forEach(function (r) { if (!inGame[r.name] && !r.decor) r.off = true; });
         s.in_game.forEach(function (n) {
-          if (!list.some(function (r) { return r.name === n && !r.off; })) console.warn('SINGE: "' + n + '" in in_game of ' + entry.id + ' is not a region of this map in this scope.');
+          if (!list.some(function (r) { return r.name === n && !r.off; })) console.warn('Singe Maps: "' + n + '" in in_game of ' + entry.id + ' is not a region of this map in this scope.');
         });
       }
       var insets = s.insets === false ? [] : mergeInsets(shape.insets, s.insets);
@@ -351,7 +351,7 @@
                       nudge: c.nudge,         // nudge: [lat, lon] where the circle sits while the map is zoomed out (see nudge_zoom_levels)
                       twin: c.twin };         // twin: the region whose capital circle this capital shares in Capitals mode (Vatican City: Italy)
           } else {
-            console.warn('SINGE: capital "' + c.name + '" of ' + r.name + ' needs numeric lat and lon.');
+            console.warn('Singe Maps: capital "' + c.name + '" of ' + r.name + ' needs numeric lat and lon.');
           }
         }
         regions.push({ name: r.name, d: r.d, small: r.small, inset: r.inset, kind: r.kind, inactive: inactive,
@@ -394,7 +394,7 @@
         (h.capMembers = h.capMembers || [r.capHost]).push(i);
       });
       Object.keys(s.regions || {}).forEach(function (n) {      // catch typos in region names
-        if (!known[n]) console.warn('SINGE: settings for "' + entry.file + '" mention "' + n + '", which is not a region in the map shapes.');
+        if (!known[n]) console.warn('Singe Maps: settings for "' + entry.file + '" mention "' + n + '", which is not a region in the map shapes.');
       });
       var frames = (shape.frames || []).filter(function (f) { return !(noTerritories && kindOf[f.region] === 'territory'); });
       maps.push({ id: entry.id, file: entry.file, places: !!shape.wrap, name: s.name || entry.id, blurb: s.blurb || '', credit: s.credit || '', image: s.image,
@@ -412,14 +412,14 @@
                   card: s.card, mode_labels: s.mode_labels });
     });
     Object.keys(settings).forEach(function (id) {
-      if (!ENTRIES.some(function (e) { return e.file === id; })) console.warn('SINGE: settings for "' + id + '" have no matching map shapes file.');
+      if (!ENTRIES.some(function (e) { return e.file === id; })) console.warn('Singe Maps: settings for "' + id + '" have no matching map shapes file.');
     });
     return maps;
   }
 
   /* =====================================================================
      1. SAVING AND SCORES: Edugame Kit's save helper (edugame.js)
-        SINGE is a "Scored Game" made with Edugame Kit (github.com/togetherings-org/edugame-kit). The helper
+        Singe Maps is a "Scored Game" made with Edugame Kit (github.com/togetherings-org/edugame-kit). The helper
         finds out where the game runs (Kolibri, Moodle and other SCORM systems, RACHEL, Kiwix, a web page...) and saves
         there. This file only does three things with it:
           EduGame.ready()    -> what was saved before (each board's best result)
@@ -433,14 +433,14 @@
         A round that does not reach the mode's pass mark (see goalFor) is PLAYED but not kept as a result: the board
         is "completed" (its button goes green, it counts in "x of y done") only once a round reaches the goal.
         Every finished round is counted as played, whatever its accuracy: the helper adds a round below the goal to
-        the board's "times played" once the board has a result; before that, SINGE counts those rounds itself in
+        the board's "times played" once the board has a result; before that, Singe Maps counts those rounds itself in
         its own save (EduGame.save(), see "extra" below).
         Learning systems get "incomplete" when the game opens and "passed" after a round that counts; Kolibri itself
         never gets a score (the helper takes care of that).
      ===================================================================== */
   var scores = {};      // board id -> [accuracy, seconds, times played] (the learner's kept results)
   var helperInfo = null;                          // what EduGame.ready() told us
-  // SINGE's own save (EduGame.save; small, so it fits beside the results):
+  // Singe Maps' own save (EduGame.save; small, so it fits beside the results):
   //   p: { board id: rounds played below the goal before the board had a result }   (so "times played" counts them)
   //   m: { map id: { last: id of the model last played, done: [ids of models whose round reached the goal] } }
   //      (the globe maps' models: js/globe.js, maps/continents/settings.js)
@@ -496,12 +496,12 @@
       if (k && typeof k.acc === 'number') scores[id] = [k.acc, k.time || 0, k.plays || 0];
       return { kept: scores[id] || null, counted: !!r.passed, newBest: !!r.newBest };
     }, function (err) {
-      console.warn('SINGE: the result could not be saved: ' + (err && err.message));
+      console.warn('Singe Maps: the result could not be saved: ' + (err && err.message));
       return { kept: scores[id] || null, counted: counts, newBest: false };
     });
   }
   function saveExtra() {
-    EG.save({ p: extra.p, m: extra.m }).catch(function (err) { console.warn('SINGE: could not save: ' + (err && err.message)); });
+    EG.save({ p: extra.p, m: extra.m }).catch(function (err) { console.warn('Singe Maps: could not save: ' + (err && err.message)); });
   }
   // How many times a board was played (every finished round, whatever its accuracy).
   function playsOf(id) { return (scores[id] ? scores[id][2] : 0) + (extra.p[id] || 0); }
@@ -582,7 +582,7 @@
       if (!hasData) {
         if (set && !warnedModes[map.id + mode]) {
           warnedModes[map.id + mode] = true;
-          console.warn('SINGE: map "' + map.id + '" turns on mode "' + mode + '" but has no ' + (mode === 'capitals' ? 'capitals' : mode) + '.');
+          console.warn('Singe Maps: map "' + map.id + '" turns on mode "' + mode + '" but has no ' + (mode === 'capitals' ? 'capitals' : mode) + '.');
         }
         return;
       }
@@ -2583,7 +2583,7 @@
       s.onload = finish;
       s.onerror = function () {
         if (f.kind === 'shapes') loadErrors.push(f.src);
-        else console.warn('SINGE: could not load ' + f.src);
+        else console.warn('Singe Maps: could not load ' + f.src);
         finish();
       };
       document.head.appendChild(s);

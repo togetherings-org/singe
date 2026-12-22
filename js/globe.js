@@ -1,8 +1,8 @@
 /* ==========================================================================
-   SINGE: the globe (js/globe.js)
+   Singe Maps: the globe (js/globe.js)
    --------------------------------------------------------------------------
    Draws a map file made by tools/globe.py (maps/continents, maps/plates) on a globe that turns: the orthographic
-   projection of d3-geo (js/vendor/, version 1: plain ES5 like the rest of SINGE). js/game.js uses it for the globe
+   projection of d3-geo (js/vendor/, version 1: plain ES5 like the rest of Singe Maps). js/game.js uses it for the globe
    maps' Learn page and their games.
 
      var geo = SingeGlobe.geo(shapes)        the shapes file as GeoJSON: geo.pieces[id], geo.borders, geo.lines, geo.land,

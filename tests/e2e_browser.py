@@ -1,5 +1,5 @@
 """
-Plays SINGE in Chromium on Edugame Kit's test page, for each package:
+Plays Singe Maps in Chromium on Edugame Kit's test page, for each package:
 the menu lists the package's maps, Options switches to French (map names too),
 and a game starts. Then the website (edugame pages): the kit's menu lists the
 sets of maps, a counted round ticks its set, and the menu is in French too.
@@ -824,11 +824,11 @@ def check_site(browser, shots):
         assert "next" in page.evaluate("document.activeElement.className")
         rows = testing.check_keys_list(page)                              # the kit's list of keys: ? and /
         assert ("1–8", "Open the set of maps with that number") in rows, rows
-        assert any(r[1] == "The first or last set of maps" for r in rows), rows      # SINGE's words for the kit's rows
+        assert any(r[1] == "The first or last set of maps" for r in rows), rows      # Singe Maps' words for the kit's rows
         assert "next" in page.evaluate("document.activeElement.className")   # the keyboard went back
 
         sierra_leone = countries.locator(".eg-menu-item", has_text="Sierra Leone")
-        sierra_leone.click()                                              # Sierra Leone: SINGE's own map menu
+        sierra_leone.click()                                              # Sierra Leone: Singe Maps' own map menu
         page.locator("#menu .mapCard").first.wait_for()
         assert page.locator(".eg-menu-link").inner_text().endswith("Sets of maps")
         page.locator("#menu .mapCard").first.locator(".modeBtn").nth(2).click()   # Capitals: every round counts

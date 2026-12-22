@@ -3,8 +3,11 @@
 SINGE uses `major.minor.patch` version numbers. Builds made before versioning (v001 to v024) are treated as 0.1.0.
 
 ## 0.7.1
+### Icon
+- **A new icon** in the Edugame house style (Edugame Kit's docs/ICONS.md): the globe on a blue rounded square, with an amber pin, so it shows on light and dark pages alike.
 ### SINGE is now Singe Maps
 - **The new name:** Singe Maps ("Cartes Singe" in French; "Mapas Singe", "Peta Singe", and "Ramani za Singe" in the drafts), in the header, on every platform, and in each set's title ("Singe Maps: France"). The About panel says that Singe stands for Studies in Geography. The game's id and its saves don't change, nor does the address of its website.
+- The game's messages for map makers, its code comments, and docs/GUIDE.md say Singe Maps too (togetherings-org/plans#19).
 ### Japan, Korea, and Taiwan; the Guianas; the Country maps by continent
 - **Japan, Korea, and Taiwan** (package `east-asia`, under Asia): one card with Learn, Countries, Flags, Regions, and Major cities. Countries: Japan, South Korea, North Korea, Taiwan, China, and Russia (the South Kurils with Russia), with their flags. Regions: Japan's and Korea's traditional regions, Taiwan, Tsushima, Okinawa Island, the Ryukyu Islands, the Ogasawara Islands, the Northern Territories/South Kurils, and China's Korean areas, Yanbian and Changbai (26). Honshu is a dashed outline round the island: a region of Honshu clicked for Honshu is not a mistake (the game says to click the outline), but the outline clicked for one of its regions is. Major cities: each region's biggest city, with a star on Tokyo, Seoul, Pyongyang, and Taipei. Names are shown in their own scripts too, in brackets, with small fonts made for them. `docs/COUNTRY_MAPS.md` explains the choices.
 - **The Guianas** (package `guianas`, under South America): Guayana (Venezuela), Guyana, Suriname, French Guiana, and Amapá (Brazil), with their capitals, flags (the regional flags for the three that are not countries), and a new **Languages** mode (each place's main official language).
@@ -31,6 +34,10 @@ SINGE uses `major.minor.patch` version numbers. Builds made before versioning (v
 - **The site's menu is Edugame Kit's** (its `menu.html` and `menu/menu.js`, kit 0.6.2, unchanged), with Singe Maps' look (`menu/menu.css`). It looks as before. The three cards, the continents' headings and their order, the flags, and each set's short name are settings in `edugame.json` now (`pages.menu.groups` and `pages.menu.headings`, and each package's `group`, `heading`, `picture`, and `name`). The list of keys shows the kit's menu keys, in Singe Maps' words ("Go to the nearest set of maps that way"); the number keys open 1 to 8.
 - Edugame Kit 0.6.5 (was 0.6.2): the kit's menu.js again (sections and optional lessons, for later), the kit's fixes, and its addresses after the move to togetherings-org.
 - Edugame Kit 0.6.6 (its games page check now opens the game a second time for real). ACCESSIBILITY.md says what Singe Maps does so that everyone can play it, and its known gaps. For the website: a `catalogue` section in edugame.json (a game) and a `subtitle` word.
+- Edugame Kit 0.6.7 (was 0.6.6): each zip has a picture of the icon for RACHEL's home page, the website has a tab
+  icon and an icon for phones' home screens, and each release has the icon's sizes in `<game>-<version>-icons.zip` (with a
+  wide picture for Kolibri Studio). The Faya Games website now builds again by itself when the game's site is published
+  (`secrets: inherit` in `pages.yml`).
 
 ## 0.7.0
 ### Physical geography in its own set of maps
