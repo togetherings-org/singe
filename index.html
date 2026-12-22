@@ -91,11 +91,13 @@
     --range-q: #4a4036;
     --tone-coast: #34322b; --tone-plains: #3d382c; --tone-plateau: #463e2f; --tone-hills: #4e4233; --tone-mountains: #584a38;
     --line-q: #6fc3e0; --river-line: #6aaee8; --trench-q: #9fb4f0; --ridge-q: #6aaee8; --rift-q: #d9a066; --grid-q: #6fc3e0;
-    --peak-q: #a98a6d; --volcano-q: #1e1814; --peninsula-q: #4a4232; --reef-q: #2d7f74; --wetland-q: #34482c;
+    --peak-q: #b69554; --volcano-q: #1e1814; --peninsula-q: #4a4232; --reef-q: #336b66; --wetland-q: #34482c;
     --landform-q: #3a4230; --fire-q: #4a3027; --desert-q: #5a4a2c; --forest-q: #2c4a2a; --boreal-q: #2a443c;
     --ice-q: #d8e6f0; --ice-dot: #6f9cc4; --ice-line: #9fc4e6;
     --plate-ridge: #6aaee8; --plate-rift: #d9a066; --plate-sub: #c49be0; --plate-col: #bbbbbb; --plate-tf: #8a8a8a;
     --tip-bg: #ffffff; --tip-text: #000000; --backdrop: rgba(0,0,0,.65);
+    /* --peak-q and --reef-q: a golden tan and a grey teal, so a peak or reef not found yet stays apart from the green
+       of a found one with colour blindness too (CIELAB ΔE 20 or more under deuteranopia, protanopia and tritanopia) */
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--sea); color: var(--text);

@@ -4,6 +4,12 @@ SINGE uses `major.minor.patch` version numbers. Builds made before versioning (v
 
 ## 0.7.1
 
+- **Dark on a dark device** (#34): Singe Maps now starts on the kit's Automatic theme, so it opens in its dark colours
+  on a device set to dark. Anyone who has chosen a theme in Options keeps it. (It had its dark theme already; it
+  started on light.)
+- **Peaks and reefs in the dark theme** stand apart from the green of a found one with colour blindness too: peaks
+  not found yet are a golden tan (`#b69554`, was `#a98a6d`, which looked like the green with deuteranopia), and
+  reefs not found yet a grey teal (`#336b66`, was `#2d7f74`). The other map colours in dark were checked and stay.
 - **Edugame Kit 0.7.0:** the menu page has the kit's footer, and each map's credit line has the page's views beside it
   on the website (not when the map fills the screen). The header has the icon beside the name and How to play (?)
   in place of the list of keys; the browser test looks for its "This panel" row.
