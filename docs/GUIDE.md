@@ -27,7 +27,7 @@ Three kinds of material, each in its own place: words in `lang/`, content (the m
 The kit builds `edugame.js`, `kolibri-game.json` and the rest into each zip, so don't add those here. `tools/`, `docs/`, `data/`, `tests/`, and the notes are left out of the zips (`exclude` in `edugame.json`).
 
 ## Options
-The kit puts a header at the top of the page: the game's title (the package's, like "Studies In Geography: France"), and an **Options** button. Its panel has Appearance (Light, Dark, or Auto: follows the device) and Language (each language written in itself). The appearance shows straight away; the language changes on Apply. On the Edugame Hub games page, which shows the title already, the header has only the button.
+The kit puts a header at the top of the page: the game's title (the package's, like "Singe Maps: France"), and an **Options** button. Its panel has Appearance (Light, Dark, or Auto: follows the device) and Language (each language written in itself). The appearance shows straight away; the language changes on Apply. On the Edugame Hub games page, which shows the title already, the header has only the button.
 
 The appearance is kept on the device. The language is kept in the learner's save, so it follows them in Kolibri. A learner who hasn't chosen gets Kolibri's language (on the Edugame Hub games page), then the browser's, then English. `"options": {"theme": "light"}` in `edugame.json` sets the appearance a new user starts with.
 
