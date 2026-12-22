@@ -15,7 +15,7 @@
   "icon": "icon.svg",
   "color": "#2d5d8a",
   "options": {
-    "theme": "light"
+    "theme": "auto"
   },
   "content": [
     "maps"
