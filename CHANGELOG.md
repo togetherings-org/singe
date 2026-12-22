@@ -33,6 +33,10 @@ SINGE uses `major.minor.patch` version numbers. Builds made before versioning (v
 - **The site's menu is Edugame Kit's** (its `menu.html` and `menu/menu.js`, kit 0.6.2, unchanged), with Singe Maps' look (`menu/menu.css`). It looks as before. The three cards, the continents' headings and their order, the flags, and each set's short name are settings in `edugame.json` now (`pages.menu.groups` and `pages.menu.headings`, and each package's `group`, `heading`, `picture`, and `name`). The list of keys shows the kit's menu keys, in Singe Maps' words ("Go to the nearest set of maps that way"); the number keys open 1 to 8.
 - Edugame Kit 0.6.5 (was 0.6.2): the kit's menu.js again (sections and optional lessons, for later), the kit's fixes, and its addresses after the move to togetherings-org.
 - Edugame Kit 0.6.6 (its games page check now opens the game a second time for real). ACCESSIBILITY.md says what Singe Maps does so that everyone can play it, and its known gaps. For the website: a `catalogue` section in edugame.json (a game) and a `subtitle` word.
+- Edugame Kit 0.6.7 (was 0.6.6): each zip has a picture of the icon for RACHEL's home page, the website has a tab
+  icon and an icon for phones' home screens, and each release has the icon's sizes in `<game>-<version>-icons.zip` (with a
+  wide picture for Kolibri Studio). The Faya Games website now builds again by itself when the game's site is published
+  (`secrets: inherit` in `pages.yml`).
 
 ## 0.7.0
 ### Physical geography in its own set of maps
