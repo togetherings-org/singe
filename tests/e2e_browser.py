@@ -742,7 +742,7 @@ def check_keyboard(browser, errors, shots):
         # ? and / open the kit's list of keys (/ also keeps Firefox's Quick Find away); in a game only the map's keys
         rows = testing.check_keys_list(page, where=frame)
         assert rows[0] == ("Tab, Shift+Tab", "Move to the next or previous place") and ("F", "Show the flag bigger (F again or Escape: close it)") not in rows, rows
-        assert ("? /", "This list") in rows and rows[-1] == ("Escape", "Close a panel, or go back to the menu"), rows
+        assert ("? /", "This panel") in rows and rows[-1] == ("Escape", "Close a panel, or go back to the menu"), rows
         if shots:
             frame.evaluate("EduGame.openKeys()")
             page.screenshot(path=os.path.join(shots, "keyboard-keys.png"))

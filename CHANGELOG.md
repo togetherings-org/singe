@@ -3,6 +3,11 @@
 SINGE uses `major.minor.patch` version numbers. Builds made before versioning (v001 to v024) are treated as 0.1.0.
 
 ## 0.7.1
+
+- **Edugame Kit 0.7.0:** the menu page has the kit's footer, and each map's credit line has the page's views beside it
+  on the website (not when the map fills the screen). The header has the icon beside the name and How to play (?)
+  in place of the list of keys; the browser test looks for its "This panel" row.
+
 ### Icon
 - **A new icon** in the Edugame house style (Edugame Kit's docs/ICONS.md): the globe on a blue rounded square, with an amber pin, so it shows on light and dark pages alike.
 ### SINGE is now Singe Maps
