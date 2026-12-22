@@ -9,14 +9,14 @@ we'd like to fix it.
 - **Text size** (Normal, Larger, and Largest), in Options (⚙). Singe Maps uses its own light colours only (see Known gaps).
 - **High contrast** on the header and panels: text 4.5:1 against its background, and 3:1 for the edges of things to
   press, in both themes.
-- **A list of keys** (⌨, or the `?` key).
+- **How to play** (?, or the `?` key), with the game's keys.
 - **Screen reader names** for the header's buttons, in the player's language, and panels that keep the keyboard
   inside while they're open (Escape closes them).
 - **The player's language**, chosen in Options.
 
 ## What Singe Maps does
 
-- **Keyboard:** a map on screen has the keyboard: Tab and Shift+Tab move through the places, the arrow keys go to the nearest place in that direction, Shift and the arrows move the map, and Enter chooses. Every key is in the list of keys, with keys chosen for other keyboard layouts too.
+- **Keyboard:** a map on screen has the keyboard: Tab and Shift+Tab move through the places, the arrow keys go to the nearest place in that direction, Shift and the arrows move the map, and Enter chooses. Every key is in How to play, with keys chosen for other keyboard layouts too.
 - **Screen readers:** the map is a labelled application area, so keys reach it; right and wrong answers are read out (`EduGame.say`), the highlighted place is described without giving the answer away, and flag questions are asked in words too.
 - **Colour:** the highlight is a thick two-colour outline that shows on any colour; places found and not found differ by more than colour; and the colours that must be told apart were chosen for colour blindness (biomes are striped until found).
 - **Text size:** text is sized in `rem`.

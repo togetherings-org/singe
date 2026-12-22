@@ -35,7 +35,7 @@ permissions:
 jobs:
   kit:
     name: Kit
-    uses: togetherings-org/edugame-kit/.github/workflows/game.yml@v0.6.7
+    uses: togetherings-org/edugame-kit/.github/workflows/game.yml@v0.7.0
     with:
       browser-tests: python -m tests.e2e_browser --screenshots screenshots
       kolibri-packages: all

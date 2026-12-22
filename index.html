@@ -327,6 +327,8 @@
   body.overlay #frame { margin: 6px auto; padding: 6px; }
   body.overlay #game { position: relative; }
   body.overlay .credit { margin-top: 3px; font-size: .75rem; line-height: 1.25; }
+  /* Full screen, the credit sits on the map: the views stay off it */
+  body.overlay .credit [data-eg=views] { display: none; }
   /* The bar: line 1 = Back and the keys button (left), Skip back / Skip (middle), Time and Found or Learn's totals
      (right); line 2 = what to find, alone in the middle (the flag in Flags mode); line 3 = the feedback.
      Each line is either above the map (#bar) or laid over its top (#mapTop), as the map's "overlay" setting says. */
@@ -622,7 +624,8 @@
       <div id="mapBox" tabindex="-1" role="application" data-t-attr="aria-label:keys.map"></div>
     </div>
     <div id="stripBox"></div>   <!-- world map: the fixed boxes under the map (Caribbean, Pacific) -->
-    <div id="gameCredit" class="credit"></div>
+    <!-- The map's credit, and beside it (on the website) the page's views, which the website fills in -->
+    <div class="credit"><span id="gameCredit"></span> <span data-eg="views"></span></div>
   </div>
 
   <!-- ============ LEARN PAGE OF A GLOBE MAP (Continents, Tectonic plates: js/game.js section 3c) ============ -->
@@ -642,7 +645,7 @@
         <details class="lcard" id="learnMore"><summary id="learnMoreTitle"></summary><dl id="learnMoreList"></dl></details>
       </div>
     </div>
-    <div id="learnCredit" class="credit"></div>
+    <div class="credit"><span id="learnCredit"></span> <span data-eg="views"></span></div>
   </div>
 
   <div id="rotateHint" role="alertdialog">
