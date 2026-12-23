@@ -1,8 +1,10 @@
-# Singe Maps
+# <img src="icon.svg" alt="" width="32" height="32"> Singe Maps
+
+Find regions, capitals, and flags on maps.
+
+**[Play it](https://faya.games/singe/)** · [Download Singe Maps](https://github.com/togetherings-org/singe/releases/latest) · [What's next](https://faya.games/plans/#singe)
 
 Singe stands for Studies in Geography (it was called SINGE until version 0.7.1).
-
-**[Play it](https://faya.games/singe/)** · [Download Singe Maps](https://github.com/togetherings-org/singe/releases/latest)
 
 A map game where you click the correct location of countries, capitals, and flags. It is plain HTML, CSS, and JavaScript (the globe maps use two small parts of D3, in `js/vendor/`), works offline, and is built to run inside the [Kolibri](https://learningequality.org/kolibri/) Offline Learning Platform as an HTML5 app. It is a *Scored Game* made with [Edugame Kit](https://github.com/togetherings-org/edugame-kit), so its scoreboards show on [Edugame Hub](https://github.com/togetherings-org/edugame-hub). Scores are saved through SCORM 1.2 in Kolibri (and in the browser when played elsewhere).
 
@@ -61,7 +63,7 @@ Versions are numbered `major.minor.patch` (for example `0.4.0`); the version is 
 
 1. Merge your changes into `main` and update the version and `CHANGELOG.md`.
 2. Publish a release on GitHub with a new tag such as `v0.4.0` (it must match `version` in `edugame.json`).
-3. The `Build` workflow builds the package zips with Edugame Kit (game files at the root) and attaches the bundles of them (`release-bundles`), the offline copy of the website, the Sierra Leone data zip, and the geodata zip to the release.
+3. The `Build` workflow builds the package zips with Edugame Kit (game files at the root) and attaches the bundles of them, the offline copy of the website, the Sierra Leone data zip, and the geodata zip to the release.
 
 Every pull request and every change to `main` builds the zips too: they're in the run's Artifacts (Actions tab > the run > game-zips).
 
@@ -84,3 +86,7 @@ To play the packages in Kolibri on your own computer: `pip install kolibri playw
 
 ## Licence
 Code: MIT (see [LICENSE](LICENSE)). Map data and flags have their own terms; see [CREDITS.md](CREDITS.md). The published geodata (`data/geodata/`) is CC0.
+
+---
+
+A resource in [Faya Games](https://faya.games/), a project by [Togetherings](https://github.com/togetherings-org).

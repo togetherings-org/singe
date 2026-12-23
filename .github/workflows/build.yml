@@ -11,7 +11,7 @@
 #   * A pull request that changes only documents (*.md, docs/ ...) skips Browser, Real Kolibri, Games page and
 #     Geodata: nothing learners get has changed.
 #   * Publish a release (Releases > Draft a new release, with a tag like v0.5.0 that matches "version" in
-#     edugame.json): bundles of the package zips (release-bundles: every language, and one per language), the
+#     edugame.json): bundles of the package zips (every language, and one per language), the
 #     standalone copy of the website (singe-standalone-<version>.zip), the Sierra Leone boundary data zip, and the
 #     geodata zip (data/geodata/README.md) are attached to it.
 name: Build
@@ -35,13 +35,12 @@ permissions:
 jobs:
   kit:
     name: Kit
-    uses: togetherings-org/edugame-kit/.github/workflows/game.yml@v0.7.0
+    uses: togetherings-org/edugame-kit/.github/workflows/game.yml@v0.8.0
     with:
       browser-tests: python -m tests.e2e_browser --screenshots screenshots
       kolibri-packages: all
       kolibri-jobs: 4                      # 14 sets of maps: about a quarter of the time
       games-page: true
-      release-bundles: true
 
   # The unofficial Sierra Leone boundary data (data/sierra_leone/), attached to releases next to the game's zips.
   boundary-data:
