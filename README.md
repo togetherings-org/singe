@@ -2,7 +2,7 @@
 
 Singe stands for Studies in Geography (it was called SINGE until version 0.7.1).
 
-**[Play it](https://faya.togetherings.org/singe/)** · [Download Singe Maps](https://github.com/togetherings-org/singe/releases/latest)
+**[Play it](https://faya.games/singe/)** · [Download Singe Maps](https://github.com/togetherings-org/singe/releases/latest)
 
 A map game where you click the correct location of countries, capitals, and flags. It is plain HTML, CSS, and JavaScript (the globe maps use two small parts of D3, in `js/vendor/`), works offline, and is built to run inside the [Kolibri](https://learningequality.org/kolibri/) Offline Learning Platform as an HTML5 app. It is a *Scored Game* made with [Edugame Kit](https://github.com/togetherings-org/edugame-kit), so its scoreboards show on [Edugame Hub](https://github.com/togetherings-org/edugame-hub). Scores are saved through SCORM 1.2 in Kolibri (and in the browser when played elsewhere).
 
@@ -13,7 +13,7 @@ A map game where you click the correct location of countries, capitals, and flag
 **Current version: 0.6.0** (see [CHANGELOG.md](CHANGELOG.md)).
 
 ## Live preview
-**[▶ Play Singe Maps in your browser: faya.togetherings.org/singe](https://faya.togetherings.org/singe/)**
+**[▶ Play Singe Maps in your browser: faya.games/singe](https://faya.games/singe/)**
 
 The site is built from the current `main` branch by Edugame Kit (`edugame pages`). It opens on a menu of the sets of maps (the kit's menu page: `menu.html` and `menu/`), in English or French, and each set has its own address (`/en/france/`, `/fr/world/`). A set gets a tick on the menu once a round in it counts. Scores there are saved in your own browser only, shared by every page of the site. Updates to `main` appear within a few minutes.
 
