@@ -13,6 +13,7 @@
     "id"
   ],
   "icon": "icon.svg",
+  "icon_wide": "art/wide.svg",
   "color": "#2d5d8a",
   "options": {
     "theme": "auto"
@@ -24,7 +25,7 @@
     "tools/*",
     "docs/*",
     "data/*",
-    "tests/*",
+    "tests/*", "art/*",
     "build/*",
     "README.md", "ACCESSIBILITY.md",
     "CHANGELOG.md",
@@ -249,6 +250,7 @@
   "packages": [
     {
       "id": "europe",
+      "icon_wide": "art/wide/europe.svg",
       "title": "package.europe",
       "description": "package.europe_about",
       "files": [
@@ -387,6 +389,7 @@
     },
     {
       "id": "asia",
+      "icon_wide": "art/wide/asia.svg",
       "title": "package.asia",
       "description": "package.asia_about",
       "files": [
@@ -509,6 +512,7 @@
     },
     {
       "id": "africa",
+      "icon_wide": "art/wide/africa.svg",
       "title": "package.africa",
       "description": "package.africa_about",
       "files": [
@@ -634,6 +638,7 @@
     },
     {
       "id": "oceania",
+      "icon_wide": "art/wide/oceania.svg",
       "title": "package.oceania",
       "description": "package.oceania_about",
       "files": [
@@ -714,6 +719,7 @@
     },
     {
       "id": "north-america",
+      "icon_wide": "art/wide/north-america.svg",
       "title": "package.north_america",
       "description": "package.north_america_about",
       "files": [
@@ -814,6 +820,7 @@
     },
     {
       "id": "south-america",
+      "icon_wide": "art/wide/south-america.svg",
       "title": "package.south_america",
       "description": "package.south_america_about",
       "files": [
@@ -883,6 +890,7 @@
     },
     {
       "id": "world",
+      "icon_wide": "art/wide/world.svg",
       "title": "package.world",
       "description": "package.world_about",
       "files": [
@@ -919,6 +927,7 @@
     },
     {
       "id": "physical-world",
+      "icon_wide": "art/wide/physical-world.svg",
       "title": "package.physical_world",
       "description": "package.physical_world_about",
       "files": [
@@ -952,6 +961,7 @@
     },
     {
       "id": "sierra-leone",
+      "icon_wide": "art/wide/sierra-leone.svg",
       "title": "package.sierra_leone",
       "description": "package.sierra_leone_about",
       "files": [
@@ -976,6 +986,7 @@
     },
     {
       "id": "us",
+      "icon_wide": "art/wide/us.svg",
       "title": "package.us",
       "description": "package.us_about",
       "files": [
@@ -1001,6 +1012,7 @@
     },
     {
       "id": "british-isles",
+      "icon_wide": "art/wide/british-isles.svg",
       "title": "package.british_isles",
       "description": "package.british_isles_about",
       "files": [
@@ -1035,6 +1047,7 @@
     },
     {
       "id": "france",
+      "icon_wide": "art/wide/france.svg",
       "title": "package.france",
       "description": "package.france_about",
       "files": [
@@ -1055,6 +1068,7 @@
     },
     {
       "id": "east-asia",
+      "icon_wide": "art/wide/east-asia.svg",
       "title": "package.east_asia",
       "description": "package.east_asia_about",
       "files": [
@@ -1094,6 +1108,7 @@
     },
     {
       "id": "guianas",
+      "icon_wide": "art/wide/guianas.svg",
       "title": "package.guianas",
       "description": "package.guianas_about",
       "files": [

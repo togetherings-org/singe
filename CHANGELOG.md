@@ -18,7 +18,11 @@ SINGE uses `major.minor.patch` version numbers. Builds made before versioning (v
 - The README starts with the icon beside the name, and links to what's next.
 
 ### Icon
-- **A new icon** in the Edugame house style (Edugame Kit's docs/ICONS.md): the globe on a blue rounded square, with an amber pin, so it shows on light and dark pages alike.
+- **A name logo, a mascot, and new pictures** (docs/PICTURES.md). The name is in waxy letters with a candle for its i, and
+  a brown capuchin monkey goes with it ("singe" is French for monkey). The square icon is the name on a faint world map.
+- **Wide pictures for Kolibri:** one for the whole game, and one for each of the 14 sets of maps, with its own places on
+  a folded map (`art/wide/`). `tools/pictures.js` draws them from the game's maps, and GitHub's checks say when they
+  need drawing again. They aren't part of the game's zips.
 ### SINGE is now Singe Maps
 - **The new name:** Singe Maps ("Cartes Singe" in French; "Mapas Singe", "Peta Singe", and "Ramani za Singe" in the drafts), in the header, on every platform, and in each set's title ("Singe Maps: France"). The About panel says that Singe stands for Studies in Geography. The game's id and its saves don't change, nor does the address of its website.
 - The game's messages for map makers, its code comments, and docs/GUIDE.md say Singe Maps too (togetherings-org/plans#19).

@@ -32,4 +32,11 @@
   - Plate edges by type, trenches, rifts, ridges, and the Ring of Fire: Bird's PB2002 boundary steps (`PB2002_steps.dat`, from the same paper as the Tectonic plates map, Open Data Commons Attribution License).
   - The seas' limits: as the Oceans and Seas maps (above).
 - **The globe:** drawn with [d3-geo](https://d3js.org/d3-geo) 1.12.1 and d3-array 1.2.4 by Mike Bostock (BSD 3-clause licence; d3-geo includes code from GeographicLib, MIT licence), in `js/vendor/` with their licences.
+- **The monkey** (`art/monkey/`, and in the pictures): the smiling face was made with Google's Gemini for Singe Maps, then
+  redrawn as shapes and changed by Singe Maps (smaller ears), which also made its other faces.
+- **The name's letters** (`art/singe-name.svg`): drawn from the font Lilita One by Juan Montoreano
+  ([SIL Open Font License 1.1](https://openfontlicense.org)), and changed by Singe Maps. The flame is the Togetherings
+  logo's, shaded.
+- **The icon and the wide pictures** (`icon.svg`, `art/wide.svg`, `art/wide/`): drawn from the game's maps
+  (`tools/pictures.js`), so their sources and licences are the maps' (above).
 - **Code:** MIT licence, see `LICENSE`.

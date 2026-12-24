@@ -92,6 +92,9 @@ jobs:
       - name: Check that data/geodata is up to date
         if: steps.what.outputs.game == 'true'
         run: python3 tools/geodata.py --check
+      - name: Check that the pictures are up to date with the maps
+        if: steps.what.outputs.game == 'true'
+        run: node tools/pictures.js --check
       - name: Make the zip
         if: steps.what.outputs.game == 'true'
         id: zip
