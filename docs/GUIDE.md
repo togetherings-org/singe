@@ -20,11 +20,11 @@ Three kinds of material, each in its own place: words in `lang/`, content (the m
 | `maps/<map>/lang/<code>.json` | the map's text in another language (title, region and capital names, info) | **yes** |
 | `maps/places/places.js`, `maps/places/lang/` | the PLACE CATALOGUE: every place of the World and continent maps, with its capital, note, flag, and claims, and their translations (see "The place catalogue") | **yes** |
 | `maps/<map>/flag.svg`, `maps/world/flags/` | the menu card's picture, and flag images for Flags mode | add files |
-| `icon.svg` | the icon | - |
-| `tools/` | Python scripts that make the shapes files (only needed to add or reshape a map) | - |
+| `icon.svg`, `art/` | the icon, the wide pictures for Kolibri, the name, and the monkey ([PICTURES.md](PICTURES.md)) | with `tools/pictures.js` |
+| `tools/` | Python scripts that make the shapes files (only needed to add or reshape a map), and `pictures.js`, which draws the pictures | - |
 | `tests/` | `python -m tests.e2e_browser` plays every package in a browser | - |
 
-The kit builds `edugame.js`, `kolibri-game.json` and the rest into each zip, so don't add those here. `tools/`, `docs/`, `data/`, `tests/`, and the notes are left out of the zips (`exclude` in `edugame.json`).
+The kit builds `edugame.js`, `kolibri-game.json` and the rest into each zip, so don't add those here. `tools/`, `docs/`, `data/`, `tests/`, `art/`, and the notes are left out of the zips (`exclude` in `edugame.json`).
 
 ## Options
 The kit puts a header at the top of the page: the game's title (the package's, like "Singe Maps: France"), and an **Options** button. Its panel has Appearance (Light, Dark, or Auto: follows the device) and Language (each language written in itself). The appearance shows straight away; the language changes on Apply. On the Edugame Hub games page, which shows the title already, the header has only the button.
