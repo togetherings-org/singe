@@ -1144,5 +1144,5 @@
       ]
     }
   },
-  "catalogue": {"category": "game", "kolibri": {"categories": ["social_sciences"], "activities": ["practice", "explore"]}, "themes": ["sierra-leone", "our-world"], "players": "solo", "try_next": ["beacon-hunt"]}
+  "catalogue": {"category": "game", "kolibri": {"categories": ["social_sciences"], "activities": ["practice", "explore"]}, "themes": ["sierra-leone", "our-world"], "players": "solo"}
 }
