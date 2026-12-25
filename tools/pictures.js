@@ -5,8 +5,7 @@
      art/wide/<set>.svg   a wide picture for each set of maps: its places on a folded map, a few in the answer colours
      pics/<set>.svg       the same picture with plainer coasts, small enough for the game's zip: at the top of its menu
      maps/<map>/small.js  the small map on each menu card of the continents' maps
-     js/pictures.js       the game's small pictures: the monkey's faces, the candle lit and out, and the badge
-     menu/badge.svg       the badge again, for the website's menu
+     art/candle-lit.svg, art/candle-out.svg  the name's candle, for the menu (edugame.json's "look" names them)
 
    Run it again when a map's shapes change, or to change what's coloured (SETS and WORLD below):
      node tools/pictures.js
@@ -425,7 +424,7 @@ function smallMaps(id) {
 `;
 }
 
-// ---------- the game's small pictures ----------
+// ---------- the candle (edugame.json's "look" gives it to Edugame Kit, with the monkey's faces) ----------
 const DARK = "#0b1d2e";
 const oneLine = s => s.replace(/>\s+</g, "><").trim();
 // The candle of the name's i, by itself: lit, and out (its flame gone, the wick still there).
@@ -444,32 +443,6 @@ ${lit ? `<path d="${flame}" transform="${at}" ${edge} stroke-width="4.07"/>`
 <path d="${wick}" stroke="#5a3416" stroke-width="3.8" stroke-linecap="round"/>
 ${lit ? `<g transform="${at}"><path d="${flame}" fill="url(#singe-5)"/><path d="${heart}" fill="url(#singe-6)"/></g>` : ""}</svg>`);
 }
-// The badge for a goal reached: a gold seal with a tick on green, and (the big one, on the results page) two ribbons.
-function badge(ribbons) {
-  const n = 14, point = (r, k) => [50 + r * Math.sin(k * Math.PI / n), 50 - r * Math.cos(k * Math.PI / n)].map(v => +v.toFixed(1)).join(" ");
-  let seal = "M" + point(41, -1);
-  for (let k = 0; k < n; k++) seal += "A9.6 9.6 0 0 1 " + point(41, 2 * k + 1);
-  const tail = (a, b, c, d) => `<path d="M${a} 78L${b} 124 ${c} 114 ${d} 119 ${50} 84z" fill="#2a6398" stroke="${DARK}" stroke-width="4" stroke-linejoin="round"/>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 ${ribbons ? 128 : 100}"><defs><linearGradient id="g" x2="0" y2="1">` +
-    `<stop offset="0" stop-color="#fde08f"/><stop offset=".55" stop-color="#fbbf24"/><stop offset="1" stop-color="#f59e2c"/></linearGradient></defs>` +
-    (ribbons ? tail(20, 9, 22, 35) + tail(80, 91, 78, 65) : "") +
-    `<path d="${seal}z" fill="url(#g)" stroke="${DARK}" stroke-width="4" stroke-linejoin="round"/>` +
-    `<circle cx="50" cy="50" r="31" fill="#007a58" stroke="#fff8ef" stroke-width="4"/>` +
-    `<path d="M35.5 51.5l10.5 10.5 19.5-22" fill="none" stroke="#ffffff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-}
-// The faces share most of their drawing: each part is kept once, and a face is the list of its parts.
-function gamePictures() {
-  const parts = [], faces = {};
-  for (const f of ["smiling", "excited", "confused", "winking", "surprised"])
-    faces[f] = (read("art/monkey/" + f + ".svg").replace(/<title>[^]*?<\/title>/, "").replace(/ id="[^"]*"/g, "").match(/<[^>]+>/g))
-      .map(tag => { if (!parts.includes(tag)) parts.push(tag); return parts.indexOf(tag); });
-  const text = JSON.stringify({ parts, faces, candle: { lit: candle(true), out: candle(false) }, badge: { small: badge(false), big: badge(true) } });
-  return `// The game's small pictures: the monkey's faces (each a list of its parts), the logo's candle, and the badge.
-// Drawn by tools/pictures.js from art/: run it again after changing one.
-window.SingePictures = ${text};
-`;
-}
-
 function faintWorld(w, wide) {
   const at = p => [p[0] * w.scale + (wide ? 160 : 128) - (w.middle + 180) * 20 * w.scale, p[1] * w.scale + w.top];
   const frame = wide ? FRAME : [-4, -4, 260, 260], plain = [], bright = [], found = new Set();
@@ -500,8 +473,8 @@ ${monkey(259, 90, 103, true)}`);
     out["pics/" + id + ".svg"] = menuPicture(id);
     if (setOf(id).places) out["maps/" + setOf(id).places + "/small.js"] = smallMaps(id);
   }
-  out["js/pictures.js"] = gamePictures();
-  out["menu/badge.svg"] = badge(false);
+  out["art/candle-lit.svg"] = candle(true) + "\n";
+  out["art/candle-out.svg"] = candle(false) + "\n";
   return out;
 }
 

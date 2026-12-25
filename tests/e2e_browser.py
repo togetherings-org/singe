@@ -252,7 +252,7 @@ def check_groups(browser, errors, shots):
         assert page.locator(".nextTag").count() == 1 and "Next" in btn("africa_north", "regions").inner_text()
 
         # the circles' numbers are keys: 2 opens the second map
-        assert [t.strip() for t in page.locator(".modeBtn .mapNo").all_inner_texts()] == [str(n) for n in range(1, 8)]
+        assert [t.strip() for t in page.locator(".modeBtn .eg-mark").all_inner_texts()] == [str(n) for n in range(1, 8)]
         page.keyboard.press("2")
         page.locator("#row1.learning").wait_for()
         assert page.locator("#mapBox .region[data-name='Ghana']:not(.inactive)").count() == 1, "2 opened another map"
@@ -286,20 +286,20 @@ def check_groups(browser, errors, shots):
         page.locator("#playBtn").click()
         page.evaluate(PLAY_BADLY)
         page.locator("#results:not(.hidden)").wait_for()
-        assert page.locator("#resMonkey").get_attribute("data-face") == "confused" and page.locator("#resBadge").is_hidden()
+        assert page.locator("#resMonkey").get_attribute("data-face") == "lost" and page.locator("#resBadge").is_hidden()
         page.locator("#menuBtn").click()
-        assert btn("africa_southern", "regions").locator(".badge").count() == 0
+        assert btn("africa_southern", "regions").locator(".eg-badge").count() == 0
 
         # a practice map, with every answer right: its goal is reached; the set isn't finished
         btn("africa_central", "regions").click()
         page.locator("#playBtn").click()
         page.evaluate(PLAY_RIGHT)
         page.locator("#results:not(.hidden)").wait_for()
-        assert page.locator("#resMonkey").get_attribute("data-face") == "excited" and page.locator("#resBadge").is_visible()
+        assert page.locator("#resMonkey").get_attribute("data-face") == "won" and page.locator("#resBadge").is_visible()
         page.locator("#menuBtn").click()
         assert page.locator('.gameBox.met .modeBtn[data-map="africa_central"]').count() == 1
-        assert btn("africa_central", "regions").locator(".badge").count() == 1      # the badge, in the number's place
-        assert btn("africa_central", "regions").locator(".mapNo").count() == 0
+        assert btn("africa_central", "regions").locator(".eg-badge").count() == 1      # the badge, in the number's place
+        assert btn("africa_central", "regions").locator(".eg-mark").count() == 0
         assert page.locator(".groupDone").inner_text() == "1 of 5 done"
         assert page.evaluate("window.finished") == 0, "a practice map finished the set"
 

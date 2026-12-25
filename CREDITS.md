@@ -39,7 +39,7 @@
   logo's, shaded.
 - **The titles' font** (`fonts/singe-title.woff2`): Lilita One too, under the
   [SIL Open Font License 1.1](fonts/OFL-title.txt), cut to the letters the game uses, with some accented letters added, and
-  renamed Singe Title (`tools/title_font.py`).
+  renamed Singe Title (with `edugame fonts --title`).
 - **The icon, the wide pictures, and the menus' pictures** (`icon.svg`, `art/wide.svg`, `art/wide/`, `pics/`,
   `maps/*/small.js`): drawn from the game's maps
   (`tools/pictures.js`), so their sources and licences are the maps' (above).

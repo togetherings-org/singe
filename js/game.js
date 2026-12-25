@@ -591,24 +591,14 @@
     }
     return a;
   }
-  // ---- The game's small pictures (js/pictures.js, drawn by tools/pictures.js) ----
-  var PICTURES = window.SingePictures || { parts: [], faces: {}, candle: {}, badge: {} };
-  function pictureUrl(svg) { return svg ? 'data:image/svg+xml,' + encodeURIComponent(svg) : ''; }
-  var faceUrls = {};
-  function faceUrl(name) {
-    if (!faceUrls[name]) faceUrls[name] = pictureUrl((PICTURES.faces[name] || []).map(function (k) { return PICTURES.parts[k]; }).join(''));
-    return faceUrls[name];
-  }
-  // The monkey beside the question: smiling while it waits and in Learn, excited after a right answer, confused after a
-  // wrong one, winking when the answer is shown, and surprised at a click that isn't a mistake (a part of the country,
-  // a disputed place). Only a picture: the line beside the question says the same in words.
-  function face(name) {
-    var m = $('monkey');
-    m.src = faceUrl(name);
-    m.classList.remove('pop');
-    void m.offsetWidth;                                // (so the little jump starts again)
-    if (name !== 'smiling') m.classList.add('pop');
-  }
+  // ---- The look: Edugame Kit's (EduGame.look, its docs/LOOK.md), with the colours, the monkey's faces, and the candles that
+  // "look" in edugame.json names ----
+  var look = EduGame.look;
+  // The monkey beside the question: smiling while it waits and in Learn ("waiting"), excited after a right answer ("right"),
+  // confused after a wrong one ("wrong"), winking when the answer is shown ("shown"), and surprised at a click that isn't
+  // a mistake ("almost": a part of the country, a disputed place). Only a picture: the line beside the question says the
+  // same in words.
+  function face(mood) { look.face($('monkey'), mood); }
   // Small pictures on buttons: Learn's pages and the menu's optional games.
   var ICONS = {
     regions: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M4 7l5-3 6 2 5-2-1 7 1 6-6 3-5-2-6 1 2-6z"/><path d="M10 4.5l1 6-6 2.5M11 10.500l8 .5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
@@ -619,41 +609,21 @@
   function addIcon(node, name) { if (ICONS[name]) node.insertAdjacentHTML('afterbegin', ICONS[name]); }
 
   // ---- The game's row and the map's room (index.html, "The game's row") ----
-  // The row goes in the kit's header where there's room, so the map gets the rest of the window; otherwise it's a row
-  // of its own above the map. Widths are in the root font's size, so a bigger text size counts as a smaller window.
+  // The kit puts the row in the header where there's room, so the map gets the rest of the window; otherwise it's a row
+  // of its own above the map.
+  var bar = look.row({ row: $('row1'), home: $('bar'), area: $('mapWrap'), answer: $('feedback'), over: $('mapTop'), auto: false,
+    on: function () { return inGame() && !!g.map; }, fit: fitPrompt });
   function placeRow() {
-    var header = document.querySelector('.eg-header'), row = $('row1'), on = inGame() && !!g.map, cl = document.body.classList;
-    var em = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1, vw = window.innerWidth / em, vh = window.innerHeight;
-    var one = on && !!header && (vw >= 1000 || (vh <= 480 && vw >= 600));
-    if (one) { if (row.parentNode !== header) header.insertBefore(row, header.querySelector('.eg-buttons')); }
-    else if (row.parentNode !== $('bar')) $('bar').appendChild(row);
-    cl.toggle('playing', on);
-    cl.toggle('world', on && !!g.map.wrap && !g.map.window);
-    cl.toggle('oneRow', one);
-    cl.toggle('small', vw < 1000);
-    cl.toggle('narrow', vw < 600);
-    cl.toggle('noName', one && vw < 1000);
-    row.classList.toggle('iconsOnly', vw < 600);
-    if (!on) return;
-    var line = $('feedback'), place = vw < 1000 ? $('mapTop') : $('bubble');
-    if (line.parentNode !== place) place.appendChild(line);
-    // Too little room still (long words, big text): the game's name gives way first, then the words on Learn's pages.
-    if (one && $('ask').clientWidth < 420) cl.add('noName');
-    if (row.scrollWidth > row.clientWidth + 1) row.classList.add('iconsOnly');
-    fitPrompt();
+    document.body.classList.toggle('world', inGame() && !!g.map && !!g.map.wrap && !g.map.window);
+    bar.place();
   }
   // The room for the map: everything under the row.
-  function mapRoom() {
-    var b = $('mapWrap').getBoundingClientRect(), edge = window.innerWidth < 600 || window.innerHeight <= 480 ? 6 : 12;
-    return { w: b.width, h: Math.max(200, window.innerHeight - (b.top + (window.pageYOffset || 0)) - edge) };
-  }
-  function fillRoom() { $('mapBox').style.height = mapRoom().h + 'px'; }
+  function mapRoom() { return bar.room(); }
+  function fillRoom() { bar.fill($('mapBox')); }
   // The question's words are as big as fits on two lines of the row (a long name in a narrow window: three, smaller).
   function fitPrompt() {
-    var p = $('prompt'), room = 38, lowest = 12.5;
-    p.style.fontSize = '';
-    if (g.mode === 'practice' || g.mode === 'flags') return;
-    for (var f = parseFloat(getComputedStyle(p).fontSize); f > lowest && (p.offsetHeight > room || p.scrollWidth > p.clientWidth + 1); f -= 0.5) p.style.fontSize = f + 'px';
+    if (g.mode === 'practice' || g.mode === 'flags') $('prompt').style.fontSize = '';
+    else look.fit($('prompt'));
   }
   function show(screenId) {
     ['menu', 'game', 'results', 'learn'].forEach(function (id) { $(id).classList.toggle('hidden', id !== screenId); });
@@ -741,7 +711,7 @@
     list.innerHTML = '';
     list.className = '';
     $('menuTitle').textContent = menuTitle();
-    Array.prototype.forEach.call($('menuUnder').querySelectorAll('.finish, .candles'), function (old) { old.parentNode.removeChild(old); });
+    Array.prototype.forEach.call($('menuUnder').querySelectorAll('.finish, .eg-progress'), function (old) { old.parentNode.removeChild(old); });
     menuSources();
     if (!MAPS.length) {
       list.textContent = tr('menu.no_maps');
@@ -805,7 +775,7 @@
       list.appendChild(card);
     });
     $('menuDone').textContent = count.total ? tr('menu.done', { n: count.done, total: count.total }) : '';
-    if (count.total) $('menuUnder').insertBefore(candles(count.done, count.total), $('menuDone'));
+    if (count.total) $('menuUnder').insertBefore(look.progress(count.done, count.total), $('menuDone'));
   }
   /* ---- The menu of a set in groups (the Countries of the world: maps with a "group" setting) ----
      At the top, what finishes the set; then the maps in groups: Practice, Final review, and Extra. A map's main game
@@ -821,7 +791,9 @@
       words.appendChild(el('b', '', tr(done ? 'menu.finished_title' : 'menu.finish_title')));
       words.appendChild(el('span', '', tr(done ? 'menu.finished_how' : 'menu.finish_how',
         { pct: goalFor(need[0].map, need[0].mode), mode: modeLabel(need[0].mode, need[0].map) })));
-      top.appendChild(badge());
+      var won = look.badge();
+      if (!done) won.classList.add('eg-still');         // (still to be won)
+      top.appendChild(won);
       top.appendChild(words);
       $('menuUnder').appendChild(top);
     }
@@ -835,7 +807,7 @@
       var sec = el('section', 'mapGroup'), head = el('div', 'groupTop');
       head.appendChild(el('h3', '', tr('menu.group_' + group)));
       if (group === 'practice') {
-        head.appendChild(candles(maps.filter(function (m) { return gameDone(m, 'regions'); }).length, maps.length));
+        head.appendChild(look.progress(maps.filter(function (m) { return gameDone(m, 'regions'); }).length, maps.length));
         head.appendChild(el('span', 'groupDone', tr('menu.done', { n: maps.filter(function (m) { return gameDone(m, 'regions'); }).length, total: maps.length })));
       }
       sec.appendChild(head);
@@ -843,25 +815,6 @@
       maps.forEach(function (m) { sec.appendChild(groupCard(m, m === next, ++number)); });
       list.appendChild(sec);
     });
-  }
-  // The badge for a goal reached. Only a picture (alt ''): the words beside it say it too.
-  function badge() {
-    var i = el('img', 'badge');
-    i.alt = ''; i.src = pictureUrl(PICTURES.badge.small);
-    return i;
-  }
-  // The logo's candle for each practice map, or on a menu without groups for each goal, lit once it's reached (the lit ones
-  // first). Six at most: with more than that, one candle, lit when they're all done.
-  function candles(lit, total) {
-    var box = el('span', 'candles'), n = total > 6 ? 1 : total;
-    if (total > 6) lit = lit === total ? 1 : 0;
-    box.setAttribute('aria-hidden', 'true');           // ("2 of 5 done" is beside them)
-    for (var k = 0; k < n; k++) {
-      var i = el('img');
-      i.alt = ''; i.src = pictureUrl(PICTURES.candle[k < lit ? 'lit' : 'out']);
-      box.appendChild(i);
-    }
-    return box;
   }
   // The small map on a card (maps/<map>/small.js, drawn by tools/pictures.js): the continent, this map's places coloured.
   function smallMap(map) {
@@ -916,8 +869,9 @@
         words.appendChild(line);
         // its number (the key that opens it) until the goal is reached, then the badge
         b.setAttribute('data-number', number);
-        if (met) b.appendChild(badge());
-        else { var no = el('span', 'mapNo', String(number)); no.setAttribute('aria-hidden', 'true'); b.appendChild(no); }
+        var no = look.mark(number, met);
+        no.setAttribute('aria-hidden', 'true');
+        b.appendChild(no);
         b.appendChild(words);
       }));
     }
@@ -944,7 +898,7 @@
     var n = playsOf(id);
     b.appendChild(el('small', '', scores[id] ? bestLine(id) : tr(n ? 'menu.no_result' : 'menu.not_played')));
     if (n) b.appendChild(el('small', '', tr('menu.played', { n: n })));
-    if (goal && completed(id, goal)) { b.classList.add('met'); b.title = tr('menu.goal_met'); b.appendChild(badge()); }
+    if (goal && completed(id, goal)) { b.classList.add('met'); b.title = tr('menu.goal_met'); b.appendChild(look.badge()); }
     if (goal) { count.total++; if (completed(id, goal)) count.done++; }
   }
   function langNote(card, map) {
@@ -1440,7 +1394,7 @@
   // and smaller again where all of it is on a phone's screen; zooming in brings them back to full size.
   function circlePx(px) {
     if (g.wrap && !g.view) return Math.max(4.5, Math.min(7.5, px * g.map.size[0] * 0.0065));
-    return document.body.classList.contains('narrow') ? 8.5 : 10;
+    return document.body.classList.contains('eg-narrow') ? 8.5 : 10;
   }
   var CIRCLE_GAP = 1.5;              // room between two circles, in screen pixels
 
@@ -1677,7 +1631,7 @@
   // the middle; a small one's sits over it or beside it, at least FLAG_MIN big, on the sea or over the places round it,
   // with a line back to the place when it isn't on it. Zooming in makes room, so more of them sit on their own place.
   // (Half a flag's height, in screen pixels. The picture keeps its own shape inside a space 1.5 times as wide as tall.)
-  function flagMin() { return document.body.classList.contains('small') || (g.wrap && !g.view) ? 6.5 : 8; }    // (smaller on a phone, and on the whole World)
+  function flagMin() { return document.body.classList.contains('eg-small') || (g.wrap && !g.view) ? 6.5 : 8; }    // (smaller on a phone, and on the whole World)
   var FLAG_MAX = 20, FLAG_GAP = 3, flagShape = {};     // flagShape: the shapes (width / height) of the pictures loaded
   // The flags of the main map, or of one box under a world map (ins). A place in a box has its flag there.
   function placeFlags(parent, map, ins) {
@@ -2309,12 +2263,12 @@
     focusMap();
     if (practice) {
       showPrompt();
-      face('smiling');
+      face('waiting');
       learnHint(true);
     } else {
       g.target = undefined;
       nextTarget();
-      face('smiling');
+      face('waiting');
       tick();
       g.timer = setInterval(tick, 500);    // the count-up timer
       EG.start({ board: saveId(map, mode) });    // the helper times the round
@@ -2385,16 +2339,13 @@
   // The line about the last answer, with a tick or a cross when it's right or wrong (kind); screen readers read it out
   // (the kit's EduGame.say)
   function setFeedback(text, kind) {
-    var f = $('feedback');
-    f.textContent = text;
-    f.className = (kind || '') + (text.length > 60 ? ' long' : '');
-    if (text && (kind === 'right' || kind === 'wrong')) f.insertAdjacentHTML('afterbegin', '<i aria-hidden="true">' + (kind === 'right' ? '\u2713' : '\u2717') + '</i>');
+    look.answer($('feedback'), text, kind);
     if (text && kind !== 'hintline') EduGame.say(text);
   }
   // Learn's hint. Beside the monkey in a wide window; over the map on a small screen, until the map is first touched.
   function learnHint(on) {
     if (!g.map || g.mode !== 'practice') return;
-    setFeedback(on && document.body.classList.contains('small') ? tr('prompt.practice') : '', 'hintline');
+    setFeedback(on && document.body.classList.contains('eg-small') ? tr('prompt.practice') : '', 'hintline');
   }
   function showPrompt() {
     if (g.mode === 'practice') $('prompt').textContent = tr('prompt.practice');
@@ -2569,7 +2520,7 @@
       addCls(shape, 'notmain'); drawPointers();
       setTimeout(function () { remCls(shape, 'notmain'); drawPointers(); }, 700);
       setFeedback(text);
-      face('surprised');
+      face('almost');
     }
     if (g.mode !== 'capitals' && [].concat(pickedR.part_of || []).indexOf(askedR.name) >= 0) {
       notWrong(tr('feedback.not_main', { name: regionStr(g.map, askedR, 'name') }));
@@ -2613,7 +2564,7 @@
       }
       g.found++;
       if (!g.pending.length && !g.skipped.length) finishGame();
-      else { nextTarget(takeNext()); if (!g.tries) setFeedback(tr('feedback.right'), 'right'); face('excited'); }
+      else { nextTarget(takeNext()); if (!g.tries) setFeedback(tr('feedback.right'), 'right'); face('right'); }
     } else {
       // ---- wrong ----
       g.wrong++; g.tries++; g.triesOf[g.target] = g.tries;
@@ -2622,10 +2573,10 @@
       var left = MAX_TRIES - g.tries;
       if (left > 0) {
         setFeedback(tr('feedback.retry', { n: left }), 'wrong');
-        face('confused');
+        face('wrong');
       } else {
         setFeedback(tr('feedback.hint'), 'wrong');
-        face('winking');
+        face('shown');
         addCls(shapeEls(g.target), 'hint');   // reveal the answer
         drawPointers();
       }
@@ -2661,12 +2612,7 @@
     var acc = x.acc, secs = x.secs, goal = x.goal, r = x.r, best = r.kept, won = !!goal && acc >= goal;
     {
       // The monkey, and at the top right the badge, every time the goal is reached (a game with no goal has no badge)
-      var mood = goal && !won ? 'confused' : 'excited';
-      $('resMonkey').src = faceUrl(mood);
-      $('resMonkey').setAttribute('data-face', mood);
-      $('resBadge').classList.toggle('hidden', !won);
-      $('resBadge').classList.toggle('pop', won);
-      $('resBadge').firstChild.src = pictureUrl(PICTURES.badge.big);
+      look.result({ won: goal ? won : null, mascot: $('resMonkey'), badge: $('resBadge') });
       $('resMap').textContent = tr('results.map', { map: mapStr(g.map, 'name'),
         mode: g.map.model ? globeStr(g.map.base, 'models', g.map.model.id, 'title') : modeLabel(g.mode, g.map) });
       $('resAcc').textContent = tr('results.pct', { pct: acc });
