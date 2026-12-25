@@ -7,6 +7,13 @@ SINGE uses `major.minor.patch` version numbers. Builds made before versioning (v
 - **Dark on a dark device** (#34): Singe Maps now starts on the kit's Automatic theme, so it opens in its dark colours
   on a device set to dark. Anyone who has chosen a theme in Options keeps it. (It had its dark theme already; it
   started on light.)
+- **A name that suits each map** for the game that was called Regions everywhere (#50): Countries on every map of the
+  Countries of the world (Places on the World's territories), Districts and Places for Sierra Leone, States for the United
+  States, Nations and islands for the British Isles, and Guianas for the Guianas. France, and Japan, Korea, and Taiwan, stay
+  as they were. Only the words change: the settings, saves, and scoreboards' ids are the same.
+- **Shorter scoreboard names:** a map's name alone ("Northern Europe", not "Northern Europe: regions"), with more where the
+  name isn't clear on its own ("World: rivers", "Oceania: Micronesia").
+- Learn's line and the Flags question say "place", not "region or city", so they fit every map.
 - **Peaks and reefs in the dark theme** stand apart from the green of a found one with colour blindness too: peaks
   not found yet are a golden tan (`#b69554`, was `#a98a6d`, which looked like the green with deuteranopia), and
   reefs not found yet a grey teal (`#336b66`, was `#2d7f74`). The other map colours in dark were checked and stay.

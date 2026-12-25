@@ -319,7 +319,7 @@ def check_guianas(game):
     """The Guianas: five places, and a Languages mode that asks for a language."""
     card = game.locator("#menu .mapCard")
     labels = [t.strip() for t in card.locator(".modeBtn b").all_inner_texts()]
-    assert labels == ["Apprendre", "Régions", "Capitales", "Drapeaux", "Langues"], labels
+    assert labels == ["Apprendre", "Guyanes", "Capitales", "Drapeaux", "Langues"], labels
     card.locator(".modeBtn").nth(4).click()                                           # Languages
     game.locator("#prompt:not(:empty)").wait_for()
     assert game.locator("#total").inner_text() == "5"

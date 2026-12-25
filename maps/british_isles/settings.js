@@ -28,6 +28,7 @@
   skip: true,
   nudge_zoom_levels: 2,
   modes: { practice: true, regions: true, capitals: true, flags: true },
+  mode_labels: { regions: 'mode.nations_islands' },
   in_game: [
     'England', 'Scotland', 'Wales', 'Northern Ireland', 'Ireland', 'Isle of Man', 'Jersey', 'Guernsey', 'Cornwall', 'Isle of Wight',
     'Hebrides', 'Orkney Islands', 'Shetland Islands'

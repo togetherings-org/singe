@@ -52,6 +52,7 @@
   pass_accuracy: { regions: 80, capitals: 0, flags: 0 },
   skip: true,
   modes: { practice: true, regions: true, capitals: true, flags: false },
+  mode_labels: { regions: 'mode.districts' },
 
   regions: {
     'Kailahun': {

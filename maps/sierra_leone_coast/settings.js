@@ -22,6 +22,7 @@
   pass_accuracy: { regions: 80 },
   skip: true,
   modes: { practice: true, regions: true, capitals: false, flags: false },
+  mode_labels: { regions: 'mode.places' },
   regions: {
     'Sierra Leone River Estuary': { info: 'The wide, salty mouth (estuary) of the Rokel River and the Bankasoka River (Port Loko Creek), 6 to 16 km across. Freetown lies on its south shore and Lungi on its north shore. It is one of the largest natural harbours in the world, and a protected wetland.' },
     'Scarcies River Estuary': { info: 'The estuary where the Great Scarcies and the Little Scarcies meet the sea, among mangrove islands. Its swamps are cleared for rice farming.' },

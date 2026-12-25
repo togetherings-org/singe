@@ -34,6 +34,7 @@
   skip: true,
   pass_accuracy: { regions: 80, capitals: 0, flags: 0, languages: 0 },
   modes: { practice: true, regions: true, capitals: true, flags: true, languages: true },
+  mode_labels: { regions: 'mode.guianas' },
   in_game: ['Guayana (Venezuela)', 'Guyana', 'Suriname', 'French Guiana', 'Amapá (Brazil)'],
 
   regions: {

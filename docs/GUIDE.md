@@ -95,6 +95,24 @@ Saved per board in SCORM `suspend_data` by Edugame Kit's helper: `{"_v":1,"sierr
 
 **0.3.0 change.** A round now counts (is kept, and sets SCORM "passed") when its accuracy reaches that mode's goal; a goal of 0 means every round counts. Before 0.3.0, "passed" needed every goal in every map to be met. A round below the goal still adds to "times played" but does not replace the best result.
 
+## What the Regions game is called
+The game that asks for a map's places is `regions` everywhere in the code, the saves, and the board ids. What players see
+is a name that suits the map, set with `mode_labels` in its settings (a map listed twice can set its own in `variants`):
+`mode_labels: { regions: 'mode.countries' }` gives the word key in `lang/`. Without it, it's "Regions".
+
+| Maps | Name |
+|---|---|
+| Countries of the world | Countries (Places on "World: territories and other places": none of them is a UN country) |
+| Sierra Leone | Districts; Places on its coast and land maps |
+| United States | States |
+| British Isles | Nations and islands |
+| The Guianas | Guianas |
+| France; Japan, Korea, and Taiwan | Regions (and Countries, on the map of the countries) |
+
+**Scoreboards** (`board.*` in `lang/`; Edugame Hub shows them) are written one by one. A map's main game has the map's
+name alone ("Northern Europe"), and says more where that isn't clear away from its menu: "World: rivers" (Sierra Leone has
+rivers too), "Oceania: Micronesia" (also a country), "Sierra Leone: districts".
+
 ## Learn first
 A map with `learn_first: true` in its settings starts with one button, **Play**, which opens Learn (with "Learn the map
 first, then play" under it). Learn then has a Play button of its own (in the game bar, next to Back). Once one of the
@@ -213,7 +231,7 @@ in `edugame.json`: `east_asia` (scope `un`: the six countries) and `east_asia_re
 It brought these settings, which any map can use (`maps/east_asia/settings.js` explains each):
 - `card`: the id of another map whose menu card this map's buttons join (Learn first, then the host's, then this
   map's), so two maps from one shapes file show as one card. Each keeps its own boards.
-- `mode_labels`: another name for a mode's button and results, such as `{regions: 'mode.countries'}`.
+- `mode_labels`: another name for a mode's button, Learn's totals, and results ("What the Regions game is called", below).
 - `chains`: dashed outlines from the shapes file's `ch`, clickable inside (a place with no shape of its own, such as
   Honshu, is only its outline).
 - `within` on a region: the place it is inside of; clicking it when that place is asked for is not a mistake.
