@@ -87,7 +87,8 @@ The settings files are in the default language (the first in `languages` in `edu
    for a map drawn with a projection and with distant regions moved closer).
 3. Copy `maps/sierra_leone/settings.js` to `maps/my_country/settings.js` and edit it.
 4. Add the map to a package in `edugame.json`: its folder to the package's `files` (`"maps/my_country/*"`) and its name to the package's `config.maps`. Add scoreboard names for its boards (`my_country`, `my_country_capitals`, `my_country_flags`) to `scoring.boards.names`, with the words in each `lang/<code>.json` (`board.my_country`...).
-5. Optional: put a picture (such as a flag) in `maps/my_country/` and set `image: 'maps/my_country/flag.svg'` in the settings file; it appears on the map's menu card, scaled to fit.
+5. Run `node tools/pictures.js` for the pictures of a new package ([PICTURES.md](PICTURES.md)): it chooses what to show, so look at them.
+6. Optional: put a picture (such as a flag) in `maps/my_country/` and set `image: 'maps/my_country/flag.svg'` in the settings file; it appears on the map's menu card, scaled to fit.
 
 Run `edugame preview . --package <package>` and check the console (F12) for warnings about mismatched names.
 
