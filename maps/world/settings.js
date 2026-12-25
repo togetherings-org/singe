@@ -77,13 +77,14 @@
                  blurb: 'Find every country, territory, and island of the world' },
     world_other: { name: 'World: territories and other places',
                    blurb: 'Find the places on the map of all countries and territories that are not UN countries',
-                   not_un: true }
+                   not_un: true, mode_labels: { regions: 'mode.places' } }   // (none of them is a UN country)
   },
   insets: { caribbean: { title: 'Caribbean Islands' }, pacific: { title: 'Pacific Islands' } },
   pass_accuracy: { regions: 80, capitals: 0, flags: 0 },
   skip: true,
   nudge_zoom_levels: 2,
   modes: { practice: true, regions: true, capitals: true, flags: true },
+  mode_labels: { regions: 'mode.countries' },
 
   regions: {
     'Bahrain': {

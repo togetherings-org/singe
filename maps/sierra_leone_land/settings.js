@@ -20,6 +20,7 @@
   pass_accuracy: { regions: 80 },
   skip: true,
   modes: { practice: true, regions: true, capitals: false, flags: false },
+  mode_labels: { regions: 'mode.places' },
   regions: {
     'Coastal swamps': { info: 'The low land along the coast and the lower courses of the rivers, below about 30 m: mangrove swamps (part of the Guinean mangroves that line the coast of West Africa), beaches, and grassland that floods in the rainy season (the bolilands). Much of it is farmed for rice.' },
     'Interior plains': { info: 'Rolling land between the coastal swamps and the plateau, about 30 to 250 m high, with grassland, farmland, and forest.' },
