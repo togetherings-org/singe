@@ -37,6 +37,7 @@ jobs:
     name: Kit
     uses: togetherings-org/edugame-kit/.github/workflows/game.yml@finish-without-completing
     with:
+      kit: edugame-kit @ git+https://github.com/togetherings-org/edugame-kit@finish-without-completing   # until v0.9.1 is published: then this line goes, and the one above says @v0.9.1
       browser-tests: python -m tests.e2e_browser --screenshots screenshots
       kolibri-packages: all
       kolibri-jobs: 4                      # 14 sets of maps: about a quarter of the time
