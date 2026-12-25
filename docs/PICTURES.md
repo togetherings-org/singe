@@ -14,12 +14,13 @@ picture is at the top of its menu, and the monkey, the candle, and the badge are
 | `art/monkey/` | the monkey's face, smiling, surprised, excited, confused, and winking |
 | `pics/<set>.svg` | the set's wide picture with plainer coasts, small enough for the game's zip: at the top of its menu |
 | `maps/<map>/small.js` | the small maps on the menu's cards: a practice map's places on its continent, with a dot for one too small to see |
-| `js/pictures.js` | the game's small pictures: the monkey's faces (each part drawn once), the candle lit and out, and the badge |
-| `menu/badge.svg` | the badge, for the website's menu |
+| `art/candle-lit.svg`, `art/candle-out.svg` | the candle, lit and out, for the menus |
 
 `node tools/pictures.js` draws all of them but the name and the monkey, which it uses, from the game's own maps. **Run it
 again when a map's shapes or places change** (GitHub's checks say when they're out of date), and never edit those files by
-hand. What each picture shows is in `SETS` and `WORLD` at the top of the script. `art/` is left out of the game's zips.
+hand. What each picture shows is in `SETS` and `WORLD` at the top of the script. `art/` is left out of the game's zips: the kit puts
+the monkey's faces and the candle in `edugame.js`, from `"look"` in `edugame.json` (each part they share once). The badge is
+Edugame Kit's, which began as Singe Maps'.
 
 ## How they look
 

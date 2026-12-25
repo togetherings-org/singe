@@ -15,6 +15,40 @@
   "icon": "icon.svg",
   "icon_wide": "art/wide.svg",
   "color": "#2d5d8a",
+  "look": {
+    "style": "bold",
+    "title_font": { "file": "fonts/singe-title.woff2", "family": "Singe Title" },
+    "progress": { "on": "art/candle-lit.svg", "off": "art/candle-out.svg", "most": 6 },
+    "mascot": {
+      "waiting": "art/monkey/smiling.svg",
+      "right": "art/monkey/excited.svg",
+      "wrong": "art/monkey/confused.svg",
+      "shown": "art/monkey/winking.svg",
+      "almost": "art/monkey/surprised.svg"
+    },
+    "colors": {
+      "light": {
+        "page": "#1f4e79", "on_page": "#fff8ef", "ring": "rgba(255,248,239,.35)", "head": ["#3673a9", "#2a6398 55%", "#1c4a75"], "head_edge": "#a9cdec",
+        "paper": "#d6e9f5", "ink": "#0f2942", "title": "#12395c", "quiet": "#38506a", "edge": "#0f2942", "card": "#fffdf8",
+        "plain": ["#ffffff", "#fdfbf4 45%", "#dbe7f0"],
+        "next": ["#fde08f", "#fbbf24 55%", "#f59e2c"], "on_next": "#1d1206",
+        "done": ["#e6f8ee", "#c9ecd9 55%", "#a5dcc0"], "done_edge": "#007a58",
+        "chosen": ["#3673a9", "#2a6398 55%", "#1c4a75"], "on_chosen": "#fff8ef",
+        "hover": "#ffeec0", "on_hover": "#1d1206", "focus": "#0f2942", "tint": "rgba(31,78,121,.14)",
+        "tag": "#143a5c", "on_tag": "#fff8ef",
+        "right": "#d3f0e2", "on_right": "#005c42", "wrong": "#fde2d1", "on_wrong": "#7d3300"
+      },
+      "dark": {
+        "page": "#0a1a2a", "head": ["#24527c", "#183c5e"], "head_edge": "#8fb4d4",
+        "paper": "#163249", "ink": "#f4f0e6", "title": "#ffe2a0", "quiet": "#c9d8e6", "edge": "#8fb4d4", "card": "#1d4060",
+        "plain": ["#2f5b86", "#26507a 50%", "#1d4060"],
+        "done": ["#17694f", "#0f5440 55%", "#0a4131"], "done_edge": "#35c79a",
+        "chosen": ["#ffeec2", "#ffe2a0 55%", "#f5c565"], "on_chosen": "#1d1206",
+        "focus": "#ffffff", "tint": "rgba(143,180,212,.25)",
+        "right": "#0d4a38", "on_right": "#b9f5df", "wrong": "#5c2a0c", "on_wrong": "#ffd9c2"
+      }
+    }
+  },
   "options": {
     "theme": "auto"
   },

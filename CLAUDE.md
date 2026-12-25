@@ -14,6 +14,8 @@
   waiting for review, and none is added without the owner). Sentence case for everything, plain words, active
   voice, and the Oxford comma in English lists (not inside official names). Names that keep their capitals are in
   `_names` in `lang/en.json`.
+- **The look** is Edugame Kit's bold look (the kit's docs/LOOK.md): the colours, the title font, the monkey, and the candles
+  are in `"look"` in `edugame.json`; only what's Singe Maps' own (the maps, the folded paper) is in `index.html`.
 - Games run in sandboxed frames (Kolibri): no forms that submit, `alert()`, pop-ups or downloads, and no
   `focus()` without a tap. Save as the learner plays.
 - **This project's `status` issue has only its version, what's next, and what's done**, in under 2,000 characters.
