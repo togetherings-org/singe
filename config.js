@@ -26,8 +26,8 @@ window.SINGE_CONFIG = {
   scored_modes: ['regions', 'capitals', 'flags', 'languages'],
 
   // Accuracy goal (%) for each scored mode. A map can set its own in maps/<map>/settings.js.
-  // 0 = no goal: the mode is not required for SCORM "passed" and no goal is shown on the menu.
-  // SCORM becomes "passed" when every goal that is above 0 has been reached.
+  // 0 = no goal: every finished round counts, and no goal is shown on the menu.
+  // When SCORM becomes "passed" (Kolibri shows the set as done): docs/GUIDE.md, "What finishes a set".
   pass_accuracy: { regions: 80, capitals: 0, flags: 0, languages: 0 },
 
   // Skip buttons (right arrow skips the current prompt; left arrow returns to the last skipped one).

@@ -22,9 +22,13 @@
      zoom_levels   number of + presses from Full view to maximum zoom (default: config.js)
      zoom_step     optional: how much each + press zooms in (default: config.js)
      pass_accuracy accuracy goal (%) per scored mode: { regions: 80, capitals: 0, flags: 0 }.
-                   Leave a mode out to use the default in config.js. 0 = no goal: not required for
-                   SCORM "passed" and not shown on the menu. "passed" is sent when every goal above 0
-                   (in every map) has been reached.
+                   Leave a mode out to use the default in config.js. 0 = no goal: every
+                   finished round counts, and no goal is shown on the menu.
+     group         'practice', 'review' or 'extra': puts the set's menu in groups, with this map in that one,
+                   and gives Learn a page for each game (docs/GUIDE.md, "The menu in groups")
+     required      the games of this map that finish the set, like ['regions']. When no map of the set has
+                   it, any round that counts finishes the set (docs/GUIDE.md, "What finishes a set")
+     mode_labels   other names for the modes, like { regions: 'mode.countries' } (a word in lang/)
      skip          true / false (default true), or per mode { regions: true, capitals: false }:
                    shows the arrow buttons that skip a prompt and go back to a skipped one.
                    config.js skip_enabled, if set to true or false, overrides this for all maps.

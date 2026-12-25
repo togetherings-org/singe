@@ -348,6 +348,22 @@ lang/es.json,menu.continent_africa,Africa,África,,
 lang/es.json,menu.continent_oceania,Oceania,Oceanía,,
 lang/es.json,menu.continent_north_america,North America,América del Norte,,
 lang/es.json,menu.continent_south_america,South America,América del Sur,,
+lang/es.json,menu.finish_title,To finish this set,Para terminar esta colección,,"The box at the top of the menu, in sets with a final review: what finishes the set (its tick in Kolibri). Then finish_how, with the game's name (""Countries""). Once it's done: finished_title, finished_how."
+lang/es.json,menu.finish_how,Reach {pct}% in {mode} in the final review.,Llega al {pct} % en {mode} en el repaso final.,,
+lang/es.json,menu.finished_title,Finished,Colección terminada,,
+lang/es.json,menu.finished_how,You reached {pct}% in {mode} in the final review.,Has llegado al {pct} % en {mode} en el repaso final.,,
+lang/es.json,menu.group_practice,Practice,Práctica,,"The menu's three groups of maps, each with a line under it: maps of a part of the continent, the map of all its UN countries, and maps with territories too."
+lang/es.json,menu.group_practice_about,"One part at a time, to get ready for the final review.","Una parte cada vez, para preparar el repaso final.",,
+lang/es.json,menu.group_review,Final review,Repaso final,,
+lang/es.json,menu.group_review_about,All the parts together.,Todas las partes juntas.,,
+lang/es.json,menu.group_extra,Extra,Extra,,
+lang/es.json,menu.group_extra_about,More to explore after the final review.,Más para explorar después del repaso final.,,
+lang/es.json,menu.needed,Needed to finish,Necesario para terminar,,On the final review's main button: this game finishes the set.
+lang/es.json,menu.optional,Optional,Opcional,,Beside the Capitals and Flags buttons: they don't count towards finishing.
+lang/es.json,keys.k_views,"1, 2, 3","1, 2, 3",,
+lang/es.json,keys.t_views,In Learn: show another of its pages,En Aprender: mostrar otra de sus páginas,,"Learn has a page for each game: Countries, Capitals, and Flags."
+lang/es.json,keys.k_play,P,P o J,,
+lang/es.json,keys.t_play,In Learn: play the game,En Aprender: jugar,,
 maps/africa/lang/es.json,name,Africa,África,,
 maps/africa/lang/es.json,blurb,Find the countries of Africa,Encuentra los países de África,,
 maps/africa/lang/es.json,variants.africa_north.name,North Africa,África del Norte,,

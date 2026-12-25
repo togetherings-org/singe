@@ -9,7 +9,9 @@ and comes back next time; these steps play so there's something to save, in each
   1. first visit: the package's first map with mode buttons (not a globe map) in Capitals mode (its pass mark is 0, so every finished
      round counts), played to the end like a learner who doesn't know the answers: click a
      circle, and after the wrong tries the game allows, the one it highlights. Then the results
-     page, and Kolibri must count the lesson as done (with no score);
+     page, and Kolibri must count the lesson as done (with no score). In the Countries of the world sets, whose menu is in
+     groups, Capitals is optional: that round must NOT finish the lesson (it needs Edugame Kit 0.9.1 to be checked),
+     and the World set, whose first map is its final review, plays Countries with every answer right, which must;
   2. second visit: the menu shows that round's best result again.
 
 Not part of the game (edugame.json's exclude has tests/*).
@@ -33,9 +35,19 @@ PLAY_ROUND = """async () => {
   return -1;
 }"""
 
+# Plays a round with every answer right (the map's own names, in English; "Mayotte (France)" is Mayotte).
+PLAY_RIGHT = """async () => {
+  const game = document.getElementById('game'), shapes = [...game.querySelectorAll('[data-i][data-name]:not(.inactive)')];
+  for (let n = 0; n < 500 && !game.classList.contains('hidden'); n++) {
+    const asked = document.getElementById('prompt').textContent;
+    const el = shapes.find(e => e.dataset.name === asked) || shapes.find(e => asked.indexOf(e.dataset.name + ' (') === 0);
+    el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    await new Promise(r => setTimeout(r, 0));
+  }
+}"""
+
 # The first map with mode buttons (a package of globe maps has none: see globe_only).
-CARD = "document.querySelector('#menu .mapCard .modes')"
-FIRST = "#menu .mapCard:has(.modes)"
+FIRST = "#menu .mapCard:has(.modes, .optional)"      # (.optional: a menu in groups, the Countries of the world)
 
 
 # A package of globe maps only (Physical world): its last map's first box (Lines on the globe: nine places), played
@@ -59,12 +71,21 @@ def last_boxes(game):
     return game.frame.locator("#menu .mapCard").last.locator(".gBox")
 
 
+def grouped(game):
+    return game.frame.locator("#menu .mapGroup").count() > 0
+
+
+def review_first(game):
+    """The World set: its first map is the final review."""
+    return game.frame.locator(FIRST).first.locator(".need").count() > 0
+
+
 def globe_only(game):
     return not game.frame.locator(FIRST).count() and last_boxes(game).count() > 0
 
 
 def first_visit(game):
-    game.check(game.wait_for("!!document.querySelector('#menu .mapCard .modes, #menu .mapCard .gBox')", timeout=60),
+    game.check(game.wait_for("!!document.querySelector('#menu .mapCard .modes, #menu .mapCard .optional, #menu .mapCard .gBox')", timeout=60),
                "the menu lists the maps")
     if globe_only(game):
         game.data["map"] = game.frame.locator("#menu .mapCard").last.locator("h3").inner_text()
@@ -80,8 +101,21 @@ def first_visit(game):
         game.expect_complete = True
         game.page.wait_for_timeout(1000)
         return
-    game.data["map"] = game.frame.locator(FIRST).first.locator("h3").inner_text()
-    game.frame.locator(FIRST).first.locator('.modeBtn[data-mode="capitals"]').first.click()   # (Major cities on a joined card)
+    game.data["map"] = game.frame.locator(FIRST).first.locator("h3, h4").inner_text()
+    groups, review = grouped(game), review_first(game)
+    game.frame.locator(FIRST).first.locator('.modeBtn[data-mode="%s"]' % ("regions" if review else "capitals")).first.click()   # (Major cities on a joined card)
+    if groups:                                              # not played yet: Learn first
+        game.frame.locator("#playBtn").click()
+    if review:
+        game.check(game.wait_for("!document.getElementById('game').classList.contains('hidden')"), "the final review started")
+        game.shot("round")
+        game.js(PLAY_RIGHT)
+        game.check(game.wait_for("!document.getElementById('results').classList.contains('hidden')"), "played the final review to the end")
+        game.data["result"] = game.text("#resMap")
+        game.shot("results")
+        game.expect_complete = True        # the final review's goal reached: the set is finished
+        game.page.wait_for_timeout(1000)
+        return
     game.check(game.wait_for("!document.getElementById('game').classList.contains('hidden') && "
                              "document.querySelectorAll('#game [data-c]').length > 0"),
                "a Capitals round of %s started" % game.data["map"])
@@ -91,16 +125,20 @@ def first_visit(game):
                "played the round to the end (%s clicks)" % clicks)
     game.data["result"] = game.text("#resMap")
     game.shot("results")
-    game.expect_complete = True        # a round that counts: Kolibri gets "passed"
+    game.expect_complete = not groups  # a round that counts: Kolibri gets "passed" (not from an optional game, in a set with a final review)
     game.page.wait_for_timeout(1000)
 
 
 def came_back(game):
-    game.check(game.wait_for("!!document.querySelector('#menu .mapCard .modes, #menu .mapCard .gBox')", timeout=60),
+    game.check(game.wait_for("!!document.querySelector('#menu .mapCard .modes, #menu .mapCard .optional, #menu .mapCard .gBox')", timeout=60),
                "the menu came back")
     if globe_only(game):
         btn = last_boxes(game).first.locator(".modeBtn")
         game.check("met" in (btn.get_attribute("class") or ""), "the menu shows the round's goal reached")
+        return
+    if review_first(game):
+        game.check("met" in (game.frame.locator(FIRST).first.locator('.modeBtn[data-mode="regions"]').get_attribute("class") or "") and
+                   game.frame.locator(".finish.ok").count() == 1, "the menu shows that the set is finished")
         return
     capitals = game.frame.locator(FIRST).first.locator('.modeBtn[data-mode="capitals"]').first
     text = capitals.inner_text()

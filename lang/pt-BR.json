@@ -67,5 +67,7 @@
   "keys.t_back": "Voltar ao que você pulou",
   "keys.on_map": "Em um mapa",
   "feedback.within": "{place} faz parte de {group}. Clique no contorno tracejado em volta de todo {group}.",
-  "menu.continent_oceania": "Oceania"
+  "menu.continent_oceania": "Oceania",
+  "menu.finish_how": "Chegue a {pct}% em {mode} na revisão final.",
+  "menu.finished_how": "Você chegou a {pct}% em {mode} na revisão final."
 }

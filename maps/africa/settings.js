@@ -45,6 +45,7 @@
   nudge_zoom_levels: 2,
   modes: { practice: true, regions: true, capitals: true, flags: true },
   mode_labels: { regions: 'mode.countries' },
+  group: 'practice',   // (its maps of one part each; see docs/GUIDE.md, "What finishes a set")
   variants: {
     africa_north: {
       name: 'North Africa',
@@ -91,6 +92,7 @@
       ]
     },
     africa: {
+      group: 'review', required: ['regions'],
       name: 'Africa: UN countries',
       blurb: 'Find the 54 countries of Africa, and 6 places that belong to Spain, Portugal, and France',
       orientation: 'vertical',
@@ -106,6 +108,7 @@
       ]
     },
     africa_all: {
+      group: 'extra',
       name: 'Africa: all countries and territories',
       blurb: 'Find every country and territory of Africa',
       orientation: 'vertical',

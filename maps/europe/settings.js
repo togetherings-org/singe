@@ -60,6 +60,7 @@
   nudge_zoom_levels: 2,
   modes: { practice: true, regions: true, capitals: true, flags: true },
   mode_labels: { regions: 'mode.countries' },
+  group: 'practice',   // (its maps of one part each; see docs/GUIDE.md, "What finishes a set")
   merge: { 'Abkhazia': 'Georgia', 'South Ossetia': 'Georgia', 'Transnistria': 'Moldova' },
   variants: {
     europe_north: {
@@ -124,6 +125,7 @@
       ]
     },
     europe: {
+      group: 'review', required: ['regions'],
       name: 'Europe: UN countries',
       blurb: 'Find the 50 countries of Europe (49 UN members and Vatican City)',
       orientation: 'horizontal',
@@ -143,6 +145,7 @@
       ]
     },
     europe_all: {
+      group: 'extra',
       name: 'Europe: all countries and territories',
       blurb: 'Find every country and territory of Europe',
       orientation: 'horizontal',

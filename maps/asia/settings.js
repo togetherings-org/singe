@@ -51,6 +51,7 @@
   nudge_zoom_levels: 2,
   modes: { practice: true, regions: true, capitals: true, flags: true },
   mode_labels: { regions: 'mode.countries' },
+  group: 'practice',   // (its maps of one part each; see docs/GUIDE.md, "What finishes a set")
 
   merge: { 'Abkhazia': 'Georgia', 'South Ossetia': 'Georgia', 'Transnistria': 'Moldova' },
   variants: {
@@ -100,6 +101,7 @@
       ]
     },
     asia: {
+      group: 'review', required: ['regions'],
       name: 'Asia: UN countries',
       blurb: 'Find the 50 countries of Asia (49 UN members and Palestine)',
       orientation: 'horizontal',
@@ -115,6 +117,7 @@
       ]
     },
     asia_all: {
+      group: 'extra',
       name: 'Asia: all countries and territories',
       blurb: 'Find every country and territory of Asia',
       orientation: 'horizontal',
