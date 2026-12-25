@@ -383,5 +383,21 @@
   "menu.continent_africa": "Afrika",
   "menu.continent_oceania": "Oceania",
   "menu.continent_north_america": "Amerika Kaskazini",
-  "menu.continent_south_america": "Amerika Kusini"
+  "menu.continent_south_america": "Amerika Kusini",
+  "menu.finish_title": "Ili kumaliza seti hii",
+  "menu.finish_how": "Fikia {pct}% katika {mode} kwenye marudio ya mwisho.",
+  "menu.finished_title": "Seti imekamilika",
+  "menu.finished_how": "Umefikia {pct}% katika {mode} kwenye marudio ya mwisho.",
+  "menu.group_practice": "Mazoezi",
+  "menu.group_practice_about": "Sehemu moja kwa wakati, kujiandaa kwa marudio ya mwisho.",
+  "menu.group_review": "Marudio ya mwisho",
+  "menu.group_review_about": "Sehemu zote pamoja.",
+  "menu.group_extra": "Ziada",
+  "menu.group_extra_about": "Mengine ya kuchunguza baada ya marudio ya mwisho.",
+  "menu.needed": "Inahitajika ili kumaliza",
+  "menu.optional": "Si lazima",
+  "keys.k_views": "1, 2, 3",
+  "keys.t_views": "Kwenye Jifunze: onyesha ukurasa mwingine",
+  "keys.k_play": "P",
+  "keys.t_play": "Kwenye Jifunze: cheza"
 }

@@ -3,7 +3,7 @@
     "name": "Français",
     "dir": "ltr"
   },
-  "_names": {"British Isles": "îles Britanniques", "United States": "États-Unis", "Atlantic": "Atlantique", "Pacific": "Pacifique", "Indian": "océan Indien", "Canada": "Canada", "Mexico": "Mexique"},
+  "_names": {"British Isles": "îles Britanniques", "United States": "États-Unis", "Atlantic": "Atlantique", "Pacific": "Pacifique", "Indian": "océan Indien", "Canada": "Canada", "Mexico": "Mexique", "Learn": "Apprendre"},
   "title": "Cartes Singe",
   "description": "Trouvez des régions, des capitales et des drapeaux sur des cartes.",
   "subtitle": "Jeu de cartes",
@@ -364,5 +364,21 @@
     "Drapeaux : Flagpedia et Wikimedia Commons.",
     "Polices pour le japonais, le coréen et le chinois : Noto Sans CJK. Le globe : d3-geo.",
     "Chaque source, avec sa licence, est dans CREDITS.md, dans le code de Cartes Singe."
-  ]
+  ],
+  "menu.finish_title": "Pour terminer cette série",
+  "menu.finish_how": "Atteignez {pct} % dans {mode} à la révision finale.",
+  "menu.finished_title": "Série terminée",
+  "menu.finished_how": "Vous avez atteint {pct} % dans {mode} à la révision finale.",
+  "menu.group_practice": "Entraînement",
+  "menu.group_practice_about": "Une partie à la fois, pour préparer la révision finale.",
+  "menu.group_review": "Révision finale",
+  "menu.group_review_about": "Toutes les parties ensemble.",
+  "menu.group_extra": "En plus",
+  "menu.group_extra_about": "À explorer après la révision finale.",
+  "menu.needed": "Nécessaire pour terminer",
+  "menu.optional": "Facultatif",
+  "keys.k_views": "1, 2, 3",
+  "keys.t_views": "Dans Apprendre : afficher une autre de ses pages",
+  "keys.k_play": "P ou J",
+  "keys.t_play": "Dans Apprendre : jouer"
 }

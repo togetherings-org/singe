@@ -72,10 +72,10 @@
   marker_px: 16,
   zoom_levels: 5,
   variants: {
-    world: { name: 'World: UN countries', blurb: 'Find the 193 UN member countries, plus Vatican City and Palestine' },
-    world_all: { name: 'World: all countries, territories, and islands',
+    world: { name: 'World: UN countries', group: 'review', required: ['regions'], blurb: 'Find the 193 UN member countries, plus Vatican City and Palestine' },
+    world_all: { name: 'World: all countries, territories, and islands', group: 'extra',
                  blurb: 'Find every country, territory, and island of the world' },
-    world_other: { name: 'World: territories and other places',
+    world_other: { name: 'World: territories and other places', group: 'extra',
                    blurb: 'Find the places on the map of all countries and territories that are not UN countries',
                    not_un: true, mode_labels: { regions: 'mode.places' } }   // (none of them is a UN country)
   },

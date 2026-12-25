@@ -7,6 +7,16 @@ SINGE uses `major.minor.patch` version numbers. Builds made before versioning (v
 - **Dark on a dark device** (#34): Singe Maps now starts on the kit's Automatic theme, so it opens in its dark colours
   on a device set to dark. Anyone who has chosen a theme in Options keeps it. (It had its dark theme already; it
   started on light.)
+- **A clearer menu for the Countries of the world** (#50; the World and the six continents). The maps are in groups:
+  Practice (a part of the continent each), Final review (all its UN countries), and Extra (with territories). Each map has
+  a big Countries button with its goal, and smaller ones for Capitals and Flags, which are optional. "Next" shows where to go on.
+- **The final review finishes the set.** Each of these sets now says at the top what finishes it: 80% in Countries on the
+  map of UN countries. Kolibri, other learning systems, and the website's menu show the set as done only then; before, any
+  round that counted did it, even one of Capitals. Sets that were already done stay done, and every result is kept. The
+  other sets finish as before. Needs Edugame Kit 0.9.1 (was 0.8.1).
+- **Learn for each game** on those maps: a game's button opens its own Learn page the first time (Countries, Capitals, or
+  Flags, with buttons to change between them), and the game itself once it has been played, with a small Learn button beside
+  it. The Flags page has the flags on the map. A place's box now has its capital, flag, and notes on every page.
 - **A name that suits each map** for the game that was called Regions everywhere (#50): Countries on every map of the
   Countries of the world (Places on the World's territories), Districts and Places for Sierra Leone, States for the United
   States, Nations and islands for the British Isles, and Guianas for the Guianas. France, and Japan, Korea, and Taiwan, stay

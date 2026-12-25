@@ -3,7 +3,7 @@
     "name": "Español",
     "dir": "ltr"
   },
-  "_names": {"Sierra Leone": "Sierra Leona", "British Isles": "islas Británicas", "United States": "Estados Unidos", "Atlantic": "Atlántico", "Pacific": "Pacífico", "Indian": "Índico", "Canada": "Canadá", "Mexico": "México"},
+  "_names": {"Sierra Leone": "Sierra Leona", "British Isles": "islas Británicas", "United States": "Estados Unidos", "Atlantic": "Atlántico", "Pacific": "Pacífico", "Indian": "Índico", "Canada": "Canadá", "Mexico": "México", "Learn": "Aprender"},
   "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
   "title": "Mapas Singe",
   "description": "Encuentra regiones, capitales y banderas en mapas.",
@@ -359,5 +359,21 @@
   "menu.continent_africa": "África",
   "menu.continent_oceania": "Oceanía",
   "menu.continent_north_america": "América del Norte",
-  "menu.continent_south_america": "América del Sur"
+  "menu.continent_south_america": "América del Sur",
+  "menu.finish_title": "Para terminar esta colección",
+  "menu.finish_how": "Llega al {pct} % en {mode} en el repaso final.",
+  "menu.finished_title": "Colección terminada",
+  "menu.finished_how": "Has llegado al {pct} % en {mode} en el repaso final.",
+  "menu.group_practice": "Práctica",
+  "menu.group_practice_about": "Una parte cada vez, para preparar el repaso final.",
+  "menu.group_review": "Repaso final",
+  "menu.group_review_about": "Todas las partes juntas.",
+  "menu.group_extra": "Extra",
+  "menu.group_extra_about": "Más para explorar después del repaso final.",
+  "menu.needed": "Necesario para terminar",
+  "menu.optional": "Opcional",
+  "keys.k_views": "1, 2, 3",
+  "keys.t_views": "En Aprender: mostrar otra de sus páginas",
+  "keys.k_play": "P o J",
+  "keys.t_play": "En Aprender: jugar"
 }

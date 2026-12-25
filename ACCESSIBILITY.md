@@ -17,11 +17,11 @@ we'd like to fix it.
 
 ## What Singe Maps does
 
-- **Keyboard:** a map on screen has the keyboard: Tab and Shift+Tab move through the places, the arrow keys go to the nearest place in that direction, Shift and the arrows move the map, and Enter chooses. Every key is in How to play, with keys chosen for other keyboard layouts too.
-- **Screen readers:** the map is a labelled application area, so keys reach it; right and wrong answers are read out (`EduGame.say`), the highlighted place is described without giving the answer away, and flag questions are asked in words too.
+- **Keyboard:** a map on screen has the keyboard: Tab and Shift+Tab move through the places, the arrow keys go to the nearest place in that direction, Shift and the arrows move the map, and Enter chooses. Every key is in How to play, with keys chosen for other keyboard layouts too. In Learn, 1, 2, and 3 change page (Countries, Capitals, Flags) and P (or J) plays the game.
+- **Screen readers:** the map is a labelled application area, so keys reach it; right and wrong answers are read out (`EduGame.say`), the highlighted place is described without giving the answer away, and flag questions are asked in words too. On the menu, each map is a named group, so its buttons ("Countries") are read with the map's name.
 - **Dark colours of its own:** the sea, land, borders, panels, rivers, lakes, and every map's places have their own
   dark colours, not inverted light ones.
-- **Colour:** the highlight is a thick two-colour outline that shows on any colour; places found and not found differ by more than colour; and the colours that must be told apart were chosen for colour blindness (biomes are striped until found).
+- **Colour:** the highlight is a thick two-colour outline that shows on any colour; places found and not found differ by more than colour; on the menu a goal that's reached has a tick and says so in words; and the colours that must be told apart were chosen for colour blindness (biomes are striped until found).
 - **Text size:** text is sized in `rem`.
 - **Motion:** flashes and movement stop when the device asks for less motion.
 - **Touch:** labels open on the other side of the finger near an edge, and small places have a bigger ring to tap.

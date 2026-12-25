@@ -44,7 +44,7 @@
     --accent: #1f6f8b;   /* button hover: teal */
     --accent-strong: #155266;   /* hover on a button that is already teal (Apply in Options) */
     --accent-tint: rgba(31,111,139,.15);   /* hover on a choice in Options */
-    --met-bg: #d7f0e1; --met-line: #117733;   /* mode button once its accuracy goal is reached */
+    --quiet: #3d4650; --next-bg: #fffbe0; --tick: #007a58; --met-bg: #d7f0e1; --met-line: #117733;   /* mode button once its accuracy goal is reached */
     --header-bg: #000000; --header-text: #ffffff;
     --frame-bg: rgba(255,255,255,.55);   /* the outlined page area */
     --box-bg: transparent;               /* boxes around moved regions (Alaska etc.): the sea shows, as on the main map */
@@ -79,7 +79,7 @@
     --sea: #0b1d2e; --land: #2a2a2a; --text: #ffffff; --line: #ffffff; --done-line: #ffffff;
     --good: #009E73; --retry: #F0E442; --bad: #D55E00;   /* the same Okabe-Ito green, yellow and vermillion */
     --point: #000000; --land-hover: #3d3d3d;
-    --card: #17314a; --accent: #2f7f9f; --accent-strong: #24657f; --accent-tint: rgba(47,127,159,.3); --met-bg: #00382a; --met-line: #2fd3a0;
+    --card: #17314a; --accent: #2f7f9f; --accent-strong: #24657f; --accent-tint: rgba(47,127,159,.3); --quiet: #c6d0da; --next-bg: #1f3d5c; --met-bg: #00382a; --met-line: #2fd3a0;
     --header-bg: #000000; --header-text: #ffffff;
     --frame-bg: rgba(255,255,255,.04);
     --hint-pulse: #5a2a12; --bar-bg: rgba(11,29,46,.92); --map-sea: #152636;
@@ -166,6 +166,51 @@
   /* shown on a map with no translation into the chosen language */
   .langNote { display: inline-block; font-size: .8rem; opacity: .85; margin: 0 0 8px; padding: 0 8px;
               border: 1px solid var(--line); border-radius: 10px; }
+
+  /* ---------- The menu in groups (Countries of the world: js/game.js buildGroups) ---------- */
+  .groups { gap: 22px !important; }
+  .tick { flex: none; width: 2rem; height: 2rem; border: 2px solid var(--line); border-radius: 50%; display: inline-flex;
+          align-items: center; justify-content: center; font: bold 1.1rem "EduGame Symbols", Georgia, serif; background: var(--card); color: #fff; }
+  .tick.ok { background: var(--tick); }
+  .finish { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--card); border: 2px solid var(--line); border-radius: 8px; }
+  .finish b { display: block; font-size: 1.15rem; line-height: 1.3; }
+  .finish.ok { background: var(--met-bg); border-color: var(--met-line); }
+  .mapGroup { display: grid; gap: 12px; }
+  .groupTop { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; border-bottom: 2px solid var(--line); }
+  .groupTop h3 { flex: 1; margin: 0; font-size: 1.4rem; }
+  .groupDone { font-weight: bold; color: var(--quiet); }
+  .groupAbout { margin: -6px 0 0; color: var(--quiet); }
+  .groups .mapCard { padding: 10px 14px 14px; }
+  .mapCard h4 { margin: 0; font-size: 1.2rem; line-height: 1.3; }
+  .groups .blurb { opacity: 1; color: var(--quiet); font-size: .95rem; line-height: 1.35; margin: 2px 0 10px; }
+  /* A game's box: its button, and the small Learn button beside it, or under it where there isn't room */
+  .gameBox { display: flex; flex-wrap: wrap; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 6px; }
+  .gameBox .modeBtn { flex: 1000 1 6rem; min-width: 0; align-self: stretch; justify-content: center; border: 0; border-radius: 5px; background: transparent; line-height: 1.35; }
+  .gameBox .modeBtn small { opacity: 1; color: var(--quiet); font-size: .85rem; }
+  .gameBox .modeBtn:hover, .gameBox .modeBtn:focus-visible { background: var(--accent); }
+  .gameBox .modeBtn:hover small, .gameBox .modeBtn:focus-visible small { color: #fff; }
+  .gameBox .boxLearn { flex: 1 0 auto; margin: 6px; padding: 2px 12px; min-height: 36px; font-size: .9rem; border-width: 1px; }
+  .gameBox.main { border-width: 3px; }
+  .gameBox.main.met { background: var(--met-bg); border-color: var(--met-line); }
+  .gameBox.main.next { background: var(--next-bg); }
+  .gameBox.main .modeBtn { flex-basis: 14rem; flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; padding: 9px 12px; border-radius: 3px; }
+  .gameBox.main b { font-size: 1.35rem; line-height: 1.25; }
+  .gameBox.main .boxLearn { margin: 6px 12px; padding: 2px 16px; font-size: .95rem; }
+  .gameBox .words { flex: 1; min-width: 0; }
+  .gameBox.main .goal, .gameBox.main .need { font-weight: bold; }
+  .gameBox.main .need { color: var(--text); }
+  .nextTag { display: inline-block; padding: 0 .5rem; border-radius: 4px; font-size: .8rem; font-weight: normal; line-height: 1.5;
+             background: var(--accent); color: #fff; vertical-align: middle; }
+  .modeBtn:hover .nextTag, .modeBtn:focus-visible .nextTag { background: #fff; color: var(--accent-strong); }
+  .optional { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px 10px; margin-top: 10px; }
+  .optionalLabel { align-self: center; font-size: .9rem; color: var(--quiet); }
+  .gameBox.small { flex: 1 1 8rem; min-width: 0; }
+  .gameBox.small .modeBtn { padding: 6px 12px; min-height: 44px; }
+  .gameBox.small b { font-weight: normal; }
+  @media (max-width: 560px) {                          /* phones: the facts one under the other, "Optional" on its own line */
+    .gameBox .line span { display: block; } .gameBox .line .sep { display: none; }
+    .optionalLabel { flex: 1 0 100%; margin-bottom: -6px; } .gameBox.small { flex-basis: 7rem; }
+  }
 
   /* ---------- Globe maps (Continents, Tectonic plates): js/globe.js, js/game.js section 3c ---------- */
   .gHead { display: flex; align-items: flex-start; gap: 8px 12px; flex-wrap: wrap; }
@@ -340,6 +385,14 @@
   #topBtns { grid-column: 1; justify-self: start; display: flex; gap: 6px; }
   #skipBtns { grid-column: 2; justify-self: center; display: flex; gap: 6px; }
   #skipBtns.hidden { display: none; }
+  /* Learn's pages (Countries, Capitals, Flags) in the middle of line 1, and Play beside Back */
+  #views { grid-column: 2; justify-self: center; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  #views.hidden { display: none; }
+  #views .cur { background: var(--accent); color: #fff; }
+  .hasViews #playBtn { background: var(--accent); color: #fff; font-weight: bold; }
+  .hasViews #playBtn:hover, .hasViews #playBtn:focus-visible { background: var(--accent-strong); }
+  #game.practice.hasViews #totals { display: none; }
+  @media (max-width: 640px) { .hasViews #row1 { row-gap: 6px; } .hasViews #views { grid-column: 1 / -1; grid-row: 2; } .hasViews #topBtns { grid-column: 1 / -1; } }
   #skipBtns button { min-width: 2.4em; padding: 6px 10px; font-weight: bold; }
   #skipBtns button:disabled { opacity: .35; cursor: default; background: var(--card); color: var(--text); }
   /* Time and Found: the labels line up on the left, the numbers line up on the right */
@@ -447,6 +500,10 @@
   .cap.hinted .ring { fill: var(--bad); }
   @media (prefers-reduced-motion: reduce) { .cap.hint .ring { animation: none; fill: var(--bad); } }
 
+  /* Learn's Flags page: the flags on the map (js/game.js, placeFlags) */
+  .lflag { pointer-events: none; }
+  .lflag rect { fill: none; stroke: #000; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+
   /* World map: markers of tiny countries and island chains (circles shown while the region is too small to click),
      and the fixed boxes under the map */
   .mk { fill: var(--ring-fill); stroke: var(--ring-line); stroke-width: 2; cursor: pointer; vector-effect: non-scaling-stroke; }
@@ -499,8 +556,8 @@
               padding: 16px 20px; max-width: 440px; width: 100%; max-height: 85vh; overflow-y: auto; }
   #infoCard h3 { margin: 0 32px 0 0; font-size: 1.4rem; }
   #infoSub { opacity: .75; }
-  #infoFlag.hidden { display: none; }
-  #infoFlag { display: block; max-width: 220px; max-height: 150px; margin: 10px 0; }
+  #infoFlag.hidden, #infoFlag2.hidden { display: none; }
+  #infoFlag, #infoFlag2 { display: block; max-width: 220px; max-height: 150px; margin: 10px 0; }
   #infoText { white-space: pre-line; margin: 10px 0 0; }
   html[dir="rtl"] #infoClose { right: auto; left: 8px; }
   html[dir="rtl"] #flagClose { right: auto; left: -14px; }
@@ -597,6 +654,7 @@
           <button id="backBtn" data-t="game.back" data-t-attr="title:game.back_hint,aria-label:game.back_hint"></button>
           <button id="playBtn" class="hidden" data-t="menu.play"></button>
         </span>
+        <span id="views" class="hidden" role="group"></span>   <!-- Learn's pages, on maps with one for each game -->
         <span id="skipBtns" class="hidden">
           <button id="skipPrev" data-t="skip.prev_icon" data-t-attr="title:skip.prev,aria-label:skip.prev"></button>
           <button id="skipNext" data-t="skip.next_icon" data-t-attr="title:skip.next,aria-label:skip.next"></button>
@@ -686,6 +744,7 @@
     <h3 id="infoTitle"></h3>
     <div id="infoSub"></div>
     <img id="infoFlag" class="hidden" alt="">
+    <img id="infoFlag2" class="hidden" alt="">
     <p id="infoText"></p>
   </div>
 </div>

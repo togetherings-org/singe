@@ -380,5 +380,21 @@
   "menu.continent_africa": "Afrika",
   "menu.continent_oceania": "Oseania",
   "menu.continent_north_america": "Amerika Utara",
-  "menu.continent_south_america": "Amerika Selatan"
+  "menu.continent_south_america": "Amerika Selatan",
+  "menu.finish_title": "Untuk menyelesaikan kumpulan ini",
+  "menu.finish_how": "Capai {pct}% pada {mode} di ulasan akhir.",
+  "menu.finished_title": "Kumpulan selesai",
+  "menu.finished_how": "Kamu mencapai {pct}% pada {mode} di ulasan akhir.",
+  "menu.group_practice": "Latihan",
+  "menu.group_practice_about": "Satu bagian demi satu, untuk bersiap menghadapi ulasan akhir.",
+  "menu.group_review": "Ulasan akhir",
+  "menu.group_review_about": "Semua bagian bersama-sama.",
+  "menu.group_extra": "Tambahan",
+  "menu.group_extra_about": "Lebih banyak untuk dijelajahi setelah ulasan akhir.",
+  "menu.needed": "Diperlukan untuk selesai",
+  "menu.optional": "Opsional",
+  "keys.k_views": "1, 2, 3",
+  "keys.t_views": "Di Belajar: tampilkan halaman lainnya",
+  "keys.k_play": "P",
+  "keys.t_play": "Di Belajar: main"
 }

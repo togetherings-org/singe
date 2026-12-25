@@ -57,6 +57,7 @@
   nudge_zoom_levels: 2,
   modes: { practice: true, regions: true, capitals: true, flags: true },
   mode_labels: { regions: 'mode.countries' },
+  group: 'practice',   // (its maps of one part each; see docs/GUIDE.md, "What finishes a set")
 
   variants: {
     north_america_north: {
@@ -101,6 +102,7 @@
       ]
     },
     north_america: {
+      group: 'review', required: ['regions'],
       name: 'North America: UN countries',
       blurb: 'Find the 23 countries of North America, and 6 places that belong to France, the Netherlands, and Colombia',
       orientation: 'horizontal',
@@ -118,6 +120,7 @@
       ]
     },
     north_america_all: {
+      group: 'extra',
       name: 'North America: all countries and territories',
       blurb: 'Find every country and territory of North America',
       orientation: 'horizontal',

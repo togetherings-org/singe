@@ -2,7 +2,7 @@
 
 Version 0.4.0 (see ../CHANGELOG.md). Older notes below that say v023 or v024 refer to builds made before version numbers (now 0.1.0).
 
-Singe Maps is a Scored Game made with [Edugame Kit](https://github.com/togetherings-org/edugame-kit). To play it from this folder, run `edugame preview .` (add `--package world` for the World maps, `--lang fr` for French only); the kit makes the files the page needs (`edugame.js`, `edugame-config.js`). Each map can offer four game modes: Learn, Regions, Capitals, and Flags (turned on or off per map).
+Singe Maps is a Scored Game made with [Edugame Kit](https://github.com/togetherings-org/edugame-kit). To play it from this folder, run `edugame preview .` (add `--package world` for the World maps, `--lang fr` for French only); the kit makes the files the page needs (`edugame.js`, `edugame-config.js`). Each map can offer four game modes: Learn, Regions (which has a name of its own on most maps, like Countries), Capitals, and Flags (turned on or off per map).
 
 ## Folder layout
 Three kinds of material, each in its own place: words in `lang/`, content (the maps) in `maps/`, and settings in `config.js` and `edugame.json`.
@@ -79,10 +79,8 @@ Run `edugame preview . --package <package>` and check the console (F12) for warn
 Each scored mode (Regions, Capitals, Flags; not Learn) has its own accuracy goal, `pass_accuracy`.
 Defaults are in `config.js` (Regions 80, Capitals 0, Flags 0); a map can override them in its settings
 file, e.g. `pass_accuracy: { regions: 80, capitals: 70 }`. A goal of 0 means the mode is not required
-and no goal is shown on its menu button. SCORM `lesson_status` is "incomplete" from the first visit and
-becomes "passed" once every goal above 0 (in every map) has been reached by the best accuracy. If there
-are no goals at all, the status stays "incomplete". A menu button with a goal shows "Goal: N%" and
-changes colour once the goal is met, along with the best accuracy, best time, and how many times it was played.
+and no goal is shown on its menu button. A menu button with a goal shows "Goal: N%" and changes colour once
+the goal is met, along with the best accuracy, best time, and how many times it was played.
 
 **Played and completed (0.6.0).** Every finished round counts as **played**, whatever its accuracy: the button says
 "Played 3 times", and before any round reaches the goal "Goal not reached yet" (not "Not played yet"). A game is
@@ -93,7 +91,45 @@ section 1), so nothing is lost.
 
 Saved per board in SCORM `suspend_data` by Edugame Kit's helper: `{"_v":1,"sierra_leone":[best accuracy, best time (s), times played]}`. Board ids are the map id (Regions), `<id>_capitals`, and `<id>_flags`; never change a map's id once people have played it.
 
-**0.3.0 change.** A round now counts (is kept, and sets SCORM "passed") when its accuracy reaches that mode's goal; a goal of 0 means every round counts. Before 0.3.0, "passed" needed every goal in every map to be met. A round below the goal still adds to "times played" but does not replace the best result.
+## What finishes a set
+SCORM `lesson_status` is "incomplete" from the first visit and "passed" once the set of maps is finished: Kolibri then
+shows it as done, and the website ticks it on its menu. What finishes a set is in its maps' settings:
+
+- **A map with `required`** (`required: ['regions']`): the set is finished once every required game has reached its
+  goal, and by nothing else. In the Countries of the world, that is only the **final review**: Countries on the map of
+  the continent's UN countries (or the World's). The other games still keep their results and have their goals.
+- **No map with `required`** (the other sets): any round that counts finishes the set. A round counts, and is kept, when
+  its accuracy reaches that game's goal; a goal of 0 means every round counts.
+
+`requiredGames` and `setFinished` in js/game.js decide it, for the menu's words as well as for the learning system, so the
+two always agree. A round that is kept but doesn't finish the set is sent with `EduGame.finish(..., {complete: false})`,
+which needs Edugame Kit 0.9.1: an older kit would tell Kolibri that the set is done. A set finished before 0.7.1 by
+another round stays finished in Kolibri and on the website; its menu shows what the final review still asks for.
+
+## The menu in groups
+Maps with a `group` ('practice', 'review', or 'extra') give their set a menu in groups: at the top, what finishes the set;
+then **Practice** (a part of the continent each), **Final review**, and **Extra** (with territories too). The World has no
+Practice. On each map's card:
+
+- its main game (Countries) has a big button: an empty circle or a tick, its goal, its best result, and how many times it
+  was played. "Next", in yellow, is on the first map of Practice, then Final review, whose goal isn't reached;
+- its other games are smaller, after "Optional", with only their best result.
+
+`group` is where a map is shown; `required` is what finishes the set; `pass_accuracy` is a game's goal. They're
+separate: a practice map has a goal, and isn't needed to finish.
+
+**Learn for each game.** A game's button opens Learn until that game has been played once, to the end, whatever the
+result (for each game apart: Capitals can still open Learn when Countries doesn't). After that it opens the game, and
+the small Learn button beside it opens Learn. Learn has a page for each game, with buttons to change page and one to play:
+
+- Countries: the places, without the capitals' circles;
+- Capitals: the capitals' circles too;
+- Flags: each place's flag, drawn on the map as big as there's room for (`flagSpot` finds the middle of the place's
+  biggest piece, inside the part of the map on show). A place that is too small shows its flag when it's zoomed in, or in
+  its box.
+
+A place's box is the same on all three: its name, capital, flag, and notes (`placeInfo`). Keys: 1, 2, and 3 change page,
+P (or J) plays.
 
 ## What the Regions game is called
 The game that asks for a map's places is `regions` everywhere in the code, the saves, and the board ids. What players see
@@ -116,7 +152,8 @@ rivers too), "Oceania: Micronesia" (also a country), "Sierra Leone: districts".
 ## Learn first
 A map with `learn_first: true` in its settings starts with one button, **Play**, which opens Learn (with "Learn the map
 first, then play" under it). Learn then has a Play button of its own (in the game bar, next to Back). Once one of the
-map's games has been played (to the end, whatever the accuracy), its card has every button. The globe maps use it.
+map's games has been played (to the end, whatever the accuracy), its card has every button. The globe maps use it. Menus in
+groups have their own way (above), without this setting.
 
 ## Globe maps: the Physical world set
 The Physical world package's maps are drawn on a globe that turns (drag it; zoom with the buttons, the wheel, or two
@@ -231,7 +268,7 @@ in `edugame.json`: `east_asia` (scope `un`: the six countries) and `east_asia_re
 It brought these settings, which any map can use (`maps/east_asia/settings.js` explains each):
 - `card`: the id of another map whose menu card this map's buttons join (Learn first, then the host's, then this
   map's), so two maps from one shapes file show as one card. Each keeps its own boards.
-- `mode_labels`: another name for a mode's button, Learn's totals, and results ("What the Regions game is called", below).
+- `mode_labels`: another name for a mode's button, Learn's totals, and results ("What the Regions game is called", above).
 - `chains`: dashed outlines from the shapes file's `ch`, clickable inside (a place with no shape of its own, such as
   Honshu, is only its outline).
 - `within` on a region: the place it is inside of; clicking it when that place is asked for is not a mistake.

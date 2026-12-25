@@ -63,6 +63,8 @@ lang/pt-BR.json,keys.t_back,Back to the one you skipped,Voltar ao que você pulo
 lang/pt-BR.json,keys.on_map,On a map,Em um mapa,,"Heading in the list of keys, opened on the map menu: the keys for playing a map."
 lang/pt-BR.json,feedback.within,{place} is part of {group}. Click the dashed outline round all of {group}.,{place} faz parte de {group}. Clique no contorno tracejado em volta de todo {group}.,,"A region inside a bigger place (Kantō, in Honshu) was clicked when the bigger place was asked for: not a mistake."
 lang/pt-BR.json,menu.continent_oceania,Oceania,Oceania,,
+lang/pt-BR.json,menu.finish_how,Reach {pct}% in {mode} in the final review.,Chegue a {pct}% em {mode} na revisão final.,,
+lang/pt-BR.json,menu.finished_how,You reached {pct}% in {mode} in the final review.,Você chegou a {pct}% em {mode} na revisão final.,,
 maps/africa/lang/pt-BR.json,blurb,Find the countries of Africa,Encontre os países da África,,
 maps/africa/lang/pt-BR.json,variants.africa_north.name,North Africa,Norte da África,,
 maps/africa/lang/pt-BR.json,variants.africa_north.blurb,"Find the 6 countries of North Africa, and 4 places that belong to Spain and Portugal",Encontre os 6 países do Norte da África e 4 lugares que pertencem à Espanha e a Portugal,,

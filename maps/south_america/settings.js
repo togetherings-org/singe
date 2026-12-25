@@ -46,6 +46,7 @@
   nudge_zoom_levels: 2,
   modes: { practice: true, regions: true, capitals: true, flags: true },
   mode_labels: { regions: 'mode.countries' },
+  group: 'practice',   // (its maps of one part each; see docs/GUIDE.md, "What finishes a set")
 
   variants: {
     south_america_coastal: {
@@ -80,6 +81,7 @@
       ]
     },
     south_america: {
+      group: 'review', required: ['regions'],
       name: 'South America: UN countries',
       blurb: 'Find the 13 countries of South America, and 2 places that belong to France and the Netherlands',
       orientation: 'vertical',
@@ -94,6 +96,7 @@
       ]
     },
     south_america_all: {
+      group: 'extra',
       name: 'South America: all countries and territories',
       blurb: 'Find every country and territory of South America',
       orientation: 'vertical',

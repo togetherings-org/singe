@@ -24,7 +24,7 @@ from edugame import testing
 
 from edugame import cli
 
-from tests.kolibri_play import PLAY_ROUND
+from tests.kolibri_play import PLAY_RIGHT, PLAY_ROUND
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PACKAGES = {
@@ -96,6 +96,19 @@ def open_local(page, base):
     return page.frame_locator("#game")
 
 
+GROUPED = ("europe", "asia", "africa", "oceania", "north-america", "south-america", "world")   # menus in groups (Countries of the world)
+
+
+def open_game(game, card, mode):
+    """Open a map's game (or "practice", Learn) from its card. On the menus in groups a game opens its Learn page until
+    it has been played once; Learn's Play button then starts it."""
+    learn = mode == "practice" and not card.locator('.modeBtn[data-mode="practice"]').count()
+    card.locator('.modeBtn[data-mode="%s"]' % ("regions" if learn else mode)).first.click()
+    game.locator("#prompt:not(:empty)").wait_for()
+    if not learn and mode != "practice" and game.locator("#playBtn").is_visible():
+        game.locator("#playBtn").click()
+
+
 def check(browser, package, shots):
     server = cli.make_preview_server(ROOT, 0, package=package)
     threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -105,7 +118,7 @@ def check(browser, package, shots):
         page = browser.new_page()
         game = open_local(page, base)
         game.locator(".mapCard").first.wait_for()
-        assert [t.strip() for t in game.locator(".mapCard h3").all_inner_texts()] == english
+        assert [t.strip() for t in game.locator(".mapCard h3, .mapCard h4").all_inner_texts()] == english
         assert game.locator("#menu h2").inner_text() == TITLES[package][0]
         if package == "physical-world":
             check_globe(game, page, shots)
@@ -114,13 +127,13 @@ def check(browser, package, shots):
         game.locator(".eg-card label[lang=fr]").click()
         game.locator(".eg-card .eg-primary").click()
         game.locator("#menu h2", has_text=TITLES[package][1]).wait_for()
-        game.locator(".mapCard h3", has_text=french[1]).first.wait_for()
+        game.locator(".mapCard h3, .mapCard h4", has_text=french[1]).first.wait_for()
         if package in ("world", "physical-world"):
             assert game.locator(".langNote").count() == 0               # the World maps are translated now (the place catalogue)
         if shots:
             page.screenshot(path=os.path.join(shots, package + "-menu.png"))
         if package != "physical-world":                                 # (its globe maps are played in check_globe)
-            game.locator(".mapCard:has(.modes) .modeBtn").nth(1).click()    # Regions (of the first map with mode buttons)
+            open_game(game, game.locator(".mapCard").first, "regions")
             game.locator("#prompt:not(:empty)").wait_for()
             game.locator("#backBtn:has-text('Retour')").wait_for()            # in French
             if shots:
@@ -147,7 +160,124 @@ def check(browser, package, shots):
             check_east_asia(game)
         if package == "guianas":
             check_guianas(game)
+        if package in GROUPED:
+            check_learn_pages(game, package)
         page.close()
+    finally:
+        server.shutdown()
+
+
+def check_learn_pages(game, package):
+    """Learn has a page for each game (Countries, Capitals, Flags), and a place's box says the same on all of them."""
+    review = game.locator('.mapCard:has(.modeBtn[data-map="%s"])' % package.replace("-", "_"))
+    name = {"world": "Brazil", "europe": "France", "asia": "India", "africa": "Kenya", "oceania": "Australia",
+            "north-america": "Mexico", "south-america": "Brazil"}[package]
+    review.locator('.modeBtn[data-mode="regions"]').click()                  # not played yet: its Learn page
+    game.locator("#views:not(.hidden)").wait_for()
+    boxes = []
+    for mode in ("regions", "capitals", "flags"):
+        game.locator('#views [data-learn="%s"]' % mode).click()
+        assert game.locator('#views [aria-pressed="true"]').get_attribute("data-learn") == mode
+        assert (game.locator("#mapBox .cap").count() > 0) == (mode == "capitals"), mode
+        assert (game.locator("#mapBox .lflag").count() > 0) == (mode == "flags"), mode
+        if mode == "flags":
+            game.locator("#mapBox .lflag image[href]").first.wait_for(state="attached")
+            assert game.locator("#mapBox .lflag").evaluate_all("e => e.some(x => x.style.display !== 'none')")
+        game.locator('#mapBox .region[data-name="%s"]:not(.inactive)' % name).first.dispatch_event("click")
+        game.locator("#infoBack:not(.hidden)").wait_for()
+        boxes.append([game.locator("#infoTitle").inner_text(), game.locator("#infoSub").inner_text(),
+                      game.locator("#infoFlag").get_attribute("src"), game.locator("#infoText").inner_text()])
+        assert all(boxes[-1][:3]), boxes[-1]                                 # its name, capital, and flag
+        game.locator("#infoClose").click()
+    assert boxes[0] == boxes[1] == boxes[2], boxes
+    game.locator("#backBtn").click()
+    game.locator("#menu .mapCard").first.wait_for()
+
+
+def check_groups(browser, errors, shots):
+    """The menu in groups (Africa): Practice, Final review, Extra; what finishes the set. A game opens Learn until it has
+    been played once, then the game, with a small Learn button beside it. Only the final review's Countries, at its
+    goal, finishes the set. A save from before the groups (0.7.0) is read as it was."""
+    server = cli.make_preview_server(ROOT, 0, package="africa")
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    base = "http://127.0.0.1:%d/" % server.server_address[1]
+    try:
+        context = browser.new_context(viewport={"width": 1200, "height": 900})
+        page = context.new_page()
+        testing.watch(page, errors)
+        page.goto(base + "game/index.html")
+        page.locator(".mapCard").first.wait_for()
+        assert [t.strip() for t in page.locator(".groupTop h3").all_inner_texts()] == ["Practice", "Final review", "Extra"]
+        assert [page.locator(".mapGroup").nth(i).locator(".mapCard").count() for i in range(3)] == [5, 1, 1]
+        assert "To finish this set" in page.locator(".finish").inner_text()
+        assert page.locator(".groupDone").inner_text() == "0 of 5 done"
+        page.evaluate("window.finished = 0; document.addEventListener('edugame:complete', function () { window.finished++; })")
+        btn = lambda map, mode: page.locator('.modeBtn[data-map="%s"][data-mode="%s"]' % (map, mode))
+        learn = lambda map, mode: page.locator('.boxLearn[data-map="%s"][data-mode="learn-%s"]' % (map, mode))
+        assert page.locator(".nextTag").count() == 1 and "Next" in btn("africa_north", "regions").inner_text()
+
+        # a poor Capitals round: played, so Capitals opens the game from now on, and Countries still opens Learn
+        btn("africa_west", "capitals").click()
+        assert page.locator('#views .cur').get_attribute("data-learn") == "capitals"
+        page.keyboard.press("3")                                             # the keys: 1 to 3 the pages, P plays
+        assert page.locator('#views .cur').get_attribute("data-learn") == "flags"
+        page.keyboard.press("2")
+        page.keyboard.press("p")
+        page.locator("#game:not(.practice)").wait_for()
+        assert page.locator("#views").is_hidden()
+        assert page.evaluate(PLAY_ROUND) > 0
+        page.locator("#results:not(.hidden)").wait_for()
+        page.locator("#menuBtn").click()
+        assert page.evaluate("document.activeElement.getAttribute('data-map') + ':' + document.activeElement.getAttribute('data-mode')") == "africa_west:capitals"
+        assert "Best:" in btn("africa_west", "capitals").inner_text()
+        btn("africa_west", "capitals").click()
+        assert page.locator("#game.practice").count() == 0
+        page.locator("#backBtn").click()
+        learn("africa_west", "capitals").click()                             # the small Learn button
+        assert page.locator("#game.practice").count() == 1 and page.locator('#views .cur').get_attribute("data-learn") == "capitals"
+        page.keyboard.press("Escape")
+        assert learn("africa_west", "regions").count() == 0
+        assert page.evaluate("window.finished") == 0, "an optional game finished the set"
+
+        # a practice map, with every answer right: its goal is reached; the set isn't finished
+        btn("africa_central", "regions").click()
+        page.locator("#playBtn").click()
+        page.evaluate(PLAY_RIGHT)
+        page.locator("#results:not(.hidden)").wait_for()
+        page.locator("#menuBtn").click()
+        assert "met" in btn("africa_central", "regions").get_attribute("class")
+        assert page.locator(".groupDone").inner_text() == "1 of 5 done"
+        assert page.evaluate("window.finished") == 0, "a practice map finished the set"
+
+        # the final review
+        btn("africa", "regions").click()
+        page.locator("#playBtn").click()
+        page.evaluate(PLAY_RIGHT)
+        page.locator("#results:not(.hidden)").wait_for()
+        page.locator("#menuBtn").click()
+        page.locator(".finish.ok:has-text('Finished')").wait_for()
+        assert page.evaluate("window.finished") == 1
+        assert page.locator(".nextTag").count() == 0
+        if shots:
+            page.screenshot(path=os.path.join(shots, "africa-groups-done.png"), full_page=True)
+        context.close()
+
+        # a save made by 0.7.0: West Africa's goal reached, East Africa played below it, a Capitals result
+        phone = browser.new_context(viewport={"width": 320, "height": 700}, is_mobile=True, has_touch=True)
+        page = phone.new_page()
+        testing.watch(page, errors)
+        page.add_init_script("""localStorage.setItem('edugame:org.togetherings.singe', JSON.stringify({ _v: 1, africa_west: [93, 101, 2],
+            africa_west_capitals: [41, 60, 1], _save: { p: { africa_east: 3 }, m: {} } }))""")
+        page.goto(base + "game/index.html")
+        page.locator(".mapCard").first.wait_for()
+        assert "Goal reached" in btn("africa_west", "regions").inner_text() and "93%" in btn("africa_west", "regions").inner_text()
+        assert "41%" in btn("africa_west", "capitals").inner_text()
+        assert "Played 3 times" in btn("africa_east", "regions").inner_text() and learn("africa_east", "regions").count() == 1
+        assert page.locator(".groupDone").inner_text() == "1 of 5 done"
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "the menu is wider than a phone"
+        if shots:
+            page.screenshot(path=os.path.join(shots, "africa-groups-phone.png"), full_page=True)
+        phone.close()
     finally:
         server.shutdown()
 
@@ -156,8 +286,7 @@ def check_world_other(game, page, shots):
     """World: territories and other places: the UN countries are grey; the territories, the parts shown on their own
     (Kashmir, Alaska), and the disputed places (Taiwan) are the game."""
     card = game.locator(".mapCard").nth(2)
-    card.locator(".modeBtn").nth(1).click()                                                  # Regions
-    game.locator("#prompt:not(:empty)").wait_for()
+    open_game(game, card, "regions")
     for name in ("France", "India", "Palestine"):
         el = game.locator('.region[data-name="%s"]' % name).first
         assert "inactive" in el.get_attribute("class"), name
@@ -177,7 +306,7 @@ def check_asia(game):
     the "all" map asks about the parts and territories (Sakhalin and the Kuril Islands, Christmas Island, Kashmir) that the
     UN map leaves grey or puts in their countries."""
     for i, (total, view) in enumerate(ASIA_MAPS):
-        game.locator("#menu .mapCard").nth(i).locator(".modeBtn").nth(1).click()
+        open_game(game, game.locator("#menu .mapCard").nth(i), "regions")
         game.locator("#prompt:not(:empty)").wait_for()
         assert game.locator("#total").inner_text() == str(total), (i, game.locator("#total").inner_text())
         if view:
@@ -199,7 +328,7 @@ def check_europe(game):
     Azores) hold copies of the places that are clickable like the real ones: Svalbard and the Azores on the "all"
     map, Norway and Portugal (whose islands they are) on the UN maps."""
     for i, (total, view, cuts) in enumerate(EUROPE_MAPS):
-        game.locator("#menu .mapCard").nth(i).locator(".modeBtn").nth(1).click()
+        open_game(game, game.locator("#menu .mapCard").nth(i), "regions")
         game.locator("#prompt:not(:empty)").wait_for()
         assert game.locator("#total").inner_text() == str(total), (i, game.locator("#total").inner_text())
         if view:
@@ -229,11 +358,11 @@ def check_americas(game, maps):
     (France)"). The North America "all" map has the two halves of Saint Martin and Saba and Sint Eustatius apart, and
     the South America "all" map has Tierra del Fuego as one place, made of Argentina's and Chile's parts."""
     for i, (total, view, cuts, stand_ins) in enumerate(maps):
-        game.locator("#menu .mapCard").nth(i).locator(".modeBtn").nth(0).click()       # Practice: every name shows
+        open_game(game, game.locator("#menu .mapCard").nth(i), "practice")       # Practice: every name shows
         game.locator("#mapBox svg").first.wait_for()
         box = view_of(game)
         assert abs(box[0] - (view[0] + 180) * 20.0) < 1 and abs(box[2] - (view[2] - view[0]) * 20.0) < 1, (i, box)
-        assert game.locator("#totReg").inner_text() == str(total), (i, game.locator("#totReg").inner_text())
+        assert game.locator("#totReg").text_content() == str(total), (i, game.locator("#totReg").text_content())
         assert game.locator("#mapBox .tile:not([transform]) .cutout").count() == len(cuts), i   # (not the copy past 180 deg)
         for name in stand_ins:
             el = game.locator('#mapBox .tile > .region[data-name="%s"]' % name)
@@ -251,7 +380,7 @@ def check_americas(game, maps):
 def check_oceania(game):
     """The Oceania maps cross 180 deg, so the second copy of the world is drawn; each island group has an outline, and a
     click anywhere inside a place's outline counts (Kiribati, on Micronesia)."""
-    game.locator("#menu .mapCard").nth(1).locator(".modeBtn").nth(1).click()           # Micronesia, Regions
+    open_game(game, game.locator("#menu .mapCard").nth(1), "regions")           # Micronesia
     game.locator("#prompt:not(:empty)").wait_for()
     assert game.locator("#mapBox svg > g.tile").count() == 2                          # (the copy past 180 deg)
     assert game.locator('#mapBox .chainhit[data-name="Kiribati"]').count() >= 1
@@ -331,7 +460,7 @@ def check_guianas(game):
 
 def check_claimed(game):
     """A disputed place clicked for one of the countries that claim it is not a mistake: the Falklands for Argentina."""
-    game.locator("#menu .mapCard").nth(4).locator(".modeBtn").nth(1).click()           # South America "all", Regions
+    open_game(game, game.locator("#menu .mapCard").nth(4), "regions")           # South America "all"
     game.locator("#prompt:not(:empty)").wait_for()
     skip_to(game, "Argentine")                                                       # (the game is in French by now)
     game.locator('#mapBox .tile > .region[data-name="Falkland Islands"]').first.dispatch_event("click")
@@ -344,7 +473,7 @@ def check_claimed(game):
 
 def check_twin_capitals(game):
     """Capitals mode: Vatican City and Rome share one circle (Vatican City has none of its own), and it answers both."""
-    game.locator("#menu .mapCard").nth(3).locator(".modeBtn").nth(2).click()           # Southern Europe, Capitals
+    open_game(game, game.locator("#menu .mapCard").nth(3), "capitals")           # Southern Europe
     game.locator("#prompt:not(:empty)").wait_for()
     italy = game.locator('#mapBox .tile > .region[data-name="Italy"]').first.get_attribute("data-i")
     total = int(game.locator("#total").inner_text())
@@ -361,7 +490,7 @@ def check_twin_capitals(game):
 def check_africa(game):
     """Each Africa map asks about the right number of places, and Somaliland is part of Somalia except on the last."""
     for i, total in enumerate(AFRICA_TOTALS):
-        game.locator("#menu .mapCard").nth(i).locator(".modeBtn").nth(1).click()
+        open_game(game, game.locator("#menu .mapCard").nth(i), "regions")
         game.locator("#prompt:not(:empty)").wait_for()
         assert game.locator("#total").inner_text() == str(total), (i, game.locator("#total").inner_text())
         somaliland = game.locator('.region[data-name="Somaliland"]')
@@ -873,6 +1002,7 @@ def main():
         check_drafts(context)
         check_tries_and_label(browser, errors)
         check_keyboard(browser, errors, args.screenshots)
+        check_groups(browser, errors, args.screenshots)
         check_site(context, args.screenshots)
         browser.close()
     if errors:

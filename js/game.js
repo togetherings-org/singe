@@ -409,7 +409,7 @@
                   infinite_scroll: s.infinite_scroll, page_width: s.page_width, fit_all_min_height: s.fit_all_min_height,
                   circle_ratio: s.circle_ratio, marker_px: s.marker_px, nudge_zoom_levels: s.nudge_zoom_levels, known: known,
                   markers: !shape.wrap && regions.some(function (r) { return r.mk; }), learn_first: !!s.learn_first,
-                  card: s.card, mode_labels: s.mode_labels });
+                  card: s.card, mode_labels: s.mode_labels, group: s.group, required: s.required });
     });
     Object.keys(settings).forEach(function (id) {
       if (!ENTRIES.some(function (e) { return e.file === id; })) console.warn('Singe Maps: settings for "' + id + '" have no matching map shapes file.');
@@ -435,8 +435,9 @@
         Every finished round is counted as played, whatever its accuracy: the helper adds a round below the goal to
         the board's "times played" once the board has a result; before that, Singe Maps counts those rounds itself in
         its own save (EduGame.save(), see "extra" below).
-        Learning systems get "incomplete" when the game opens and "passed" after a round that counts; Kolibri itself
-        never gets a score (the helper takes care of that).
+        Learning systems get "incomplete" when the game opens and "passed" once the set is finished: after any round
+        that counts, or, in a set with "required" games (see requiredGames), once all of those have reached their goals.
+        Kolibri itself never gets a score (the helper takes care of that).
      ===================================================================== */
   var scores = {};      // board id -> [accuracy, seconds, times played] (the learner's kept results)
   var helperInfo = null;                          // what EduGame.ready() told us
@@ -467,6 +468,19 @@
     return s !== false;
   }
 
+  // The games that finish this set of maps: [{ map, mode }], from the maps' "required" setting (['regions'] on each
+  // continent's map of UN countries). None: any round that counts finishes the set.
+  function requiredGames() {
+    var out = [];
+    MAPS.forEach(function (map) { (map.required || []).forEach(function (mode) { out.push({ map: map, mode: mode }); }); });
+    return out;
+  }
+  function gameDone(map, mode) { return completed(saveId(map, mode), goalFor(map, mode)); }
+  function setFinished() {
+    var need = requiredGames();
+    return need.length > 0 && need.every(function (x) { return gameDone(x.map, x.mode); });
+  }
+
   // Read what the helper has: every board's kept result. (done: called with nothing, once everything is read)
   function loadScores(done) {
     EG.ready().then(function (info) {
@@ -486,14 +500,15 @@
   // One finished round: the helper keeps it if it counts, and the board's kept result comes back.
   // Resolves with { kept: [acc, secs, plays] or null, counted: bool, newBest: bool }; never rejects (a failed save is only logged).
   function recordResult(id, acc, secs, counts) {
-    var hadResult = !!scores[id];
-    return EG.finish({ acc: acc }, { board: id, passed: counts }).then(function (r) {
+    var hadResult = !!scores[id], some = requiredGames().length > 0;
+    // (complete: false keeps the result without telling the learning system that the set is finished; Edugame Kit 0.9.1)
+    return EG.finish({ acc: acc }, { board: id, passed: counts, complete: !some }).then(function (r) {
       if (!r.passed && !hadResult) { extra.p[id] = (extra.p[id] || 0) + 1; saveExtra(); }   // (played, below the goal)
-      // A round that counts is when learning systems get "passed"; on the website it also ticks this set of maps
-      // on the kit's menu page (menu.html), which shows a set as done once its page called complete().
-      if (r.passed) EG.complete();
       var k = r.kept;
       if (k && typeof k.acc === 'number') scores[id] = [k.acc, k.time || 0, k.plays || 0];
+      // The set is finished: learning systems get "passed", and the website ticks this set of maps on the kit's menu
+      // page (menu.html), which shows a set as done once its page called complete().
+      if (some ? setFinished() : r.passed) EG.complete();
       return { kept: scores[id] || null, counted: !!r.passed, newBest: !!r.newBest };
     }, function (err) {
       console.warn('Singe Maps: the result could not be saved: ' + (err && err.message));
@@ -613,11 +628,13 @@
   function buildMenu() {
     var list = $('menuList');
     list.innerHTML = '';
+    list.className = '';
     $('menuTitle').textContent = menuTitle();
     if (!MAPS.length) {
       list.textContent = tr('menu.no_maps');
     }
     loadErrors.forEach(function (src) { list.appendChild(el('p', 'credit', tr('menu.load_error', { file: src }))); });
+    if (MAPS.some(function (m) { return m.group; })) { $('menuDone').textContent = ''; buildGroups(list); return; }
     // "3 of 40 done": every game mode that has an accuracy goal, done once a round has reached it. (Modes with no goal,
     // like most maps' Capitals and Flags, are not counted.)
     var count = { done: 0, total: 0 };
@@ -676,6 +693,104 @@
     });
     $('menuDone').textContent = count.total ? tr('menu.done', { n: count.done, total: count.total }) : '';
   }
+  /* ---- The menu of a set in groups (the Countries of the world: maps with a "group" setting) ----
+     At the top, what finishes the set; then the maps in groups: Practice, Final review, and Extra. A map's main game
+     ("regions": Countries) has a big button with its goal; its other games are smaller, under "Optional". A game's
+     button opens Learn, for that game, until the game has been played once (whatever the result). After that it opens
+     the game, and a small Learn button beside it opens Learn. docs/GUIDE.md, "The menu in groups", explains it. */
+  var GROUPS = ['practice', 'review', 'extra'];
+  function buildGroups(list) {
+    var need = requiredGames(), done = setFinished(), hasPractice = MAPS.some(function (m) { return m.group === 'practice'; });
+    list.className = 'groups';
+    if (need.length) {
+      var top = el('div', 'finish' + (done ? ' ok' : '')), words = el('div');
+      words.appendChild(el('b', '', tr(done ? 'menu.finished_title' : 'menu.finish_title')));
+      words.appendChild(el('span', '', tr(done ? 'menu.finished_how' : 'menu.finish_how',
+        { pct: goalFor(need[0].map, need[0].mode), mode: modeLabel(need[0].mode, need[0].map) })));
+      top.appendChild(tickMark(done));
+      top.appendChild(words);
+      list.appendChild(top);
+    }
+    // "Next": the first map whose goal isn't reached yet (the extra maps never are), until the set is finished
+    var next = done ? null : MAPS.filter(function (m) { return m.group !== 'extra' && !gameDone(m, 'regions'); })[0];
+    GROUPS.forEach(function (group) {
+      var maps = MAPS.filter(function (m) { return (m.group || 'practice') === group; });
+      if (!maps.length) return;
+      var sec = el('section', 'mapGroup'), head = el('div', 'groupTop');
+      head.appendChild(el('h3', '', tr('menu.group_' + group)));
+      if (group === 'practice') {
+        head.appendChild(el('span', 'groupDone', tr('menu.done', { n: maps.filter(function (m) { return gameDone(m, 'regions'); }).length, total: maps.length })));
+      }
+      sec.appendChild(head);
+      if (group !== 'review' || hasPractice) sec.appendChild(el('p', 'groupAbout', tr('menu.group_' + group + '_about')));
+      maps.forEach(function (m) { sec.appendChild(groupCard(m, m === next)); });
+      list.appendChild(sec);
+    });
+  }
+  function tickMark(on) {                              // the circle before a goal: empty, or a tick once it's reached
+    var c = el('span', 'tick' + (on ? ' ok' : ''), on ? '\u2713' : '');
+    c.setAttribute('aria-hidden', 'true');           // (words say it too)
+    return c;
+  }
+  // One game's button, with a small Learn button beside it once the game has been played. fill(button, played) adds its words.
+  function gameButton(map, mode, cls, fill) {
+    var n = playsOf(saveId(map, mode)), box = el('div', 'gameBox ' + cls), b = el('button', 'modeBtn');
+    b.setAttribute('data-map', map.id); b.setAttribute('data-mode', mode);
+    b.onclick = function () { if (n || !learnGames(map).length) startGame(map, mode); else startGame(map, 'practice', mode); };
+    fill(b, n);
+    box.appendChild(b);
+    if (n && learnGames(map).length) {
+      var l = el('button', 'boxLearn', modeLabel('practice'));
+      l.setAttribute('data-map', map.id); l.setAttribute('data-mode', 'learn-' + mode);
+      l.setAttribute('aria-label', modeLabel('practice') + ': ' + modeLabel(mode, map));
+      l.onclick = function () { startGame(map, 'practice', mode); };
+      box.appendChild(l);
+    }
+    return box;
+  }
+  function groupCard(map, isNext) {
+    var card = el('div', 'mapCard'), name = el('h4', '', mapStr(map, 'name')), id = 'card_' + map.id;
+    name.id = id;
+    card.setAttribute('role', 'group'); card.setAttribute('aria-labelledby', id);   // (which map a "Countries" button is for)
+    card.appendChild(name);
+    card.appendChild(el('div', 'blurb', mapStr(map, 'blurb') || ''));
+    langNote(card, map);
+    var modes = modesFor(map).filter(function (m) { return m !== 'practice'; });
+    if (modes.indexOf('regions') >= 0) {
+      var goal = goalFor(map, 'regions'), met = gameDone(map, 'regions'), board = saveId(map, 'regions');
+      card.appendChild(gameButton(map, 'regions', 'main' + (met ? ' met' : '') + (isNext ? ' next' : ''), function (b, n) {
+        var words = el('span', 'words'), title = el('b', '', modeLabel('regions', map)), line = el('small', 'line');
+        if (isNext) { title.appendChild(document.createTextNode(' ')); title.appendChild(el('span', 'nextTag', tr('kit.menu_next'))); }
+        words.appendChild(title);
+        if ((map.required || []).indexOf('regions') >= 0) words.appendChild(el('small', 'need', tr('menu.needed')));
+        function add(text, cls) {
+          if (line.firstChild) line.appendChild(el('span', 'sep', ' \u00b7 '));
+          line.appendChild(el('span', cls || '', text));
+        }
+        if (goal) add(met ? tr('menu.goal_met') : tr('menu.goal', { pct: goal }), 'goal');
+        add(n ? bestLine(board) : tr('menu.learn_first'));
+        if (n) add(tr('menu.played', { n: n }));
+        words.appendChild(line);
+        if (met) b.classList.add('met');
+        b.appendChild(tickMark(met));
+        b.appendChild(words);
+      }));
+    }
+    modes = modes.filter(function (m) { return m !== 'regions'; });
+    if (modes.length) {
+      var more = el('div', 'optional');
+      more.appendChild(el('span', 'optionalLabel', tr('menu.optional')));
+      modes.forEach(function (mode) {
+        more.appendChild(gameButton(map, mode, 'small', function (b, n) {
+          b.appendChild(el('b', '', modeLabel(mode, map)));
+          if (n) b.appendChild(el('small', '', bestLine(saveId(map, mode))));   // (its best result; nothing before it's played)
+        }));
+      });
+      card.appendChild(more);
+    }
+    return card;
+  }
+
   // The lines under a game's button: its best result (or "Not played yet" / "Goal not reached yet"), how many times it
   // was played, and the green "goal reached" look. Counts it in "x of y done" if it has a goal.
   function statusLines(b, id, goal, count) {
@@ -1281,23 +1396,27 @@
     });
     nearest(placed);
   }
+  // Are the capitals' circles on the map? (In Learn with a page for each game: only on the Capitals page.)
+  function capsShown() { return g.mode === 'capitals' || (g.mode === 'practice' && (!g.learn || g.learn === 'capitals')); }
   // Add the capital circles (and, on world maps, the markers) to the map on screen.
   function addCapitals(svg, map) {
     g.capR = svg.viewBox.baseVal.width * (map.circle_ratio || 0.011);   // circle radius in map units
-    var wantCaps = g.mode === 'capitals' || g.mode === 'practice';
+    var wantCaps = capsShown();
     g.sharedWith = {};
-    if (g.mode === 'practice') map.regions.forEach(function (r) {
+    if (g.mode === 'practice' && wantCaps) map.regions.forEach(function (r) {
       var w = r.capital && r.capital.withRegion;
       map.regions.forEach(function (q, k) { if (w && q.name === w) g.sharedWith[k] = true; });
     });
     if (!g.wrap) {                                    // a flat map: capitals, and the circles of its tiny places (if any)
       var flatMk = g.mode !== 'capitals' ? markerList(map, null) : [];
       placeMarkers(svg, flatMk);
+      if (g.learn === 'flags') placeFlags(svg, map);
       if (wantCaps) placeCaps(svg, capList(map, null), flatMk);
       return;
     }
     var wantMk = g.mode !== 'capitals';
     var mainMk = wantMk ? markerList(map, null) : [];
+    if (g.learn === 'flags') placeFlags(g.tile, map);
     placeMarkers(g.tile, mainMk);
     var boxMk = {};
     (map.insets || []).forEach(function (ins) {
@@ -1313,6 +1432,110 @@
       copy.setAttribute('transform', 'translate(' + map.size[0] + ',0)');
       g.svg.appendChild(copy);
     }
+  }
+
+  // ---- Flags on the map (Learn's Flags page) ----
+  // The rings of a shape's path as lists of points (the shapes files use M m L l H h V v Z z only).
+  function pathRings(d) {
+    var out = [], ring = null, x = 0, y = 0, m, cmd = '', nums, re = /([MmLlHhVvZz])([^MmLlHhVvZz]*)/g;
+    while ((m = re.exec(d))) {
+      cmd = m[1];
+      nums = (m[2].match(/-?\d*\.?\d+(?:e-?\d+)?/g) || []).map(Number);
+      if (/z/i.test(cmd)) { if (ring) { x = ring[0][0]; y = ring[0][1]; } continue; }
+      var one = /[hv]/i.test(cmd), rel = cmd === cmd.toLowerCase();
+      for (var i = 0; i < nums.length; i += one ? 1 : 2) {
+        var a = nums[i], b = nums[i + 1];
+        if (/h/i.test(cmd)) x = rel ? x + a : a;
+        else if (/v/i.test(cmd)) y = rel ? y + a : a;
+        else { x = rel ? x + a : a; y = rel ? y + b : b; }
+        if (/m/i.test(cmd) && i === 0) out.push(ring = []);
+        ring.push([x, y]);
+      }
+    }
+    return out;
+  }
+  // Where a flag fits best in a place's biggest piece: { x, y, r }, r = half the height of the room there (map units).
+  // It looks for the point farthest from the piece's edge (and from the map's own, for a country cut off by it), with
+  // everything squeezed sideways by FLAG, as a flag is wider than it is tall. A grid of points, then closer and closer.
+  var FLAG = 1.5;
+  function flagSpot(d, view) {
+    var best = null, area = 0;
+    pathRings(d).forEach(function (r) {
+      var a = 0;
+      for (var i = 0, j = r.length - 1; i < r.length; j = i++) a += (r[j][0] - r[i][0]) * (r[j][1] + r[i][1]);
+      if (Math.abs(a) > area) { area = Math.abs(a); best = r; }
+    });
+    if (!best) return null;
+    var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, n = best.length, k;
+    var P = best.map(function (p) { return [p[0] / FLAG, p[1]]; });
+    P.forEach(function (p) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); });
+    var v = view && { x0: view.x / FLAG, x1: (view.x + view.w) / FLAG, y0: view.y, y1: view.y + view.h };
+    if (v) { x0 = Math.max(x0, v.x0); x1 = Math.min(x1, v.x1); y0 = Math.max(y0, v.y0); y1 = Math.min(y1, v.y1); }
+    if (x1 <= x0 || y1 <= y0) return null;
+    function room(x, y) {                             // how far (x, y) is from the edge, or -1 outside
+      var inside = false, q = Infinity;
+      for (var i = 0, j = n - 1; i < n; j = i++) {
+        var ax = P[j][0], ay = P[j][1], bx = P[i][0], by = P[i][1];
+        if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) inside = !inside;
+        var dx = bx - ax, dy = by - ay, len = dx * dx + dy * dy, t = len ? Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / len)) : 0;
+        var ex = ax + t * dx - x, ey = ay + t * dy - y;
+        q = Math.min(q, ex * ex + ey * ey);
+      }
+      if (!inside) return -1;
+      q = Math.sqrt(q);
+      return v ? Math.min(q, x - v.x0, v.x1 - x, y - v.y0, v.y1 - y) : q;
+    }
+    var at = { x: 0, y: 0, r: -1 }, w = (x1 - x0) / 10, h = (y1 - y0) / 10;
+    function look(cx, cy, steps, sx, sy) {
+      for (var i = -steps; i <= steps; i++) for (var j = -steps; j <= steps; j++) {
+        var x = cx + i * sx, y = cy + j * sy, r = room(x, y);
+        if (r > at.r) at = { x: x, y: y, r: r };
+      }
+    }
+    look((x0 + x1) / 2, (y0 + y1) / 2, 5, w, h);
+    if (at.r < 0) return null;
+    for (k = 0; k < 3; k++) { w /= 3; h /= 3; look(at.x, at.y, 2, w, h); }
+    return { x: at.x * FLAG, y: at.y, r: at.r };
+  }
+  function placeFlags(parent, map) {
+    map.regions.forEach(function (r, i) {
+      if (r.inactive || !r.flag || !r.d) return;
+      var view = g.view;
+      if (view && g.across && r.mk && r.mk[0] < view.x) view = { x: view.x - map.size[0], y: view.y, w: view.w, h: view.h };   // (drawn on the second copy)
+      var spot = flagSpot(r.d, view);
+      if (!spot) return;
+      var f = svgEl('g', { 'class': 'lflag', 'data-i': i, 'data-x': spot.x.toFixed(1), 'data-y': spot.y.toFixed(1), 'data-r': spot.r.toFixed(1) });
+      f.style.display = 'none';
+      f.appendChild(svgEl('rect', {}));                // (a thin edge: a white flag on light land)
+      f.appendChild(svgEl('image', {}));
+      parent.appendChild(f);
+    });
+  }
+  // Each flag is as big as its place has room for, between a size that can be read and one that hides too much of the
+  // map. A place too small for that shows its flag when it's zoomed in (or tapped). A flag's picture loads when it first shows.
+  var FLAG_MIN = 9, FLAG_MAX = 26, flagShape = {};     // half its height, in screen pixels; the shapes (width / height) of the pictures loaded
+  function sizeFlags(svg, px) {
+    var list = svg.querySelectorAll('.lflag');
+    for (var k = 0; k < list.length; k++) {
+      var f = list[k], r = +f.getAttribute('data-r') * px, on = r >= FLAG_MIN;
+      f.style.display = on ? '' : 'none';
+      if (!on) continue;
+      var src = g.map.regions[+f.getAttribute('data-i')].flag, shape = flagShape[src] || FLAG, box = f.firstChild, im = f.lastChild;
+      if (!im.getAttribute('href')) { im.setAttribute('href', src); loadShape(src); }
+      var h = 2 * Math.max(FLAG_MIN, Math.min(FLAG_MAX, r * 0.72)) / px, w = h * FLAG;
+      if (shape > FLAG) h = w / shape; else w = h * shape;      // (the picture's own shape, in the same room)
+      [box, im].forEach(function (e) {
+        e.setAttribute('x', +f.getAttribute('data-x') - w / 2); e.setAttribute('y', +f.getAttribute('data-y') - h / 2);
+        e.setAttribute('width', w); e.setAttribute('height', h);
+      });
+      box.style.display = flagShape[src] >= 1 ? '' : 'none';    // (not round Nepal's, which isn't a rectangle)
+    }
+  }
+  function loadShape(src) {
+    if (flagShape[src]) return;
+    var im = new Image();
+    im.onload = function () { if (im.naturalWidth && im.naturalHeight) { flagShape[src] = im.naturalWidth / im.naturalHeight; if (g.learn === 'flags') sizeCircles(); } };
+    im.src = src;
   }
 
   // Keep circles the same size on screen while zoomed (ratio = current view / full view), and show or
@@ -1341,6 +1564,7 @@
     var markerPx = g.map.marker_px || CONFIG.marker_px;
     var base = Math.max(g.capR * ratio, 4 / px);                       // circle radius in map units (at least 4 pixels)
     var shown = {}, i, half;
+    if (g.learn === 'flags') sizeFlags(svg, px);
     var mks = svg.querySelectorAll('.mk');
     for (i = 0; i < mks.length; i++) {
       var mk = mks[i], on = +mk.getAttribute('data-sz') * px < markerPx;
@@ -1576,7 +1800,32 @@
     svg.setAttribute('viewBox', [g.view.x, g.view.y, g.view.w, g.view.h].join(' '));
   }
 
-  function startGame(map, mode) {
+  /* LEARN FOR EACH GAME (maps with a "group"): Learn has a page for each of the map's games, with buttons to change page
+     and one to play that game. g.learn is the game: 'regions' (the places, no capitals), 'capitals' (with the capitals'
+     circles) or 'flags' (each place's flag on the map where it fits: placeFlags). A place's box says the same on all of
+     them. Other maps have one Learn page (g.learn is null). */
+  function learnGames(map) {
+    var modes = map.group && !map.globe ? modesFor(map) : [];
+    return modes.indexOf('practice') < 0 ? [] : modes.filter(function (m) { return m !== 'practice'; });
+  }
+  function drawViews() {
+    var box = $('views'), games = g.learn ? learnGames(g.map) : [];
+    box.innerHTML = '';
+    box.classList.toggle('hidden', !games.length);
+    $('game').classList.toggle('hasViews', !!games.length);
+    box.setAttribute('aria-label', modeLabel('practice'));
+    games.forEach(function (mode) {
+      var b = el('button', mode === g.learn ? 'cur' : '', modeLabel(mode, g.map));
+      b.setAttribute('data-learn', mode);
+      b.setAttribute('aria-pressed', mode === g.learn ? 'true' : 'false');
+      b.onclick = function () { if (g.learn !== mode) startGame(g.map, 'practice', mode); };
+      box.appendChild(b);
+    });
+  }
+  function playFromLearn() { startGame(g.map, g.learn || 'regions'); }
+
+  // (learnFor: with mode 'practice', the game whose Learn page to open, on a map with a page for each)
+  function startGame(map, mode, learnFor) {
     if (map.globe && mode === 'practice') { showLearn(map.base || map, map.model); return; }    // (a globe map's Learn is its own page)
     if (map.globe && !map.model) map = playMap(map, globeLast(map));
     if (g.timer) clearInterval(g.timer);
@@ -1592,6 +1841,7 @@
     g = { map: map, mode: mode, order: shuffle(indices), pos: 0, wrong: 0, tries: 0,
           clicks: 0, found: 0, start: Date.now(), timer: null, done: {}, grade: {}, triesOf: {},
           wrap: wrap, root: $('game'), ratio: 1,
+          learn: practice && learnGames(map).length ? learnFor || learnGames(map)[0] : null,
           infinite: wrap && (map.infinite_scroll !== undefined ? !!map.infinite_scroll : !!CONFIG.infinite_scroll),
           across: wrap && !!map.view && map.view[2] > 180 };   // a window across 180 deg (Oceania: east of 180 is written 180 + degrees past it) needs the second copy
     kb.key = null; ptrMouse = null;
@@ -1683,7 +1933,8 @@
     $('totCap').textContent = capCount;
     $('totals').classList.toggle('noCaps', !capCount);
     $('skipBtns').classList.toggle('hidden', practice || !skipEnabled(map, mode));
-    $('playBtn').classList.toggle('hidden', !(practice && map.learn_first));   // Learn first: Learn has its own Play button
+    $('playBtn').classList.toggle('hidden', !(practice && (map.learn_first || g.learn)));   // Learn first: Learn has its own Play button
+    drawViews();
     focusMap();
     if (practice) {
       showPrompt();
@@ -1836,6 +2087,7 @@
     if (!t || !t.getAttribute) return null;
     var i = t.getAttribute('data-i'), c = t.getAttribute('data-c'), mem, names = [], texts = [];
     function uniq(list) { return list.filter(function (x, k) { return x && list.indexOf(x) === k; }); }
+    if (g.learn) return placeInfo(t);
     if (c !== null) {                                    // a capital city
       mem = membersOf(+c).map(function (j) { return g.map.regions[j]; }).filter(function (r) { return r.capital && regionStr(g.map, r, 'capital_info'); });
       if (mem.length) {
@@ -1856,6 +2108,22 @@
     return null;
   }
 
+  // On maps with a Learn page for each game, a place's box is the same wherever it was clicked (the place, its circle or
+  // its capital's): its name, capital, flag, and notes. (A circle that stands for two places, like Rome with Vatican City: both.)
+  function placeInfo(t) {
+    var i = t.getAttribute('data-i'), c = t.getAttribute('data-c'), w = c !== null ? t.parentNode.getAttribute('data-w') : null;
+    if (i === null && c === null) return null;
+    var list = membersOf(+(c !== null ? c : i)).concat(w !== null ? [+w] : []).map(function (j) { return g.map.regions[j]; });
+    function all(f) { return list.map(f).filter(function (x, k, a) { return x && a.indexOf(x) === k; }); }
+    var caps = all(function (r) { return r.capital && regionStr(g.map, r, 'capital'); }), flags = all(function (r) { return r.flag; });
+    var texts = [];
+    list.forEach(function (r) { texts.push(regionStr(g.map, r, 'info'), r.capital && regionStr(g.map, r, 'capital_info')); });
+    texts = texts.filter(function (x, k) { return x && texts.indexOf(x) === k; });
+    if (!caps.length && !flags.length && !texts.length) return null;
+    return { title: all(function (r) { return regionStr(g.map, r, 'name'); }).join(' / '), native: list.length === 1 ? list[0].native : null,
+             sub: caps.length ? tr('label.capital', { name: caps.join(' / ') }) : '', flag: flags[0], flag2: flags[1], text: texts.join('\n\n') };
+  }
+
   // The panels over the page (information, list of keys, big flag): the kit's EduGame.dialog holds the keyboard
   // while one is open (Tab stays inside, Escape, its × or a click outside closes it). Closed in a game, the keyboard
   // goes back to the map; on the menu, to the button that opened it.
@@ -1874,6 +2142,9 @@
     var img = $('infoFlag');
     img.classList.toggle('hidden', !item.flag);
     if (item.flag) { img.src = item.flag; img.alt = tr('info.flag_of', { name: item.title }); }
+    var img2 = $('infoFlag2');
+    img2.classList.toggle('hidden', !item.flag2);
+    if (item.flag2) { img2.src = item.flag2; img2.alt = ''; }        // (the first flag's words name both places)
     $('infoText').textContent = item.text || '';       // plain text (line breaks are kept)
     infoPanel.open();
   }
@@ -2017,7 +2288,7 @@
     // the keyboard goes back to the button of the game just left (and the page scrolls to it)
     var mb = g.map && (g.map.base ? $('menuList').querySelector('.gBtn[data-map="' + g.map.base.id + '"][data-mode="play"], ' +
                                                                  '.modeBtn[data-map="' + g.map.base.id + '"][data-mode="model-' + g.map.model.id + '"]')
-                                  : $('menuList').querySelector('.modeBtn[data-map="' + g.map.id + '"][data-mode="' + g.mode + '"]'));
+                                  : $('menuList').querySelector('.modeBtn[data-map="' + g.map.id + '"][data-mode="' + (g.learn || g.mode) + '"]'));
     if (mb) mb.focus();
   }
 
@@ -2275,7 +2546,7 @@
   // Every place that can be chosen right now, with a position in map units (the boxes under a world map count as
   // being below it): [{ key, el, x, y, strip }]. The first copy of each place is used: the main map's, then a box's.
   function kbTargets() {
-    var out = [], seen = {}, wantR = g.mode !== 'capitals', wantC = g.mode === 'capitals' || g.mode === 'practice';
+    var out = [], seen = {}, wantR = g.mode !== 'capitals', wantC = capsShown();
     var main = g.wrap ? g.tile : g.svg, W = zc ? zc.base.w : 1, H = zc ? zc.base.h : 1;
     var sel = (wantR ? ['.region:not(.inactive)', '.mk'] : []).concat(wantC ? ['.cap'] : []).join(',');
     function from(root, strip) {
@@ -2378,6 +2649,7 @@
     try { $('mapBox').focus({ preventScroll: true }); } catch (e) {}
   }
   function isFlagKey(e) { var c = String(e.key).toLowerCase(); return c === 'f' || c === 'd'; }   // F for flag, D for drapeau
+  function canPlay() { return inGame() && !$('playBtn').classList.contains('hidden'); }   // Learn's Play button: P, or J (jouer, jugar, jogar)
   function onMenu() { return !$('menu').classList.contains('hidden'); }
   function inGame() { return !$('game').classList.contains('hidden'); }
 
@@ -2406,11 +2678,19 @@
     row('full', null, { keys: ['Home', '0'] }),
     row('skip', null, { keys: ['.', '>', ';'] }),
     row('back', null, { keys: [',', '<'] }),
+    row('views', null, { keys: ['1', '2', '3'], hint: false, when: function () { return inGame() && !!g.learn; } }),
+    row('play', null, { keys: ['p', 'j'], hint: false, when: canPlay }),
     row('flag', null, { keys: ['f', 'd'], hint: false, when: function () { return inGame() && g.mode === 'flags'; } }),
     { help: true },
     row('menu', null, { keys: ['Escape'], hint: false })
   ] });
 
+  // The Learn page a number key opens: 1 the first (Countries), 2 the second ... (by the key's place too: a French
+  // keyboard's number row types & é " without Shift)
+  function learnKey(e) {
+    var d = /^[1-9]$/.test(e.key) ? e.key : (/^(?:Digit|Numpad)([1-9])$/.exec(e.code || '') || [])[1];
+    return d ? learnGames(g.map)[d - 1] : undefined;
+  }
   document.addEventListener('keydown', function (e) {
     // (A panel's Escape and Tab are the kit's EduGame.dialog's, and the Options panel's are its own: both come first.)
     if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -2445,6 +2725,8 @@
     // (; too: next to , on a French keyboard, where . needs Shift)
     else if (k === '.' || k === '>' || k === ';') { if (!$('skipBtns').classList.contains('hidden')) skipPrompt(); }
     else if (k === ',' || k === '<') { if (!$('skipBtns').classList.contains('hidden')) backPrompt(); }
+    else if (g.learn && learnKey(e)) { if (learnKey(e) !== g.learn) startGame(g.map, 'practice', learnKey(e)); }
+    else if (/^[pj]$/i.test(k)) { if (canPlay()) playFromLearn(); else done = false; }
     else if (isFlagKey(e)) { if (g.mode === 'flags') openFlag(); else done = false; }
     else if (k === 'Escape') leaveGame();
     else done = false;
@@ -2466,7 +2748,7 @@
   if (window.ResizeObserver) new ResizeObserver(placeZoom).observe($('mapTop'));
   $('mapBox').addEventListener('pointerdown', function () { kbClear(); });
   // The menu's arrow keys: the nearest mode button that way, Home and End the first and last (the kit's).
-  EduGame.arrowNav($('menuList'), '.modeBtn');
+  EduGame.arrowNav($('menuList'), '.modeBtn, .boxLearn');
 
   /* =====================================================================
      6. START UP
@@ -2478,7 +2760,7 @@
   window.addEventListener('pointerup',     function (e) { if (zc) zc.up(e); if (learn.view) learn.view.up(e); });
   window.addEventListener('pointercancel', function (e) { if (zc) zc.up(e); if (learn.view) learn.view.up(e); });
   window.addEventListener('resize', function () { if (g.globe && inGame()) fitGlobe(); });
-  $('playBtn').onclick = function () { startGame(g.map, 'regions'); };
+  $('playBtn').onclick = playFromLearn;
   // WORLD MAP SIZE. The map is as big as the window allows ("max_map_height", if the settings give one, is a limit). On a window at least "fit_all_min_height" tall the
   // map AND the boxes fit together; on a shorter one (a 768p laptop) just the map fits and the page scrolls to the
   // boxes. The boxes overlap the bottom of the map (where it is empty). The width is set through the page width (--pageW).
@@ -2565,6 +2847,7 @@
         $('gameCredit').textContent = mapStr(g.map, 'credit') || '';
         $('totRegLabel').textContent = modeLabel('regions', g.map);
         $('totCapLabel').textContent = modeLabel('capitals', g.map);
+        drawViews();
       }
       if (!$('results').classList.contains('hidden')) showResult();
       if (learn.map && !$('learn').classList.contains('hidden')) drawLearn();

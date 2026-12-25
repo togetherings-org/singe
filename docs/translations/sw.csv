@@ -373,6 +373,22 @@ lang/sw.json,menu.continent_africa,Africa,Afrika,,
 lang/sw.json,menu.continent_oceania,Oceania,Oceania,,
 lang/sw.json,menu.continent_north_america,North America,Amerika Kaskazini,,
 lang/sw.json,menu.continent_south_america,South America,Amerika Kusini,,
+lang/sw.json,menu.finish_title,To finish this set,Ili kumaliza seti hii,,"The box at the top of the menu, in sets with a final review: what finishes the set (its tick in Kolibri). Then finish_how, with the game's name (""Countries""). Once it's done: finished_title, finished_how."
+lang/sw.json,menu.finish_how,Reach {pct}% in {mode} in the final review.,Fikia {pct}% katika {mode} kwenye marudio ya mwisho.,,
+lang/sw.json,menu.finished_title,Finished,Seti imekamilika,,
+lang/sw.json,menu.finished_how,You reached {pct}% in {mode} in the final review.,Umefikia {pct}% katika {mode} kwenye marudio ya mwisho.,,
+lang/sw.json,menu.group_practice,Practice,Mazoezi,,"The menu's three groups of maps, each with a line under it: maps of a part of the continent, the map of all its UN countries, and maps with territories too."
+lang/sw.json,menu.group_practice_about,"One part at a time, to get ready for the final review.","Sehemu moja kwa wakati, kujiandaa kwa marudio ya mwisho.",,
+lang/sw.json,menu.group_review,Final review,Marudio ya mwisho,,
+lang/sw.json,menu.group_review_about,All the parts together.,Sehemu zote pamoja.,,
+lang/sw.json,menu.group_extra,Extra,Ziada,,
+lang/sw.json,menu.group_extra_about,More to explore after the final review.,Mengine ya kuchunguza baada ya marudio ya mwisho.,,
+lang/sw.json,menu.needed,Needed to finish,Inahitajika ili kumaliza,,On the final review's main button: this game finishes the set.
+lang/sw.json,menu.optional,Optional,Si lazima,,Beside the Capitals and Flags buttons: they don't count towards finishing.
+lang/sw.json,keys.k_views,"1, 2, 3","1, 2, 3",,
+lang/sw.json,keys.t_views,In Learn: show another of its pages,Kwenye Jifunze: onyesha ukurasa mwingine,,"Learn has a page for each game: Countries, Capitals, and Flags."
+lang/sw.json,keys.k_play,P,P,,
+lang/sw.json,keys.t_play,In Learn: play the game,Kwenye Jifunze: cheza,,
 maps/africa/lang/sw.json,name,Africa,Afrika,,
 maps/africa/lang/sw.json,blurb,Find the countries of Africa,Tafuta nchi za Afrika,,
 maps/africa/lang/sw.json,variants.africa_north.name,North Africa,Afrika Kaskazini,,

@@ -51,6 +51,7 @@
   nudge_zoom_levels: 2,
   modes: { practice: true, regions: true, capitals: true, flags: true },
   mode_labels: { regions: 'mode.countries' },
+  group: 'practice',   // (its maps of one part each; see docs/GUIDE.md, "What finishes a set")
   chains: true,
 
   variants: {
@@ -86,6 +87,7 @@
       ]
     },
     oceania: {
+      group: 'review', required: ['regions'],
       name: 'Oceania: UN countries',
       blurb: 'Find the 16 countries of Oceania (with Indonesia and Timor-Leste), and 3 places that belong to the United States, Chile, and Japan',
       orientation: 'horizontal',
@@ -101,6 +103,7 @@
       ]
     },
     oceania_all: {
+      group: 'extra',
       name: 'Oceania: all countries and territories',
       blurb: 'Find every country and territory of Oceania',
       orientation: 'horizontal',
