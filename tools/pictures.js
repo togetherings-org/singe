@@ -18,9 +18,7 @@ const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 
 // ---------- the maps ----------
 global.window = {};
-const MAPS = ["world", "africa", "europe", "asia", "oceania", "north_america", "south_america", "sierra_leone", "us",
-  "british_isles", "france", "east_asia", "guianas", "biomes"];
-for (const m of MAPS) for (const f of ["shapes", "settings"])
+for (const m of fs.readdirSync(path.join(ROOT, "maps")).sort()) for (const f of ["shapes", "settings"])
   if (fs.existsSync(path.join(ROOT, "maps", m, f + ".js"))) require(path.join(ROOT, "maps", m, f + ".js"));
 const shapes = {}, settings = {};
 window.GeoMapShapes.forEach(s => { shapes[s.id] = s; });
@@ -31,6 +29,8 @@ window.GeoMapSettings.forEach(s => { settings[s.id] = s; });
 const GREEN = "#009E73", YELLOW = "#F0E442", ORANGE = "#D55E00";
 const LAND = "#f5f3ec", OFF = "#d9d9d6", SEA = "#d6e9f5", BLUE = "#1f4e79", CREAM = "#fff8ef";
 
+// A set of maps that isn't in SETS gets its picture by itself: see "a set with no entry in SETS", below. Add one here to
+// choose for yourself.
 // view: [west, south, east, north] in degrees; without one, the map's own places fill the picture.
 // Colour only a few places, medium-sized and apart from each other, and not behind the name or the monkey.
 const SETS = {
@@ -80,16 +80,23 @@ const ICON_DETAIL = { coast: 0.28, small: 1.6 };  // the icon is in every downlo
 const MENU_DETAIL = { coast: 0.3, small: 0.9 };   // on the game's own menu: at most 300 pixels wide
 let detailNow = DETAIL;
 
-// An SVG path (M x,y l dx,dy ... z) as rings of points.
+// An SVG path of straight lines as rings of points: M and L (places) or m and l (steps), and H, V, h, and v.
 const cache = new Map();
 function rings(d) {
   if (cache.has(d)) return cache.get(d);
   const out = []; let ring = null, x = 0, y = 0;
-  for (const part of (d || "").match(/[Mlz][^Mlz]*/g) || []) {
-    const n = (part.slice(1).match(/-?[\d.]+/g) || []).map(Number);
-    for (let i = 0; i + 1 < n.length; i += 2) {
-      if (part[0] === "M" && i === 0) { x = n[0]; y = n[1]; ring = [[x, y]]; out.push(ring); }
-      else { x += n[i]; y += n[i + 1]; ring.push([x, y]); }
+  const odd = (d || "").match(/[^MmLlHhVvZz\d\s.,+-]/);
+  if (odd) throw new Error("A shape has a curve (" + odd[0] + "), which tools/pictures.js can't read.");
+  for (const part of (d || "").match(/[MmLlHhVvZz][^MmLlHhVvZz]*/g) || []) {
+    const c = part[0], n = (part.slice(1).match(/-?(?:\d+\.?\d*|\.\d+)/g) || []).map(Number);
+    const step = c === c.toLowerCase(), one = /[HhVv]/.test(c);
+    if (/[Zz]/.test(c)) { if (ring) [x, y] = ring[0]; continue; }
+    for (let i = 0; one ? i < n.length : i + 1 < n.length; i += one ? 1 : 2) {
+      if (/[Hh]/.test(c)) x = step ? x + n[i] : n[i];
+      else if (/[Vv]/.test(c)) y = step ? y + n[i] : n[i];
+      else if (step) { x += n[i]; y += n[i + 1]; }
+      else { x = n[i]; y = n[i + 1]; }
+      if (/[Mm]/.test(c) && i === 0) { ring = [[x, y]]; out.push(ring); } else ring.push([x, y]);
     }
   }
   cache.set(d, out);
@@ -169,39 +176,59 @@ function fit(box, margin) {
 }
 
 // ---------- one set of maps ----------
-function mapOf(id) {
-  const set = SETS[id], shape = shapes[set.map], view = set.view;
-  const away = r => !view && (r.inset || (shape.frames || []).some(f => f.region === r.name));
-  let own = shape.regions;
-  if (set.map === "france") own = own.slice(own.findIndex(r => r.name === "French Guiana"));   // after its neighbours
-  let box;
-  if (view) {
-    const a = onMap(set.map, view[0], view[3]), b = onMap(set.map, view[2], view[1]);
-    box = [a[0], a[1], b[0], b[1]];
-  } else {
-    const all = own.filter(r => !away(r)).flatMap(r => rings(r.d)).flat();
-    const lo = k => all.reduce((m, p) => Math.min(m, p[k]), Infinity), hi = k => all.reduce((m, p) => Math.max(m, p[k]), -Infinity);
-    box = [lo(0), lo(1), hi(0), hi(1)];
-    const pad = (box[3] - box[1]) * 0.09;
-    box = [box[0] - pad, box[1] - pad, box[2] + pad, box[3] + pad];
-  }
-  const at = fit(box, set.map === "world" && !set.places ? 26 : 35);
-  if (set.biomes) return biomes(at);
+const PACKAGES = JSON.parse(read("edugame.json")).packages;
+const chosen = {};
+const setOf = id => SETS[id] || (chosen[id] = chosen[id] || choose(id));
 
-  // Which places are the set's own (the rest are grey), by the same settings as the game.
-  const variants = (settings[set.places || set.map] || {}).variants || {}, inGame = new Set();
-  if (set.places) for (const v in variants) { if (!/_(all|other)$/.test(v)) variants[v].in_game.forEach(n => inGame.add(n)); }
+// Which places are the set's own (the rest are grey), by the same settings as the game, and what each shape is called.
+function placesOf(set) {
+  const shape = shapes[set.map], own = shape.regions.filter(r => !r.off), inGame = new Set();
+  const variants = (settings[set.places || set.map] || {}).variants || {};
+  if (set.places) { for (const v in variants) if (!/_(all|other)$/.test(v)) variants[v].in_game.forEach(n => inGame.add(n)); }
   else if (set.map === "world") shape.regions.forEach(r => { if (r.kind === "un" || r.kind === "observer") inGame.add(r.name); });
   else if (set.map === "east_asia") variants.east_asia_regions.in_game.forEach(n => inGame.add(n));
   else if (settings[set.map].in_game) settings[set.map].in_game.forEach(n => inGame.add(n));
+  else if (Object.values(variants).some(v => v.in_game)) for (const v in variants) (variants[v].in_game || []).forEach(n => inGame.add(n));
   else own.forEach(r => inGame.add(r.name));
   const merge = Object.assign({}, set.map === "world" ? settings.world.merge : {}, set.places ? settings[set.places].merge : {});
   const nameOf = r => {
     if (set.map === "east_asia") return r.name.replace(/ \(.*/, "");       // "Gwandong (North Korea)": one region
-    if (set.map === "sierra_leone" || set.map === "us" || set.map === "france") return r.name;
+    if (r.off || ["sierra_leone", "us", "france"].includes(set.map)) return r.name;
     if (inGame.has(r.name) && r.part_of && !inGame.has(r.part_of)) return r.name;
     return r.part_of || merge[r.name] || r.name;
   };
+  return { own, inGame, nameOf, turns: shape.wrap ? [0, shape.size[0], -shape.size[0]] : [0] };
+}
+// Places drawn in a box of their own (Hawaii, Guadeloupe) aren't on the picture, unless a view was chosen.
+const isAway = (set, r) => !set.view && !set.box && !!(r.inset || (shapes[set.map].frames || []).some(f => f.region === r.name));
+
+// The part of the map on the picture: [left, top, right, bottom], in the map's own numbers.
+function boxOf(set) {
+  if (set.box) return set.box;
+  if (set.view) {
+    const a = onMap(set.map, set.view[0], set.view[3]), b = onMap(set.map, set.view[2], set.view[1]);
+    return [a[0], a[1], b[0], b[1]];
+  }
+  return withRoom(around(placesOf(set).own.filter(r => !isAway(set, r)).flatMap(r => rings(r.d)).flat()));
+}
+function around(points) {
+  const box = [Infinity, Infinity, -Infinity, -Infinity];
+  for (const [x, y] of points) {
+    if (x < box[0]) box[0] = x; if (y < box[1]) box[1] = y;
+    if (x > box[2]) box[2] = x; if (y > box[3]) box[3] = y;
+  }
+  return box;
+}
+function withRoom(box) {
+  const pad = (box[3] - box[1]) * 0.09;
+  return [box[0] - pad, box[1] - pad, box[2] + pad, box[3] + pad];
+}
+const fitSet = set => fit(boxOf(set), set.map === "world" && !set.places ? 26 : 35);
+
+function mapOf(id) {
+  const set = setOf(id), shape = shapes[set.map], at = fitSet(set);
+  if (set.biomes) return biomes(at);
+  const { inGame, nameOf, turns } = placesOf(set);
   const found = new Set(), grey = [], mine = [];
   const width = 0.55 * (id === "world" ? 0.55 : ["oceania", "asia"].includes(id) ? 0.82 : 1);
   const one = (r, place) => {
@@ -216,13 +243,92 @@ function mapOf(id) {
     const kx = shape.projection.k * (shape.projection.x_scale || 1) / 20, ky = shape.projection.k / 20;
     shapes.world.regions.forEach(r => grey.push(pathOf(rings(r.d), p => at.place([p[0] * kx, p[1] * ky]))));
   }
-  const turns = shape.wrap ? [0, shape.size[0], -shape.size[0]] : [0];
-  for (const dx of turns) shape.regions.filter(r => !away(r)).forEach(r => one(r, p => at.place([p[0] + dx, p[1]])));
+  for (const dx of turns) shape.regions.filter(r => !isAway(set, r)).forEach(r => one(r, p => at.place([p[0] + dx, p[1]])));
   const missing = Object.keys(set.colours || {}).filter(n => !found.has(n));
   if (missing.length) throw new Error(id + ": not on this map: " + missing.join(", "));
   const line = (w, c) => `stroke="${c}" stroke-width="${+(w * FINE).toFixed(2)}" stroke-linejoin="round"`;
   return `<g transform="scale(${+(1 / FINE).toFixed(6)})"><path fill="${OFF}" ${line(width, "#a8a8a8")} d="${grey.join("")}"/>` +
     `<g ${line(width, "#1b1b1b")}>${together(mine)}</g></g>`;
+}
+
+// ---------- a set with no entry in SETS ----------
+// What someone would choose by hand: the part of the map its places are in, and a few medium-sized places to colour,
+// apart from each other, and not behind the name or the monkey.
+const NAME_AT = [13, 100, 135, 170], MONKEY_AT = [252, 110, 307, 166], ON_PAPER = [10, 15, 310, 162];
+const areaOf = ring => Math.abs(ring.reduce((sum, p, i) => {
+  const q = ring[(i + ring.length - 1) % ring.length]; return sum + q[0] * p[1] - p[0] * q[1];
+}, 0)) / 2;
+
+function choose(id) {
+  const maps = PACKAGES.find(p => p.id === id).config.maps, first = maps[0], file = first.file || first, map = first.shapes || file;
+  if (!shapes[map] || !(shapes[map].regions || []).length)
+    throw new Error(id + ": its map isn't one of places with borders, so say what its picture shows in SETS (tools/pictures.js).");
+  const set = { map };
+  if (map === "world" && file === "world") set.view = SETS.world.view;
+  else if (map !== file) { set.places = file; set.box = boxAround(set); }
+  else if ((shapes[map].projection || {}).type === "miller") set.box = boxAround(set);
+  set.colours = chooseColours(set);
+  return set;
+}
+
+// The box round the biggest piece of each place, so France's islands far away don't count. One place that would make it
+// much wider (Russia, on a map of Europe) goes off the edge, and so does the far north, which this projection stretches. A map that goes round the world is cut where
+// it's emptiest, so the Pacific stays in one piece.
+function boxAround(set) {
+  const { inGame, nameOf } = placesOf(set), shape = shapes[set.map], round = shape.wrap ? shape.size[0] : 0, biggest = new Map();
+  for (const r of shape.regions) if (inGame.has(nameOf(r))) for (const ring of rings(r.d)) {
+    const size = areaOf(ring), was = biggest.get(nameOf(r));
+    if (!was || size > was.size) biggest.set(nameOf(r), { size, box: around(ring) });
+  }
+  let boxes = [...biggest.values()].map(b => b.box).sort((a, b) => a[0] - b[0]);
+  if (round) {
+    let start = 0, widest = boxes[0][0] + round - Math.max(...boxes.map(b => b[2])), reach = boxes[0][2];
+    boxes.forEach((b, i) => { if (i && b[0] - reach > widest) { widest = b[0] - reach; start = i; } reach = Math.max(reach, b[2]); });
+    boxes = boxes.map((b, i) => i < start ? [b[0] + round, b[1], b[2] + round, b[3]] : b);
+  }
+  const all = list => around(list.flatMap(b => [[b[0], b[1]], [b[2], b[3]]]));
+  const wide = boxes.reduce((a, b) => b[2] - b[0] > a[2] - a[0] ? b : a), others = boxes.filter(b => b !== wide);
+  const rest = others.length > 2 ? all(others) : null;
+  let box = all(boxes);
+  if (rest && box[2] - box[0] > 1.75 * (rest[2] - rest[0])) box = rest;
+  box[1] = Math.max(box[1], onMap(set.map, 0, 70)[1]);
+  return withRoom(box);
+}
+
+function chooseColours(set) {
+  const { inGame, nameOf, turns } = placesOf(set), at = fitSet(set), places = new Map();
+  for (const dx of turns) for (const r of shapes[set.map].regions) {
+    const name = nameOf(r);
+    if (!inGame.has(name) || isAway(set, r)) continue;
+    for (const ring of rings(r.d)) {
+      const seen = cut(ring.map(p => at.place([p[0] + dx, p[1]])), ON_PAPER);
+      if (seen.length < 3) continue;
+      const place = places.get(name) || { name, size: 0, hidden: 0, points: [], x: 0, y: 0 }, size = areaOf(seen), box = around(seen);
+      for (const cover of [NAME_AT, MONKEY_AT]) { const under = cut(seen, cover); if (under.length > 2) place.hidden += areaOf(under); }
+      place.size += size; place.x += size * (box[0] + box[2]) / 2; place.y += size * (box[1] + box[3]) / 2;
+      place.points.push(...seen); places.set(name, place);
+    }
+  }
+  const list = [...places.values()].filter(p => p.size > 20 && p.size < 1500 && p.hidden < p.size * 0.12)
+    .map(p => Object.assign(p, { x: p.x / p.size, y: p.y / p.size })).sort((a, b) => a.size - b.size || (a.name < b.name ? -1 : 1));
+  if (!list.length) return {};
+  const medium = Math.max(120, Math.min(650, list[Math.floor(list.length * 0.6)].size));
+  const wrong = p => Math.abs(Math.log(p.size / medium));      // 0 for just the right size
+  const touching = (a, b) => a.points.some(p => b.points.some(q => Math.abs(p[0] - q[0]) < 2 && Math.abs(p[1] - q[1]) < 2));
+  const picked = [], most = Math.min(5, Math.ceil(places.size / 2));
+  for (const apart of [true, false]) while (picked.length < Math.min(most, apart ? 5 : 3)) {
+    let best = null, top = -Infinity;
+    for (const p of list) {
+      if (picked.includes(p) || (apart && picked.some(q => touching(p, q)))) continue;
+      const far = picked.length ? Math.min(90, ...picked.map(q => Math.hypot(p.x - q.x, p.y - q.y))) : 0, score = far / 30 - wrong(p) * 2;
+      if (score > top) { best = p; top = score; }
+    }
+    if (!best) break;
+    picked.push(best);
+  }
+  const colours = {};
+  picked.sort((a, b) => a.x - b.x).forEach((p, i) => { colours[p.name] = [GREEN, YELLOW, ORANGE][i % 3]; });
+  return colours;
 }
 
 // Places of one colour share one path.
@@ -299,8 +405,7 @@ function menuPicture(id) {
 // Each continent's maps, in a square of 100 by 100: every place's shape once, and which of them each map asks about.
 const SMALL_SIZE = 100, SMALL = { coast: 0.35, small: 0.55 }, DOT = { under: 2.6, apart: 4, size: 2.5 };
 function smallMaps(id) {
-  const set = SETS[id], own = settings[set.places], shape = shapes.world, view = set.view;
-  const a = onMap("world", view[0], view[3]), b = onMap("world", view[2], view[1]);
+  const set = setOf(id), own = settings[set.places], shape = shapes.world, box = boxOf(set), a = box.slice(0, 2), b = box.slice(2);
   const s = SMALL_SIZE / Math.max(b[0] - a[0], b[1] - a[1]);
   const x = (SMALL_SIZE - (b[0] - a[0]) * s) / 2, y = (SMALL_SIZE - (b[1] - a[1]) * s) / 2;
   const w = SMALL_SIZE, frame = [-2, -2, w + 2, w + 2], place = p => [(p[0] - a[0]) * s + x, (p[1] - a[1]) * s + y];
@@ -400,25 +505,67 @@ ${name(18, 81.1, 220)}`);
 ${faintWorld(WORLD.wide, true)}
 ${name(13, 52, 180)}
 ${monkey(259, 90, 103, true)}`);
-  for (const id in SETS) {
+  for (const { id } of PACKAGES) {
     out["art/wide/" + id + ".svg"] = wideSet(id);
     out["pics/" + id + ".svg"] = menuPicture(id);
-    if (SETS[id].places) out["maps/" + SETS[id].places + "/small.js"] = smallMaps(id);
+    if (setOf(id).places) out["maps/" + setOf(id).places + "/small.js"] = smallMaps(id);
   }
   out["js/pictures.js"] = gamePictures();
   out["menu/badge.svg"] = badge(false);
   return out;
 }
 
+// Each set of maps in edugame.json names its two pictures: the wide one for Kolibri, and the one on its own menu.
+// Drawing adds the names that are missing; checking says so.
+function namesIn(text, id) {
+  const data = PACKAGES.find(p => p.id === id), wide = `"icon_wide": "art/wide/${id}.svg"`, pic = `"pics/${id}.svg"`, missing = [];
+  let at = text.search(new RegExp(`"id": "${id}",\\s*"(icon_wide|title|description|files|config)"`));
+  if (at < 0) throw new Error(`${id}: can't find its package in edugame.json (its "id" should come first).`);
+  if (!(data.files || []).includes("pics/" + id + ".svg")) {
+    missing.push(pic + ' in "files"');
+    const files = /"files": \[\s*/g; files.lastIndex = at;
+    const found = files.exec(text), next = text.indexOf('"id":', at + 5);
+    if (!found || (next > 0 && found.index > next)) throw new Error(`${id}: its package in edugame.json has no "files".`);
+    text = text.slice(0, files.lastIndex) + pic + ",\n        " + text.slice(files.lastIndex);
+  }
+  if (!data.icon_wide) {
+    missing.push(wide);
+    text = text.replace(`"id": "${id}",`, `"id": "${id}",\n      ${wide},`);
+  }
+  return { text, missing };
+}
+
 if (require.main === module) {
-  const out = make(), check = process.argv.includes("--check"), old = [];
+  const check = process.argv.includes("--check"), problems = [], old = [], out = make();
+  let names = read("edugame.json");
+  for (const { id } of PACKAGES) {
+    const { text, missing } = namesIn(names, id);
+    names = text;
+    if (missing.length) problems.push(`${id}: its package in edugame.json needs ${missing.join(" and ")}.`);
+  }
   for (const f in out) {
     const file = path.join(ROOT, f);
-    if (check) { if (!fs.existsSync(file) || fs.readFileSync(file, "utf8") !== out[f]) old.push(f); continue; }
+    if (check) {
+      if (!fs.existsSync(file)) problems.push(f + " is missing.");
+      else if (fs.readFileSync(file, "utf8") !== out[f]) old.push(f);
+      continue;
+    }
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, out[f]);
     console.log(f + "  " + Math.round(Buffer.byteLength(out[f]) / 1024) + " KB");
   }
-  if (old.length) { console.error("Not up to date (run node tools/pictures.js): " + old.join(", ")); process.exit(1); }
+  for (const folder of ["art/wide", "pics"]) for (const f of fs.readdirSync(path.join(ROOT, folder)))
+    if (!out[folder + "/" + f]) problems.push(`${folder}/${f} belongs to no set of maps in edugame.json.`);
+  if (old.length) problems.push("Not up to date: " + old.join(", ") + ".");
+  if (!check) {
+    if (names !== read("edugame.json")) { fs.writeFileSync(path.join(ROOT, "edugame.json"), names); console.log("edugame.json  names the new pictures"); }
+    const self = Object.keys(chosen);
+    if (self.length) console.log("Chosen by the script, so look at them (SETS changes them): " + self.join(", "));
+    problems.splice(0, problems.length, ...problems.filter(p => p.includes("belongs to no")));
+  }
+  if (problems.length) {
+    console.error(problems.join("\n") + (check ? "\nRun node tools/pictures.js, look at the pictures, and commit them." : ""));
+    process.exit(1);
+  }
 }
 module.exports = { make, SETS };

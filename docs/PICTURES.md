@@ -42,5 +42,14 @@ hand. What each picture shows is in `SETS` and `WORLD` at the top of the script.
 
 ## Adding a set of maps
 
-Add it to `SETS` in `tools/pictures.js`, run the script, look at the picture large and at about 160 pixels wide, and add
-`"icon_wide": "art/wide/<set>.svg"` to its package in `edugame.json`.
+Add its package to `edugame.json`, then run `node tools/pictures.js`. For a set that isn't in `SETS`, the script:
+
+- shows the part of the map its places are in;
+- colours up to five medium-sized places, apart from each other, and not behind the name or the monkey;
+- adds the picture's names to the package in `edugame.json` (`"icon_wide"`, and `pics/<set>.svg` in `"files"`).
+
+**Look at the picture,** large and at about 160 pixels wide. To choose the places or the part of the map yourself, add the set to
+`SETS` at the top of the script and run it again. A set of globes (like Physical world) always needs an entry there.
+
+GitHub's checks (`node tools/pictures.js --check`) fail when a set has no picture, when a picture is out of date, and when a
+picture belongs to no set.
