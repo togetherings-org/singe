@@ -26,8 +26,10 @@ hand. What each picture shows is in `SETS` and `WORLD` at the top of the script.
 - **The name** isn't translated, so one set of pictures works in every language. Never put other words on them.
 - **The i is a candle,** with the flame from the Togetherings logo, shaded. The letters are like wax, a little uneven, and
   singed at the bottom.
-- **The monkey is a brown capuchin** ("singe" is French for monkey). It has a cream edge, so it stands out on any map.
-- **Each set's picture is a folded map** with the set's own places on it, and the places round them in grey.
+- **The monkey is a brown capuchin** ("singe" is French for monkey). It has a cream edge only on the whole game's picture,
+  where its dark outline wouldn't show on the blue: on a map it doesn't need one, and the edge looks rough when small.
+- **Each set's picture is a folded map** with the set's own places on it, and the places round them in grey. The blue round it
+  is room for places that cut a picture's corners round.
 - **Only a few places are coloured,** in the game's three answer colours: green, yellow, and orange. Pick medium-sized
   places that aren't next to one of the same colour or behind the name. The rest stay off-white, so the picture isn't busy.
   Physical world is the exception: it shows the biomes in their own colours.

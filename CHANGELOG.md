@@ -14,6 +14,8 @@ SINGE uses `major.minor.patch` version numbers. Builds made before versioning (v
 - **The monkey asks the question,** and looks pleased, surprised, delighted, or confused by the answer.
 - **Each set's own picture** is at the top of its menu. In the Countries of the world, a small map on each card shows which
   part of the continent it is, and a candle is lit for each practice map that's done.
+- **The wide pictures have more room round the map,** so nothing is lost where their corners are cut round. The name and the
+  monkey are all on the paper, and the monkey has no white edge there.
 - **A badge for a goal that's reached:** in place of the map's number on the menu (the number is the key that opens it), and on
   the results page each time. The results page is a folded map, and has the confused monkey below the goal.
 - The British Isles; Japan, Korea, and Taiwan; and the Guianas end at the edge of their maps: before, a wide window showed sea

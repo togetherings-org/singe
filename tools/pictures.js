@@ -57,7 +57,7 @@ const SETS = {
     "Wales": YELLOW, "Isle of Man": ORANGE } },
   "france": { map: "france", colours: { "Brittany": GREEN, "Occitania": YELLOW, "Grand Est": ORANGE,
     "Corsica": GREEN } },
-  "east-asia": { map: "east_asia", view: [112, 21.8, 148, 46], colours: { "Hokkaido": GREEN, "Kantō": ORANGE,
+  "east-asia": { map: "east_asia", view: [106.5, 21.8, 142.5, 46], colours: { "Hokkaido": GREEN, "Kantō": ORANGE,
     "Yeongnam": YELLOW, "Gwanbuk": GREEN, "Kyushu": YELLOW } },
   "guianas": { map: "guianas", view: [-68.4, -1.9, -49.2, 10.8], colours: { "Guyana": GREEN, "Suriname": YELLOW,
     "Amapá (Brazil)": ORANGE } }
@@ -163,8 +163,8 @@ function onMap(id, lon, lat) {
 
 // Where the map goes: a function from the map's own numbers to the picture's (320 by 180).
 function fit(box, margin) {
-  const s = Math.min((320 - 16) / (box[2] - box[0]), (180 - margin) / (box[3] - box[1]));
-  const x = 160 - (box[0] + box[2]) / 2 * s, y = 90 - (box[1] + box[3]) / 2 * s;
+  const s = Math.min((300 - 14) / (box[2] - box[0]), (180 - margin) / (box[3] - box[1]));
+  const x = 160 - (box[0] + box[2]) / 2 * s, y = 88.5 - (box[1] + box[3]) / 2 * s;
   return { s, x, y, place: p => [p[0] * s + x, p[1] * s + y] };
 }
 
@@ -185,7 +185,7 @@ function mapOf(id) {
     const pad = (box[3] - box[1]) * 0.09;
     box = [box[0] - pad, box[1] - pad, box[2] + pad, box[3] + pad];
   }
-  const at = fit(box, set.map === "world" && !set.places ? 16 : 27);
+  const at = fit(box, set.map === "world" && !set.places ? 26 : 35);
   if (set.biomes) return biomes(at);
 
   // Which places are the set's own (the rest are grey), by the same settings as the game.
@@ -267,13 +267,15 @@ function name(x, y, width) {
   return `<g transform="translate(${x} ${y}) scale(${+s.toFixed(5)}) translate(${-NAME_BOX[0] - EDGE} ${-NAME_BOX[1] - EDGE})">${NAME}</g>`;
 }
 const OUTLINE = [...MONKEY.matchAll(/fill="#291911" (?:stroke|fill-rule)[^>]*? d="([^"]*)"/g)].map(m => m[1]).join("");
-function monkey(x, y, width) {      // with a cream edge, so it stands out from any map
-  return `<g transform="translate(${x} ${y}) scale(${+(width / 712).toFixed(5)}) translate(-512 -512)"><path d="${OUTLINE}" fill="${CREAM}" ` +
-    `stroke="${CREAM}" stroke-width="40" stroke-linejoin="round"/>${MONKEY.replace(/ id="[^"]*"/g, "")}</g>`;
+function monkey(x, y, width, edge) {      // with a cream edge on the dark blue, where its outline wouldn't show
+  return `<g transform="translate(${x} ${y}) scale(${+(width / 712).toFixed(5)}) translate(-512 -512)">` +
+    (edge ? `<path d="${OUTLINE}" fill="${CREAM}" stroke="${CREAM}" stroke-width="40" stroke-linejoin="round"/>` : "") +
+    `${MONKEY.replace(/ id="[^"]*"/g, "")}</g>`;
 }
 
 // ---------- the pictures ----------
-const PAPER = "M4 10L82 4 160 11 238 4 316 10V177L238 170 160 177 82 170 4 177z";
+// The folded map, with room round it: some places cut the picture's corners round.
+const PAPER = "M10 14L84 7 160 15 236 7 310 14V169L236 162 160 170 84 162 10 169z";
 const svg = (box, title, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${box}">\n<title>${title}</title>\n${body}\n</svg>\n`;
 
 function wideSet(id) {
@@ -282,9 +284,9 @@ function wideSet(id) {
 <path d="${PAPER}" transform="translate(2.5 4)" opacity=".28"/>
 <g clip-path="url(#paper)"><rect width="320" height="180" fill="${SEA}"/>
 ${mapOf(id)}
-<path d="M82 0h78v180H82zM238 0h82v180h-82z" fill="#0b1d2e" opacity=".07"/></g>
-${name(8, 115.5, 118)}
-${monkey(286, 145, 49)}`);
+<path d="M84 0h76v180H84zM236 0h84v180h-84z" fill="#0b1d2e" opacity=".07"/></g>
+${name(15, 107, 118)}
+${monkey(279.5, 137.5, 50)}`);
 }
 
 // The same picture for the game's own menu: plainer coasts, so it's a few KB in the zip.
@@ -397,7 +399,7 @@ ${name(18, 81.1, 220)}`);
   out["art/wide.svg"] = svg("320 180", "Singe Maps", `<rect width="320" height="180" fill="${BLUE}"/>
 ${faintWorld(WORLD.wide, true)}
 ${name(13, 52, 180)}
-${monkey(259, 90, 103)}`);
+${monkey(259, 90, 103, true)}`);
   for (const id in SETS) {
     out["art/wide/" + id + ".svg"] = wideSet(id);
     out["pics/" + id + ".svg"] = menuPicture(id);
