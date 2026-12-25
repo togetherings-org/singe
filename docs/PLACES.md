@@ -25,9 +25,11 @@ grey, and it has its own scoreboard in the World package.
 - **Claimed by both:** on maps where a disputed place can be clicked (Crimea, the Falklands, Gibraltar, and so on),
   clicking it when either claimant is asked isn't counted as wrong. A message says that both claim it.
 - **Kashmir:** each part stays with the country that holds it: India, Pakistan, or China.
-- **Parts of countries that aren't on the map** can be played as stand-ins, so the map has no holes. Examples are
-  French Guiana, Guadeloupe, Martinique, Bonaire, Saba, Sint Eustatius, and the Canary Islands. They are labelled
-  with their country, as in "Guadeloupe (France)", and have no flag and no capital of their own.
+- **Parts of countries that aren't on the map** are played too, so the map has no holes: **one place for each country**,
+  however many parts it has there. The country's name comes first and the parts are in brackets, as in "France (Guadeloupe
+  and Martinique)" and "Spain (Canary Islands and Autonomous Cities)". Name every part, unless some of them have a well-known
+  name together (Ceuta and Melilla: the Autonomous Cities; Bonaire, Saba, and Sint Eustatius: the Caribbean Netherlands).
+  They have no flag and no capital of their own.
 - **Self-governing territories** (Aruba, Curaçao, and the British, US, Danish, and French territories) are only on
   the All maps.
 

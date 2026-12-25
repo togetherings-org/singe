@@ -3,6 +3,10 @@
      icon.svg             the square icon: the name on a faint world map
      art/wide.svg         the wide picture (16:9) for the whole game: the name and the monkey on the same map
      art/wide/<set>.svg   a wide picture for each set of maps: its places on a folded map, a few in the answer colours
+     pics/<set>.svg       the same picture with plainer coasts, small enough for the game's zip: at the top of its menu
+     maps/<map>/small.js  the small map on each menu card of the continents' maps
+     js/pictures.js       the game's small pictures: the monkey's faces, the candle lit and out, and the badge
+     menu/badge.svg       the badge again, for the website's menu
 
    Run it again when a map's shapes change, or to change what's coloured (SETS and WORLD below):
      node tools/pictures.js
@@ -73,6 +77,8 @@ const FINE = 6;             // whole numbers in the files are sixths of a unit: 
 const DETAIL = { coast: 0.09, small: 0.4 };       // how far a simplified coast may move, and the smallest island kept, in
                                                   // units (the picture is 320 wide)
 const ICON_DETAIL = { coast: 0.28, small: 1.6 };  // the icon is in every download, and mostly seen small
+const MENU_DETAIL = { coast: 0.3, small: 0.9 };   // on the game's own menu: at most 300 pixels wide
+let detailNow = DETAIL;
 
 // An SVG path (M x,y l dx,dy ... z) as rings of points.
 const cache = new Map();
@@ -132,7 +138,7 @@ function simplify(p, tolerance) {
 }
 
 const FRAME = [-4, -4, 324, 184];
-function pathOf(list, place, frame, detail = DETAIL) {
+function pathOf(list, place, frame, detail = detailNow) {
   let d = "";
   for (let ring of list) {
     ring = ring.map(place);
@@ -281,6 +287,92 @@ ${name(8, 115.5, 118)}
 ${monkey(286, 145, 49)}`);
 }
 
+// The same picture for the game's own menu: plainer coasts, so it's a few KB in the zip.
+function menuPicture(id) {
+  detailNow = MENU_DETAIL;
+  try { return wideSet(id); } finally { detailNow = DETAIL; }
+}
+
+// ---------- the small maps on the menu's cards ----------
+// Each continent's maps, in a square of 100 by 100: every place's shape once, and which of them each map asks about.
+const SMALL_SIZE = 100, SMALL = { coast: 0.35, small: 0.55 }, DOT = { under: 2.6, apart: 4, size: 2.5 };
+function smallMaps(id) {
+  const set = SETS[id], own = settings[set.places], shape = shapes.world, view = set.view;
+  const a = onMap("world", view[0], view[3]), b = onMap("world", view[2], view[1]);
+  const s = SMALL_SIZE / Math.max(b[0] - a[0], b[1] - a[1]);
+  const x = (SMALL_SIZE - (b[0] - a[0]) * s) / 2, y = (SMALL_SIZE - (b[1] - a[1]) * s) / 2;
+  const w = SMALL_SIZE, frame = [-2, -2, w + 2, w + 2], place = p => [(p[0] - a[0]) * s + x, (p[1] - a[1]) * s + y];
+  const merge = Object.assign({}, settings.world.merge, own.merge);
+  const shown = [], names = [], maps = {}, dots = {};
+  for (const dx of [0, shape.size[0], -shape.size[0]]) shape.regions.forEach(r => {
+    const d = pathOf(rings(r.d), p => place([p[0] + dx, p[1]]), frame, SMALL);
+    if (d) { shown.push(d); names.push(r); }
+  });
+  for (const v in own.variants) {
+    const inGame = new Set(own.variants[v].in_game);
+    maps[v] = names.map((r, i) => (inGame.has(r.name) || inGame.has(r.part_of) || (!r.part_of && inGame.has(merge[r.name]))) ? i : -1)
+      .filter(i => i >= 0);
+    // A place too small to see (Micronesia's islands) is a dot, unless it would be on top of another dot.
+    dots[v] = [];
+    for (const dx of [0, shape.size[0], -shape.size[0]]) shape.regions.forEach(r => {
+      if (!inGame.has(r.name) || !r.mk || r.sz * s > DOT.under) return;
+      const at = place([r.mk[0] + dx, r.mk[1]]);
+      if (at.some(n => n < 1 || n > w - 1) || dots[v].some(q => Math.hypot(q[0] - at[0], q[1] - at[1]) < DOT.apart)) return;
+      dots[v].push(at);
+    });
+    dots[v] = dots[v].map(q => q.map(n => Math.round(n * FINE)));
+  }
+  const text = JSON.stringify({ size: SMALL_SIZE * FINE, shapes: shown, maps, dots, dot: DOT.size * FINE });
+  return `// The small maps on the menu's cards. Drawn by tools/pictures.js: run it again after a map's places change.
+(window.SingeSmallMaps = window.SingeSmallMaps || {})[${JSON.stringify(set.places)}] = ${text};
+`;
+}
+
+// ---------- the game's small pictures ----------
+const DARK = "#0b1d2e";
+const oneLine = s => s.replace(/>\s+</g, "><").trim();
+// The candle of the name's i, by itself: lit, and out (its flame gone, the wick still there).
+function candle(lit) {
+  const def = id => NAME.match(new RegExp(`<(linear|radial)Gradient id="${id}"[^]*?</\\1Gradient>`))[0];
+  const wax = NAME.match(/<path d="([^"]*)" fill="url\(#singe-1\)"/)[1];
+  const top = NAME.match(/<path d="([^"]*)" fill="#fbbf24"/)[1], wick = NAME.match(/<path d="([^"]*)" stroke="#5a3416"/)[1];
+  const [flame, heart] = ["singe-5", "singe-6"].map(id => NAME.match(new RegExp(`<path d="([^"]*)" fill="url\\(#${id}\\)"`))[1]);
+  const at = NAME.match(/<g transform="(translate\(144[^"]*)">/)[1];
+  const edge = `fill="${DARK}" stroke="${DARK}" stroke-linejoin="round"`;
+  return oneLine(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="111 -178 67 188"><defs>${def("singe-1")}${lit ? def("singe-5") + def("singe-6") : ""}</defs>
+<path d="${wax}" ${edge} stroke-width="12.4"/>
+${lit ? `<path d="${flame}" transform="${at}" ${edge} stroke-width="4.07"/>`
+      : `<path d="${wick}" stroke="${DARK}" stroke-width="13" stroke-linecap="round" fill="none"/>`}
+<path d="${wax}" fill="url(#singe-1)" fill-rule="evenodd"/><path d="${top}" fill="#fbbf24"/>
+<path d="${wick}" stroke="#5a3416" stroke-width="3.8" stroke-linecap="round"/>
+${lit ? `<g transform="${at}"><path d="${flame}" fill="url(#singe-5)"/><path d="${heart}" fill="url(#singe-6)"/></g>` : ""}</svg>`);
+}
+// The badge for a goal reached: a gold seal with a tick on green, and (the big one, on the results page) two ribbons.
+function badge(ribbons) {
+  const n = 14, point = (r, k) => [50 + r * Math.sin(k * Math.PI / n), 50 - r * Math.cos(k * Math.PI / n)].map(v => +v.toFixed(1)).join(" ");
+  let seal = "M" + point(41, -1);
+  for (let k = 0; k < n; k++) seal += "A9.6 9.6 0 0 1 " + point(41, 2 * k + 1);
+  const tail = (a, b, c, d) => `<path d="M${a} 78L${b} 124 ${c} 114 ${d} 119 ${50} 84z" fill="#2a6398" stroke="${DARK}" stroke-width="4" stroke-linejoin="round"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 ${ribbons ? 128 : 100}"><defs><linearGradient id="g" x2="0" y2="1">` +
+    `<stop offset="0" stop-color="#fde08f"/><stop offset=".55" stop-color="#fbbf24"/><stop offset="1" stop-color="#f59e2c"/></linearGradient></defs>` +
+    (ribbons ? tail(20, 9, 22, 35) + tail(80, 91, 78, 65) : "") +
+    `<path d="${seal}z" fill="url(#g)" stroke="${DARK}" stroke-width="4" stroke-linejoin="round"/>` +
+    `<circle cx="50" cy="50" r="31" fill="#007a58" stroke="#fff8ef" stroke-width="4"/>` +
+    `<path d="M35.5 51.5l10.5 10.5 19.5-22" fill="none" stroke="#ffffff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+// The faces share most of their drawing: each part is kept once, and a face is the list of its parts.
+function gamePictures() {
+  const parts = [], faces = {};
+  for (const f of ["smiling", "excited", "confused", "winking", "surprised"])
+    faces[f] = (read("art/monkey/" + f + ".svg").replace(/<title>[^]*?<\/title>/, "").replace(/ id="[^"]*"/g, "").match(/<[^>]+>/g))
+      .map(tag => { if (!parts.includes(tag)) parts.push(tag); return parts.indexOf(tag); });
+  const text = JSON.stringify({ parts, faces, candle: { lit: candle(true), out: candle(false) }, badge: { small: badge(false), big: badge(true) } });
+  return `// The game's small pictures: the monkey's faces (each a list of its parts), the logo's candle, and the badge.
+// Drawn by tools/pictures.js from art/: run it again after changing one.
+window.SingePictures = ${text};
+`;
+}
+
 function faintWorld(w, wide) {
   const at = p => [p[0] * w.scale + (wide ? 160 : 128) - (w.middle + 180) * 20 * w.scale, p[1] * w.scale + w.top];
   const frame = wide ? FRAME : [-4, -4, 260, 260], plain = [], bright = [], found = new Set();
@@ -306,7 +398,13 @@ ${name(18, 81.1, 220)}`);
 ${faintWorld(WORLD.wide, true)}
 ${name(13, 52, 180)}
 ${monkey(259, 90, 103)}`);
-  for (const id in SETS) out["art/wide/" + id + ".svg"] = wideSet(id);
+  for (const id in SETS) {
+    out["art/wide/" + id + ".svg"] = wideSet(id);
+    out["pics/" + id + ".svg"] = menuPicture(id);
+    if (SETS[id].places) out["maps/" + SETS[id].places + "/small.js"] = smallMaps(id);
+  }
+  out["js/pictures.js"] = gamePictures();
+  out["menu/badge.svg"] = badge(false);
   return out;
 }
 

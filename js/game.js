@@ -125,8 +125,6 @@
     return (v && v[field]) || (m && m[field]) || map[field];
   }
   // Region-level text (field: 'name', 'capital', 'info' or 'capital_info').
-  // A stand-in (a part of a country that is not on the map, on a map of UN countries) is named with its country:
-  // "Guadeloupe (France)".
   // The place catalogue's text (maps/places/lang/<code>.json) for a place of a World-type map, or null.
   function placeText(map, name) {
     var p = map.places && lang !== DEFAULT_LANG && PLACETEXT[lang];
@@ -134,11 +132,34 @@
   }
   function regionStr(map, r, field) {
     var m = mapTextFor(map), x = m && m.regions && m.regions[r.name], y = placeText(map, r.name);
-    if (field === 'name' && r.standIn) return tr('label.stand_in', { place: (x && x.name) || (y && y.name) || r.name, country: placeName(map, r.standIn) });
+    if (r.parts) return field === 'name' ? partsName(map, r) : field === 'info' ? partsInfo(map, r) : '';
     if (x && x[field]) return x[field];
     if (y && y[field] && !(r.own && r.own[field])) return y[field];   // (not when the map has its own text: its English is different)
     return field === 'name' ? r.name : field === 'capital' ? (r.capital && r.capital.name) :
            field === 'info' ? r.info : field === 'language' ? r.language : (r.capital && r.capital.info);
+  }
+  // PARTS OF A COUNTRY THAT ISN'T ON THE MAP (r.parts; maps of UN countries, see worldScope) are one place, named with the
+  // country first: "Spain (Canary Islands and Autonomous Cities)". All of them are listed, but those of a "part_groups"
+  // setting that are all here share its name (Ceuta and Melilla: the Autonomous Cities).
+  function partsName(map, r) {
+    var names = [], text = mapTextFor(map), groups = map.part_groups || {}, here = r.parts.map(function (p) { return p.name; });
+    here.forEach(function (n) {
+      var name = placeName(map, n);
+      Object.keys(groups).forEach(function (k) {
+        if (groups[k].indexOf(n) >= 0 && groups[k].every(function (q) { return here.indexOf(q) >= 0; })) name = (text && text.part_groups && text.part_groups[k]) || k;
+      });
+      if (names.indexOf(name) < 0) names.push(name);
+    });
+    return tr('label.country_parts', { country: placeName(map, r.country), parts: listOf(names) });
+  }
+  // Its note: each part's, under the part's name.
+  function partsInfo(map, r) {
+    if (r.parts.length === 1) return regionStr(map, r.parts[0], 'info');
+    return r.parts.map(function (p) { return regionStr(map, p, 'name') + '\n' + (regionStr(map, p, 'info') || ''); }).join('\n\n');
+  }
+  // "a, b, and c", in the language in use (with commas only, on an old browser)
+  function listOf(names) {
+    try { return new Intl.ListFormat(lang, { type: 'conjunction' }).format(names); } catch (e) { return names.join(', '); }
   }
   // The name of a place by its English name (in the map's language), whether or not it is in the game.
   function placeName(map, name) {
@@ -156,23 +177,34 @@
   // not a UN member / observer is drawn grey ("off"); in 'all' scope parts stay separate and "containers"
   // (countries whose every piece was split off, which have no marker position) are dropped.
   // merge: { part: country } puts more parts into a country in 'un' scope (Somaliland into Somalia, Abkhazia into Georgia).
-  // keep: parts that stay places of their own in 'un' scope, named with their country (the "stand-ins" of a window whose
-  // in_game lists them, like Guadeloupe on the North America maps, where France is not).
+  // keep: in 'un' scope, parts of a country that isn't on the map but are in the game (a window whose in_game lists them,
+  // like Ceuta, Melilla, and the Canary Islands on the Africa maps, where Spain is not). Each such country is one place,
+  // asked about once: "parts" holds its parts, each drawn, and with a circle, of its own.
   // JOIN: in 'all' scope, parts of two countries with the same "join" (tools/world.py) are one place: Tierra del Fuego.
   // Their shapes are drawn together, with the border between them; part_of is then the list of both countries.
   function worldScope(src, scope, merge, keep) {
-    var by = {}, out = [], joined = {};
+    var by = {}, out = [], joined = {}, away = {};
     merge = merge || {};
     keep = keep || {};
     src.forEach(function (r) {
-      var o = { name: r.name, kind: r.kind, d: r.d || '', s: r.s || '', mk: r.mk, sz: r.sz || 0, small: r.small, cont: r.cont, sub: r.sub, un: !!r.un, ins: {}, decor: !!r.decor, part_of: r.part_of, mkn: r.mkn, ch: r.ch, tone: r.tone };
+      var o = { name: r.name, kind: r.kind, d: r.d || '', s: r.s || '', mk: r.mk, sz: r.sz || 0, small: r.small, cont: r.cont, sub: r.sub, un: !!r.un, ins: {}, decor: !!r.decor, part_of: r.part_of, ch: r.ch, tone: r.tone };
       Object.keys(r.ins || {}).forEach(function (k) { o.ins[k] = [r.ins[k]]; });
       by[r.name] = o;
     });
     src.forEach(function (r) {
       var o = by[r.name], into = r.part_of || (scope === 'un' && merge[r.name]), p = into && by[into];
-      if (scope === 'un' && r.part_of && keep[r.name]) {   // a stand-in: a place of its own, named with its country
-        o.standIn = r.part_of; o.un = true; out.push(o); return;
+      if (scope === 'un' && r.part_of && keep[r.name]) {   // a part of a country that isn't on the map
+        var c = away[r.part_of];
+        if (!c) {
+          c = away[r.part_of] = { kind: 'part', country: r.part_of, parts: [], un: true, d: '', s: '', sz: -1, ins: {}, cont: o.cont, sub: o.sub };
+          out.push(c);
+        }
+        c.parts.push({ name: r.name, d: o.d, s: o.s, mk: o.mk, sz: o.sz });
+        c.name = r.part_of + ' (' + c.parts.map(function (q) { return q.name; }).join(', ') + ')';
+        c.d += o.d;
+        if (o.ch) c.ch = (c.ch || '') + o.ch;
+        if (o.sz > c.sz) { c.sz = o.sz; c.mk = o.mk; }       // (the biggest part stands for the place: the keyboard goes there)
+        return;
       }
       if (scope === 'all' && r.join) {                   // one place with another country's part
         var j = joined[r.join];
@@ -329,9 +361,9 @@
       if (s.in_game) {
         inGame = {};
         s.in_game.forEach(function (n) { inGame[n] = true; });
-        list.forEach(function (r) { if (!inGame[r.name] && !r.decor) r.off = true; });
+        list.forEach(function (r) { if (!inGame[r.name] && !r.parts && !r.decor) r.off = true; });
         s.in_game.forEach(function (n) {
-          if (!list.some(function (r) { return r.name === n && !r.off; })) console.warn('Singe Maps: "' + n + '" in in_game of ' + entry.id + ' is not a region of this map in this scope.');
+          if (!list.some(function (r) { return (r.name === n || (r.parts || []).some(function (q) { return q.name === n; })) && !r.off; })) console.warn('Singe Maps: "' + n + '" in in_game of ' + entry.id + ' is not a region of this map in this scope.');
         });
       }
       var insets = s.insets === false ? [] : mergeInsets(shape.insets, s.insets);
@@ -343,20 +375,24 @@
         kindOf[r.name] = r.kind;
         if (noTerritories && r.kind === 'territory') return;
         var inactive = (noTerritories && r.kind === 'district') || !!r.off || !!r.decor;
-        var rs = inactive ? {} : (byName[r.name] || {}), own = (s.regions || {})[r.name], c = r.standIn ? null : rs.capital, capital = null;   // (a stand-in: no capital, no flag)
+        var rs = inactive ? {} : (byName[r.name] || {}), own = (s.regions || {})[r.name], c = rs.capital, capital = null;
+        // (each part of a country that isn't on the map has its own note and claims; the place has no capital or flag)
+        (r.parts || []).forEach(function (q) {
+          var ps = byName[q.name] || {}, po = (s.regions || {})[q.name];
+          q.info = ps.info; q.claimedBy = ps.claimed_by; q.own = po ? ownText(po) : null;
+        });
         if (c && c.name) {
           if (typeof c.lat === 'number' && typeof c.lon === 'number') {
-            capital = { name: c.name, lonlat: [c.lon, c.lat], info: c.info, hideInPractice: c.hide_in_practice, withRegion: c.with,
+            capital = { name: c.name, lonlat: [c.lon, c.lat], info: c.info, hideInPractice: c.hide_in_practice,
                       national: !!c.national, native: c.native,   // national: a country's capital (a star in Learn and once found)
-                      nudge: c.nudge,         // nudge: [lat, lon] where the circle sits while the map is zoomed out (see nudge_zoom_levels)
                       twin: c.twin };         // twin: the region whose capital circle this capital shares in Capitals mode (Vatican City: Italy)
           } else {
             console.warn('Singe Maps: capital "' + c.name + '" of ' + r.name + ' needs numeric lat and lon.');
           }
         }
         regions.push({ name: r.name, d: r.d, small: r.small, inset: r.inset, kind: r.kind, inactive: inactive,
-                       off: r.off, mk: r.mk, sz: r.sz, ins: r.ins, cont: r.cont, sub: r.sub, s: r.s, part_of: r.part_of, mkn: r.mkn, ch: r.ch, tone: r.tone,
-                       standIn: r.standIn, province: rs.province, info: rs.info, flag: r.standIn ? '' : rs.flag, capital: capital,
+                       off: r.off, mk: r.mk, sz: r.sz, ins: r.ins, cont: r.cont, sub: r.sub, s: r.s, part_of: r.part_of, ch: r.ch, tone: r.tone,
+                       parts: r.parts, country: r.country, province: rs.province, info: rs.info || (r.parts ? 'parts' : ''), flag: rs.flag, capital: capital,
                        claimedBy: rs.claimed_by, own: shape.wrap && own ? ownText(own) : null,
                        within: rs.within, language: rs.language, native: rs.native });
       });
@@ -365,12 +401,17 @@
       if (shape.wrap && s.cutouts) {
         s.cutouts.forEach(function (c) {
           var t = cutTransform(c, shape);
-          regions.forEach(function (r) {
+          function moveIn(r) {
             if (!r.mk || c.regions.indexOf(r.name) < 0) return;
             if (r.mk[0] < t.x0 || r.mk[0] > t.x1 || r.mk[1] < t.y0 || r.mk[1] > t.y1) return;
             r.mk = [t.ax + (r.mk[0] - t.x0) * t.s, t.ay + (r.mk[1] - t.y0) * t.s];
-            r.mkn = null;
             r.sz = r.sz * t.s;
+          }
+          regions.forEach(function (r) {
+            if (!r.parts) { moveIn(r); return; }
+            r.parts.forEach(moveIn);
+            r.sz = -1;
+            r.parts.forEach(function (q) { if (q.sz > r.sz) { r.sz = q.sz; r.mk = q.mk; } });
           });
           regions.forEach(function (r) {                // capitals in the box's area move into the box too
             var cp = r.capital;
@@ -404,12 +445,12 @@
                   pass_accuracy: s.pass_accuracy, skip: s.skip, modes: s.modes, regions: regions,
                   wrap: shape.wrap, strip: insets.length ? shape.strip : null, strip_y: insets.length ? shape.strip_y : null,
                   total: insets.length ? shape.total : null, lakes: shape.lakes, window: !!inGame, view_pad: s.view_pad, view: s.view,
-                  cutouts: shape.wrap ? s.cutouts : null, chains: !!s.chains,
+                  cutouts: shape.wrap ? s.cutouts : null, chains: !!s.chains, sheet: s.sheet,
                   insets: insets, scope: scope, max_map_height: s.max_map_height,
                   infinite_scroll: s.infinite_scroll, page_width: s.page_width, fit_all_min_height: s.fit_all_min_height,
-                  circle_ratio: s.circle_ratio, marker_px: s.marker_px, nudge_zoom_levels: s.nudge_zoom_levels, known: known,
+                  marker_px: s.marker_px, known: known,
                   markers: !shape.wrap && regions.some(function (r) { return r.mk; }), learn_first: !!s.learn_first,
-                  card: s.card, mode_labels: s.mode_labels, group: s.group, required: s.required });
+                  part_groups: s.part_groups, card: s.card, mode_labels: s.mode_labels, group: s.group, required: s.required });
     });
     Object.keys(settings).forEach(function (id) {
       if (!ENTRIES.some(function (e) { return e.file === id; })) console.warn('Singe Maps: settings for "' + id + '" have no matching map shapes file.');
@@ -550,34 +591,77 @@
     }
     return a;
   }
-  // Which lines of the bar, and the zoom buttons, lie over the map: the map's "overlay" setting, e.g.
-  // overlay: { buttons: false, prompt: false, feedback: true, zoom: true } (the default). A world map (not a window)
-  // lays everything over its top, where there is little but sea and ice.
-  function overlayOf(map) {
-    var o = map.overlay || {}, world = !!map.wrap && !map.window;
-    function pick(k, d) { return typeof o[k] === 'boolean' ? o[k] : d; }
-    return { buttons: pick('buttons', world), prompt: pick('prompt', world), feedback: pick('feedback', true), zoom: pick('zoom', true) };
+  // ---- The game's small pictures (js/pictures.js, drawn by tools/pictures.js) ----
+  var PICTURES = window.SingePictures || { parts: [], faces: {}, candle: {}, badge: {} };
+  function pictureUrl(svg) { return svg ? 'data:image/svg+xml,' + encodeURIComponent(svg) : ''; }
+  var faceUrls = {};
+  function faceUrl(name) {
+    if (!faceUrls[name]) faceUrls[name] = pictureUrl((PICTURES.faces[name] || []).map(function (k) { return PICTURES.parts[k]; }).join(''));
+    return faceUrls[name];
   }
-  function applyLayout(map) {
-    var o = overlayOf(map);
-    [['row1', o.buttons], ['row2', o.prompt], ['feedback', o.feedback]].forEach(function (r) {
-      (r[1] ? $('mapTop') : $('bar')).appendChild($(r[0]));      // (in order, so the lines keep their order)
-    });
-    $('mapWrap').classList.toggle('zoomOver', o.zoom);
-    placeZoom();
+  // The monkey beside the question: smiling while it waits and in Learn, excited after a right answer, confused after a
+  // wrong one, winking when the answer is shown, and surprised at a click that isn't a mistake (a part of the country,
+  // a disputed place). Only a picture: the line beside the question says the same in words.
+  function face(name) {
+    var m = $('monkey');
+    m.src = faceUrl(name);
+    m.classList.remove('pop');
+    void m.offsetWidth;                                // (so the little jump starts again)
+    if (name !== 'smiling') m.classList.add('pop');
+  }
+  // Small pictures on buttons: Learn's pages and the menu's optional games.
+  var ICONS = {
+    regions: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M4 7l5-3 6 2 5-2-1 7 1 6-6 3-5-2-6 1 2-6z"/><path d="M10 4.5l1 6-6 2.5M11 10.500l8 .5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+    capitals: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#fffdf8" stroke="#0f2942" stroke-width="2"/><path fill="#0f2942" d="M12 5.500l1.700 4.200 4.500.3-3.500 2.900 1.100 4.400L12 14.900l-3.800 2.400 1.100-4.400L5.800 10l4.500-.3z"/></svg>',
+    flags: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2v21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M6 3.500c4-2 7 2 14 0v10c-7 2-10-2-14 0z" fill="#d55e00" stroke="#0f2942" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+    flame: '<svg viewBox="0 0 20 28" aria-hidden="true"><path fill="#f59420" d="M10 0c1 5 7 8 8 15 1 8-4 12-8 12S1 23 2 15c.4-3 2-4 3-6 1 1 1 3 2 3 3-3 1-8 3-12z"/><path fill="#fff0a8" d="M10 13c1 3 4 4 3.500 8-.3 3-2 4-3.500 4s-3.500-1-3.500-4c0-3 3-4 3.500-8z"/></svg>'
+  };
+  function addIcon(node, name) { if (ICONS[name]) node.insertAdjacentHTML('afterbegin', ICONS[name]); }
+
+  // ---- The game's row and the map's room (index.html, "The game's row") ----
+  // The row goes in the kit's header where there's room, so the map gets the rest of the window; otherwise it's a row
+  // of its own above the map. Widths are in the root font's size, so a bigger text size counts as a smaller window.
+  function placeRow() {
+    var header = document.querySelector('.eg-header'), row = $('row1'), on = inGame() && !!g.map, cl = document.body.classList;
+    var em = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1, vw = window.innerWidth / em, vh = window.innerHeight;
+    var one = on && !!header && (vw >= 1000 || (vh <= 480 && vw >= 600));
+    if (one) { if (row.parentNode !== header) header.insertBefore(row, header.querySelector('.eg-buttons')); }
+    else if (row.parentNode !== $('bar')) $('bar').appendChild(row);
+    cl.toggle('playing', on);
+    cl.toggle('world', on && !!g.map.wrap && !g.map.window);
+    cl.toggle('oneRow', one);
+    cl.toggle('small', vw < 1000);
+    cl.toggle('narrow', vw < 600);
+    cl.toggle('noName', one && vw < 1000);
+    row.classList.toggle('iconsOnly', vw < 600);
+    if (!on) return;
+    var line = $('feedback'), place = vw < 1000 ? $('mapTop') : $('bubble');
+    if (line.parentNode !== place) place.appendChild(line);
+    // Too little room still (long words, big text): the game's name gives way first, then the words on Learn's pages.
+    if (one && $('ask').clientWidth < 420) cl.add('noName');
+    if (row.scrollWidth > row.clientWidth + 1) row.classList.add('iconsOnly');
+    fitPrompt();
+  }
+  // The room for the map: everything under the row.
+  function mapRoom() {
+    var b = $('mapWrap').getBoundingClientRect(), edge = window.innerWidth < 600 || window.innerHeight <= 480 ? 6 : 12;
+    return { w: b.width, h: Math.max(200, window.innerHeight - (b.top + (window.pageYOffset || 0)) - edge) };
+  }
+  function fillRoom() { $('mapBox').style.height = mapRoom().h + 'px'; }
+  // The question's words are as big as fits on two lines of the row (a long name in a narrow window: three, smaller).
+  function fitPrompt() {
+    var p = $('prompt'), room = 38, lowest = 12.5;
+    p.style.fontSize = '';
+    if (g.mode === 'practice' || g.mode === 'flags') return;
+    for (var f = parseFloat(getComputedStyle(p).fontSize); f > lowest && (p.offsetHeight > room || p.scrollWidth > p.clientWidth + 1); f -= 0.5) p.style.fontSize = f + 'px';
   }
   function show(screenId) {
     ['menu', 'game', 'results', 'learn'].forEach(function (id) { $(id).classList.toggle('hidden', id !== screenId); });
     document.body.classList.toggle('learnPage', screenId === 'learn');
-    // maps with orientation: 'horizontal' use a wider page while being played
-    var inGame = screenId === 'game' && !!g.map;
-    if (inGame) applyLayout(g.map);
-    document.body.classList.toggle('wide', inGame && g.map.orientation === 'horizontal');
-    // a world map: the game bar is laid over the top of the map (nothing much is up there) to save height
-    document.body.classList.toggle('overlay', inGame && !!g.map.wrap && !g.map.window);   // (a window's top edge has land: the bar stays above it)
+    document.body.classList.toggle('resultsPage', screenId === 'results');
+    placeRow();
     checkRotate();
-    if (inGame && g.map.page_width) document.body.style.setProperty('--pageW', g.map.page_width + 'px');
-    else document.body.style.removeProperty('--pageW');
+    document.body.style.removeProperty('--pageW');
   }
   // Phones held upright with a wide map: ask for the device to be turned (it can be dismissed; the game still works).
   // (Browsers only allow a real orientation lock in full screen, so this is a request, not a lock - see startGame.)
@@ -637,11 +721,28 @@
     return c && c.name ? tr(c.name) : tr('menu.title');
   }
 
+  // This set's own picture at the top of its menu (pics/<package>.svg: the picture Kolibri shows, drawn plainer).
+  function menuPicture() {
+    var pic = $('menuPic'), id = EG.config.package && EG.config.package.id;
+    pic.onerror = function () { $('menuTop').classList.add('noPic'); };
+    if (id) pic.src = 'pics/' + id + '.svg'; else pic.onerror();
+  }
+  // Where the maps come from: each map's "credit", said once, closed at the bottom of the menu until it's opened.
+  function menuSources() {
+    var box = $('menuSources'), seen = {};
+    box.innerHTML = '';
+    MAPS.forEach(function (map) {
+      var text = mapStr(map, 'credit');
+      if (text && !seen[text]) { seen[text] = true; box.appendChild(el('p', '', text)); }
+    });
+  }
   function buildMenu() {
     var list = $('menuList');
     list.innerHTML = '';
     list.className = '';
     $('menuTitle').textContent = menuTitle();
+    Array.prototype.forEach.call($('menuUnder').querySelectorAll('.finish, .candles'), function (old) { old.parentNode.removeChild(old); });
+    menuSources();
     if (!MAPS.length) {
       list.textContent = tr('menu.no_maps');
     }
@@ -704,6 +805,7 @@
       list.appendChild(card);
     });
     $('menuDone').textContent = count.total ? tr('menu.done', { n: count.done, total: count.total }) : '';
+    if (count.total) $('menuUnder').insertBefore(candles(count.done, count.total), $('menuDone'));
   }
   /* ---- The menu of a set in groups (the Countries of the world: maps with a "group" setting) ----
      At the top, what finishes the set; then the maps in groups: Practice, Final review, and Extra. A map's main game
@@ -715,14 +817,16 @@
     var need = requiredGames(), done = setFinished(), hasPractice = MAPS.some(function (m) { return m.group === 'practice'; });
     list.className = 'groups';
     if (need.length) {
-      var top = el('div', 'finish' + (done ? ' ok' : '')), words = el('div');
+      var top = el('div', 'finish' + (done ? ' ok' : '')), words = el('div');   // (its badge is grey until it's won)
       words.appendChild(el('b', '', tr(done ? 'menu.finished_title' : 'menu.finish_title')));
       words.appendChild(el('span', '', tr(done ? 'menu.finished_how' : 'menu.finish_how',
         { pct: goalFor(need[0].map, need[0].mode), mode: modeLabel(need[0].mode, need[0].map) })));
-      top.appendChild(tickMark(done));
+      top.appendChild(badge());
       top.appendChild(words);
-      list.appendChild(top);
+      $('menuUnder').appendChild(top);
     }
+    // The maps are numbered through all the groups: the number keys open a map's main game (EduGame.arrowNav, below).
+    var number = 0;
     // "Next": the first map whose goal isn't reached yet (the extra maps never are), until the set is finished
     var next = done ? null : MAPS.filter(function (m) { return m.group !== 'extra' && !gameDone(m, 'regions'); })[0];
     GROUPS.forEach(function (group) {
@@ -731,18 +835,43 @@
       var sec = el('section', 'mapGroup'), head = el('div', 'groupTop');
       head.appendChild(el('h3', '', tr('menu.group_' + group)));
       if (group === 'practice') {
+        head.appendChild(candles(maps.filter(function (m) { return gameDone(m, 'regions'); }).length, maps.length));
         head.appendChild(el('span', 'groupDone', tr('menu.done', { n: maps.filter(function (m) { return gameDone(m, 'regions'); }).length, total: maps.length })));
       }
       sec.appendChild(head);
       if (group !== 'review' || hasPractice) sec.appendChild(el('p', 'groupAbout', tr('menu.group_' + group + '_about')));
-      maps.forEach(function (m) { sec.appendChild(groupCard(m, m === next)); });
+      maps.forEach(function (m) { sec.appendChild(groupCard(m, m === next, ++number)); });
       list.appendChild(sec);
     });
   }
-  function tickMark(on) {                              // the circle before a goal: empty, or a tick once it's reached
-    var c = el('span', 'tick' + (on ? ' ok' : ''), on ? '\u2713' : '');
-    c.setAttribute('aria-hidden', 'true');           // (words say it too)
-    return c;
+  // The badge for a goal reached. Only a picture (alt ''): the words beside it say it too.
+  function badge() {
+    var i = el('img', 'badge');
+    i.alt = ''; i.src = pictureUrl(PICTURES.badge.small);
+    return i;
+  }
+  // The logo's candle for each practice map, or on a menu without groups for each goal, lit once it's reached (the lit ones
+  // first). Six at most: with more than that, one candle, lit when they're all done.
+  function candles(lit, total) {
+    var box = el('span', 'candles'), n = total > 6 ? 1 : total;
+    if (total > 6) lit = lit === total ? 1 : 0;
+    box.setAttribute('aria-hidden', 'true');           // ("2 of 5 done" is beside them)
+    for (var k = 0; k < n; k++) {
+      var i = el('img');
+      i.alt = ''; i.src = pictureUrl(PICTURES.candle[k < lit ? 'lit' : 'out']);
+      box.appendChild(i);
+    }
+    return box;
+  }
+  // The small map on a card (maps/<map>/small.js, drawn by tools/pictures.js): the continent, this map's places coloured.
+  function smallMap(map) {
+    var all = window.SingeSmallMaps && window.SingeSmallMaps[map.file], mine = all && all.maps[map.id];
+    if (!mine) return null;
+    var s = svgEl('svg', { viewBox: '0 0 ' + all.size + ' ' + all.size, 'class': 'mini' + (gameDone(map, 'regions') ? ' met' : ''), 'aria-hidden': 'true' });
+    s.appendChild(svgEl('path', { d: all.shapes.join('') }));
+    s.appendChild(svgEl('path', { d: mine.map(function (k) { return all.shapes[k]; }).join(''), 'class': 'in' }));
+    ((all.dots || {})[map.id] || []).forEach(function (d) { s.appendChild(svgEl('circle', { cx: d[0], cy: d[1], r: all.dot })); });
+    return s;
   }
   // One game's button, with a small Learn button beside it once the game has been played. fill(button, played) adds its words.
   function gameButton(map, mode, cls, fill) {
@@ -760,10 +889,12 @@
     }
     return box;
   }
-  function groupCard(map, isNext) {
+  function groupCard(map, isNext, number) {
     var card = el('div', 'mapCard'), name = el('h4', '', mapStr(map, 'name')), id = 'card_' + map.id;
     name.id = id;
     card.setAttribute('role', 'group'); card.setAttribute('aria-labelledby', id);   // (which map a "Countries" button is for)
+    var small = smallMap(map);
+    if (small) card.appendChild(small);
     card.appendChild(name);
     card.appendChild(el('div', 'blurb', mapStr(map, 'blurb') || ''));
     langNote(card, map);
@@ -772,7 +903,7 @@
       var goal = goalFor(map, 'regions'), met = gameDone(map, 'regions'), board = saveId(map, 'regions');
       card.appendChild(gameButton(map, 'regions', 'main' + (met ? ' met' : '') + (isNext ? ' next' : ''), function (b, n) {
         var words = el('span', 'words'), title = el('b', '', modeLabel('regions', map)), line = el('small', 'line');
-        if (isNext) { title.appendChild(document.createTextNode(' ')); title.appendChild(el('span', 'nextTag', tr('kit.menu_next'))); }
+        if (isNext) { title.appendChild(document.createTextNode(' ')); var tag = el('span', 'nextTag', tr('kit.menu_next')); addIcon(tag, 'flame'); title.appendChild(tag); }
         words.appendChild(title);
         if ((map.required || []).indexOf('regions') >= 0) words.appendChild(el('small', 'need', tr('menu.needed')));
         function add(text, cls) {
@@ -783,8 +914,10 @@
         add(n ? bestLine(board) : tr('menu.learn_first'));
         if (n) add(tr('menu.played', { n: n }));
         words.appendChild(line);
-        if (met) b.classList.add('met');
-        b.appendChild(tickMark(met));
+        // its number (the key that opens it) until the goal is reached, then the badge
+        b.setAttribute('data-number', number);
+        if (met) b.appendChild(badge());
+        else { var no = el('span', 'mapNo', String(number)); no.setAttribute('aria-hidden', 'true'); b.appendChild(no); }
         b.appendChild(words);
       }));
     }
@@ -794,7 +927,9 @@
       more.appendChild(el('span', 'optionalLabel', tr('menu.optional')));
       modes.forEach(function (mode) {
         more.appendChild(gameButton(map, mode, 'small', function (b, n) {
-          b.appendChild(el('b', '', modeLabel(mode, map)));
+          var words = el('b', '', modeLabel(mode, map));
+          addIcon(words, mode);
+          b.appendChild(words);
           if (n) b.appendChild(el('small', '', bestLine(saveId(map, mode))));   // (its best result; nothing before it's played)
         }));
       });
@@ -809,7 +944,7 @@
     var n = playsOf(id);
     b.appendChild(el('small', '', scores[id] ? bestLine(id) : tr(n ? 'menu.no_result' : 'menu.not_played')));
     if (n) b.appendChild(el('small', '', tr('menu.played', { n: n })));
-    if (goal && completed(id, goal)) { b.classList.add('met'); b.title = tr('menu.goal_met'); }
+    if (goal && completed(id, goal)) { b.classList.add('met'); b.title = tr('menu.goal_met'); b.appendChild(badge()); }
     if (goal) { count.total++; if (completed(id, goal)) count.done++; }
   }
   function langNote(card, map) {
@@ -1293,157 +1428,186 @@
     return svg;
   }
 
-  // CIRCLES. Three kinds of round click targets sit on top of the regions:
-  //   .cap  capital city (Capitals mode, and Practice mode). A <g> holding a click area, a ring and a dot
-  //   .mk   marker of a tiny region (world maps: Regions / Flags / Practice modes). Shown only while the
-  //         region is smaller than "marker_px" on screen, so tiny countries and small island chains can be found
-  // Both keep the same size on screen while zooming (see sizeCircles).
+  // CIRCLES. Two kinds of round click targets sit on top of the regions:
+  //   .cap  capital city (Capitals mode, and Learn's Capitals page). A <g> holding a click area, a ring and a dot
+  //   .mk   marker of a tiny region (Regions / Flags modes, and Learn). Shown only while the region is smaller than
+  //         "marker_px" on screen, so tiny countries and small island chains can be found
+  // They're all one size, and keep it while zooming. Circles too close to each other are moved apart, never made
+  // smaller: just far enough that none overlap, with a line back to the real place from one moved well away. Zooming in
+  // makes room, so they move less and less, until each is at its real place (spread, below).
   var BIG_SZ = 400;                  // regions bigger than this (map units) never need a marker
+  // A circle's radius on screen (px: screen pixels in a map unit). Smaller on the whole World, whose circles are the most,
+  // and smaller again where all of it is on a phone's screen; zooming in brings them back to full size.
+  function circlePx(px) {
+    if (g.wrap && !g.view) return Math.max(4.5, Math.min(7.5, px * g.map.size[0] * 0.0065));
+    return document.body.classList.contains('narrow') ? 8.5 : 10;
+  }
+  var CIRCLE_GAP = 1.5;              // room between two circles, in screen pixels
 
-  // Where each capital goes: [{ i: region number, xy: [x, y] }] on the main map, or inside box "ins" of a world map.
+  // Where each capital goes: [{ i: region number, x, y }] on the main map, or inside box "ins" of a world map.
   function capList(map, ins) {
-    var out = [], byName = {};
-    map.regions.forEach(function (r, i) { byName[r.name] = i; });
+    var out = [], twins = twinsShared();
     map.regions.forEach(function (r, i) {
-      var twins = g.mode === 'capitals';
       if (twins && r.capHost !== undefined) return;                     // a twin capital shares its twin's circle (see buildMaps)
       // the capitals this circle stands for: one, or (twin capitals) both, with the circle in the middle
       var caps = ((twins && r.capMembers) || [i]).map(function (j) { return map.regions[j].capital; }).filter(function (c) {
-        return c && !(g.mode === 'practice' && c.hideInPractice);       // e.g. Washington D.C. is only a region in Practice
+        return c && !(g.mode === 'practice' && c.hideInPractice);       // e.g. Washington D.C. is only a region in Learn
       });
       if (!caps.length) return;
-      // ll = real place; lln = where the circle sits while the map is zoomed out (moved apart from close neighbours)
-      var ll = [0, 0], lln = [0, 0];
-      caps.forEach(function (c) {
-        var n = c.nudge ? [c.nudge[1], c.nudge[0]] : c.lonlat;               // (nudge is [lat, lon])
-        ll[0] += c.lonlat[0] / caps.length; ll[1] += c.lonlat[1] / caps.length;
-        lln[0] += n[0] / caps.length; lln[1] += n[1] / caps.length;
-      });
-      var w = g.mode === 'practice' && r.capital ? byName[r.capital.withRegion] : undefined;   // Practice: also stands for this region
-      var nat = caps.length === 1 && caps[0].national;
-      if (!ins && caps.length === 1 && caps[0].cut) { out.push({ i: i, xy: caps[0].cut, xy0: caps[0].cut, w: w, national: nat }); return; }   // (in a cut-out box)
-      if (!ins) { out.push({ i: i, xy: toXY(map, r, lln[0], lln[1]), xy0: toXY(map, r, ll[0], ll[1]), w: w, national: nat }); return; }
-      if (r.ins && r.ins[ins.id] && inInset(ins, ll[0], ll[1])) {              // (the boxes never zoom: always the moved place)
-        var q = insetXY(ins, lln[0], lln[1]);
-        out.push({ i: i, xy: q, xy0: q, w: w, national: nat });
-      }
+      var ll = [0, 0], nat = caps.length === 1 && caps[0].national, xy;
+      caps.forEach(function (c) { ll[0] += c.lonlat[0] / caps.length; ll[1] += c.lonlat[1] / caps.length; });
+      if (!ins) xy = caps.length === 1 && caps[0].cut ? caps[0].cut : toXY(map, r, ll[0], ll[1]);   // (cut: in a cut-out box)
+      else if (r.ins && r.ins[ins.id] && inInset(ins, ll[0], ll[1])) xy = insetXY(ins, ll[0], ll[1]);
+      if (xy) out.push({ i: i, cap: true, x: xy[0], y: xy[1], national: nat, boxed: !ins && inABox(map, r, ll) });
     });
     return out;
   }
-  // Where each tiny-region marker goes: [{ i, x, y, sz }].
+  // Is this place, at [lon, lat], in one of the boxes under a World map? Its circle is there, so the main map shows its own
+  // only once it's zoomed in (layCircles): the Caribbean's are far too many for the whole World.
+  function inABox(map, r, ll) { return (map.insets || []).some(function (ins) { return r.ins && r.ins[ins.id] && inInset(ins, ll[0], ll[1]); }); }
+  // Where each tiny-region marker goes: [{ i, x, y, sz }]. A place made of several parts (Spain's on the Africa maps) has
+  // one for each part.
   function markerList(map, ins) {
     var out = [];
     map.regions.forEach(function (r, i) {
-      if (r.inactive || g.sharedWith[i]) return;          // (Practice: a region that shares its circle with a capital has none)
+      if (r.inactive) return;
       if (!ins) {
-        var n = r.mkn || r.mk;                            // (mkn: where the circle sits while zoomed out, if it was moved)
-        if (r.mk && r.sz < BIG_SZ) out.push({ i: i, x: n[0], y: n[1], x0: r.mk[0], y0: r.mk[1], sz: r.sz });
+        var boxed = (map.insets || []).some(function (b) { return r.ins && r.ins[b.id]; });
+        (r.parts || [r]).forEach(function (p) { if (p.mk && p.sz < BIG_SZ) out.push({ i: i, name: p.name, x: p.mk[0], y: p.mk[1], sz: p.sz, boxed: boxed }); });
       } else {
-        ((r.ins && r.ins[ins.id]) || []).forEach(function (p) { if (p.sz < BIG_SZ) out.push({ i: i, x: p.mk[0], y: p.mk[1], x0: p.mk[0], y0: p.mk[1], sz: p.sz }); });
+        ((r.ins && r.ins[ins.id]) || []).forEach(function (p) { if (p.sz < BIG_SZ) out.push({ i: i, x: p.mk[0], y: p.mk[1], sz: p.sz }); });
       }
     });
     return out;
   }
-  // Distance from each item to its nearest neighbour: its click area may not be bigger than half of that,
-  // so neighbouring click areas never overlap (important on the crowded East Coast, in Europe, the Caribbean).
-  // (data-d: with the circles where they sit while zoomed out; data-d0: with them at their real places)
-  function nearest(items) {
-    items.forEach(function (a) {
-      var d = Infinity, d0 = Infinity;
-      items.forEach(function (b) {
-        if (b === a) return;
-        d = Math.min(d, Math.hypot(a.x - b.x, a.y - b.y));
-        d0 = Math.min(d0, Math.hypot((a.x0 === undefined ? a.x : a.x0) - (b.x0 === undefined ? b.x : b.x0),
-                                     (a.y0 === undefined ? a.y : a.y0) - (b.y0 === undefined ? b.y : b.y0)));
-      });
-      a.el.setAttribute('data-d', d);
-      a.el.setAttribute('data-d0', d0);
-      if (a.x0 !== undefined && (a.x0 !== a.x || a.y0 !== a.y)) {     // a moved circle: remember both places
-        a.el.setAttribute('data-x0', a.x0); a.el.setAttribute('data-y0', a.y0);
-        a.el.setAttribute('data-x1', a.x); a.el.setAttribute('data-y1', a.y);
-      }
-    });
-  }
-  function circle(cls, i, attr, x, y) {
+  function circle(cls, i, attr) {
     var c = document.createElementNS(SVG_NS, 'circle');
     c.setAttribute('class', cls);
     if (attr) c.setAttribute(attr, i);
-    c.setAttribute('cx', x.toFixed(1));
-    c.setAttribute('cy', y.toFixed(1));
     return c;
   }
-  function placeMarkers(parent, list) {
-    list.forEach(function (m) {
-      m.el = circle('mk', m.i, 'data-i', m.x, m.y);
-      m.el.setAttribute('data-sz', m.sz);
-      m.el.setAttribute('data-name', g.map.regions[m.i].name);
-      parent.appendChild(m.el);
-    });
-    nearest(list);
-  }
-  // Capitals: one <g class="cap" data-c=index> per capital holding a click area, a ring and a hidden black dot.
-  // "mks" are the markers of the same container: in Practice mode a capital that sits on its own region's
-  // marker is hidden while that marker is showing (the marker then works for both the country and the capital).
-  function placeCaps(parent, list, mks) {
-    var placed = [];
-    list.forEach(function (c) {
-      var grp = document.createElementNS(SVG_NS, 'g');
-      grp.setAttribute('class', g.mode === 'practice' ? 'cap found' : 'cap');   // practice: dot shown
-      grp.setAttribute('data-c', c.i);
-      if (c.w !== undefined) grp.setAttribute('data-w', c.w);      // this circle is also the region number c.w (Rome + Vatican City)
-      grp.appendChild(circle('hit', c.i, 'data-c', c.xy[0], c.xy[1]));    // invisible, bigger: easy to tap
-      grp.appendChild(circle('ring', c.i, 'data-c', c.xy[0], c.xy[1]));
-      grp.appendChild(circle('dot', c.i, null, c.xy[0], c.xy[1]));
-      if (c.national) {                                 // a country's capital: a star in place of the dot (Learn, and once found)
-        grp.classList.add('national');
-        grp.appendChild(svgEl('path', { 'class': 'star' }));
+  // Draws a group of circles that keep out of each other's way: the main map's, or one box's (ins). Each has its line
+  // and the dot at the line's end (.lead, .leadDot), under all the circles. The elements are numbered (data-n: group and
+  // number), so both copies of a world map move together.
+  function placeCircles(parent, list, ins) {
+    if (!list.length) return;
+    var at = g.circles.length, leads = svgEl('g', { 'class': 'leads' });
+    g.circles.push({ list: list, ins: ins || null });
+    parent.appendChild(leads);
+    list.forEach(function (c, n) {
+      var id = at + ':' + n, e;
+      leads.appendChild(svgEl('line', { 'class': 'lead', 'data-n': id }));
+      leads.appendChild(svgEl('circle', { 'class': 'leadDot', 'data-n': id }));
+      if (!c.cap) {
+        e = circle('mk', c.i, 'data-i');
+        e.setAttribute('data-name', c.name || g.map.regions[c.i].name);
+      } else {
+        e = svgEl('g', { 'class': (g.mode === 'practice' ? 'cap found' : 'cap') + (c.national ? ' national' : ''), 'data-c': c.i });   // (Learn: dot shown)
+        e.appendChild(circle('hit', c.i, 'data-c'));    // invisible, bigger: easy to tap
+        e.appendChild(circle('ring', c.i, 'data-c'));
+        e.appendChild(circle('dot', c.i, null));
+        if (c.national) e.appendChild(svgEl('path', { 'class': 'star' }));   // a country's capital: a star in place of the dot (Learn, and once found)
       }
-      if (g.mode === 'practice') {
-        (mks || []).forEach(function (m) {
-          if (m.i === c.i && Math.hypot(m.x - c.xy[0], m.y - c.xy[1]) < 2.5 * g.capR) grp.setAttribute('data-co', c.i);
-        });
-      }
-      parent.appendChild(grp);
-      placed.push({ el: grp, x: c.xy[0], y: c.xy[1], x0: c.xy0 ? c.xy0[0] : c.xy[0], y0: c.xy0 ? c.xy0[1] : c.xy[1] });
+      e.setAttribute('data-n', id);
+      parent.appendChild(e);
     });
-    nearest(placed);
   }
   // Are the capitals' circles on the map? (In Learn with a page for each game: only on the Capitals page.)
   function capsShown() { return g.mode === 'capitals' || (g.mode === 'practice' && (!g.learn || g.learn === 'capitals')); }
-  // Add the capital circles (and, on world maps, the markers) to the map on screen.
-  function addCapitals(svg, map) {
-    g.capR = svg.viewBox.baseVal.width * (map.circle_ratio || 0.011);   // circle radius in map units
-    var wantCaps = capsShown();
-    g.sharedWith = {};
-    if (g.mode === 'practice' && wantCaps) map.regions.forEach(function (r) {
-      var w = r.capital && r.capital.withRegion;
-      map.regions.forEach(function (q, k) { if (w && q.name === w) g.sharedWith[k] = true; });
-    });
-    if (!g.wrap) {                                    // a flat map: capitals, and the circles of its tiny places (if any)
-      var flatMk = g.mode !== 'capitals' ? markerList(map, null) : [];
-      placeMarkers(svg, flatMk);
-      if (g.learn === 'flags') placeFlags(svg, map);
-      if (wantCaps) placeCaps(svg, capList(map, null), flatMk);
-      return;
+  // Are the tiny regions' circles on the map? Not with the capitals, on maps with a page for each game, nor on Learn's
+  // Flags page, where every place has its flag.
+  function marksShown() { return g.mode !== 'capitals' && g.learn !== 'capitals' && g.learn !== 'flags'; }
+  // Do twin capitals (Rome and Vatican City) share a circle? In the Capitals game, and on its Learn page.
+  function twinsShared() { return g.mode === 'capitals' || g.learn === 'capitals'; }
+  // Add the circles (and Learn's flags) to the map on screen.
+  function addCircles(svg, map) {
+    g.circles = []; g.flags = [];
+    var m = svg.getScreenCTM();
+    g.basePx = m && m.a > 0 ? m.a : 1;                // screen pixels per map unit on the whole map
+    var vb = g.svg.viewBox.baseVal;
+    g.wholeBox = { x: vb.x, y: vb.y, w: vb.width, h: vb.height };
+    function add(parent, ins) {
+      placeCircles(parent, (marksShown() ? markerList(map, ins) : []).concat(capsShown() ? capList(map, ins) : []), ins);
+      if (g.learn === 'flags') placeFlags(parent, map, ins);
     }
-    var wantMk = g.mode !== 'capitals';
-    var mainMk = wantMk ? markerList(map, null) : [];
-    if (g.learn === 'flags') placeFlags(g.tile, map);
-    placeMarkers(g.tile, mainMk);
-    var boxMk = {};
-    (map.insets || []).forEach(function (ins) {
-      boxMk[ins.id] = wantMk ? markerList(map, ins) : [];
-      placeMarkers(g.strip, boxMk[ins.id]);
-    });
-    if (wantCaps) {
-      placeCaps(g.tile, capList(map, null), mainMk);
-      (map.insets || []).forEach(function (ins) { placeCaps(g.strip, capList(map, ins), boxMk[ins.id]); });
-    }
+    if (!g.wrap) { add(svg, null); return; }          // a flat map: capitals, and the circles of its tiny places (if any)
+    add(g.tile, null);
+    (map.insets || []).forEach(function (ins) { add(g.strip, ins); });
     if (g.infinite || g.across) {                     // second copy of the world, one world-width to the right
       var copy = g.tile.cloneNode(true);
       copy.setAttribute('transform', 'translate(' + map.size[0] + ',0)');
       g.svg.appendChild(copy);
     }
+  }
+
+  // MOVED APART. Moves points until every two are "need" apart, each as near its real place as the others let it:
+  // they push each other away, and are pulled back a little each time. pts: [{ x, y (now), x0, y0 (real) }] in screen
+  // pixels; still: points that don't move but keep the circles off them ([{ x, y, r }]: a small region without a
+  // circle must stay in sight); box: where they may go, or null.
+  function spread(pts, need, still, box) {
+    var n = pts.length, i, j, k, dx, dy, d, push, a, b, turns = 220;
+    var order = pts.map(function (_, q) { return q; });
+    for (var t = 0; t < turns; t++) {
+      var moved = 0;
+      if (t < turns * 0.7) for (i = 0; i < n; i++) { a = pts[i]; a.x += (a.x0 - a.x) * 0.06; a.y += (a.y0 - a.y) * 0.06; }
+      order.sort(function (p, q) { return pts[p].x - pts[q].x; });
+      for (i = 0; i < n; i++) {
+        a = pts[order[i]];
+        for (j = i + 1; j < n; j++) {
+          b = pts[order[j]];
+          dx = b.x - a.x;
+          if (dx >= need) break;                       // (sorted from left to right: the rest are farther still)
+          dy = b.y - a.y; d = Math.hypot(dx, dy);
+          if (d >= need) continue;
+          if (d < 0.01) { k = order[i] * 2.4; dx = Math.cos(k); dy = Math.sin(k); d = 1; push = need / 2; }   // (in the same spot: any way will do)
+          else push = (need - d) / 2 + 0.01;
+          dx *= push / d; dy *= push / d;
+          a.x -= dx; a.y -= dy; b.x += dx; b.y += dy;
+          moved = Math.max(moved, push);
+        }
+      }
+      for (i = 0; i < n; i++) {
+        a = pts[i];
+        for (j = 0; j < still.length; j++) {
+          b = still[j]; dx = a.x - b.x; dy = a.y - b.y; d = Math.hypot(dx, dy);
+          if (d >= b.r) continue;
+          push = d < 0.01 ? b.r : (b.r - d) * 0.5;
+          a.x += (d < 0.01 ? 1 : dx / d) * push; a.y += (d < 0.01 ? 0 : dy / d) * push;
+        }
+        if (box && !a.free) { a.x = Math.max(box.x0, Math.min(box.x1, a.x)); a.y = Math.max(box.y0, Math.min(box.y1, a.y)); }
+      }
+      if (t >= turns * 0.7 && moved < 0.05) break;
+    }
+  }
+  // Where a group's circles sit at this zoom (px: screen pixels in a map unit), in map units: c.on, c.at = [x, y], and
+  // c.room (how far the nearest other circle is). The same zoom gives the same places, so moving the map moves nothing.
+  function layCircles(group, px) {
+    var R = circlePx(px), seen = !group.ins && px < 1.05 * g.basePx ? mapRoom() : null;
+    var key = px.toFixed(4) + '|' + R + (seen ? '|' + Math.round(seen.w) + 'x' + Math.round(seen.h) : '');
+    if (group.key === key) return;
+    group.key = key;
+    var small = Math.min(g.map.marker_px || CONFIG.marker_px, 2 * R + 3), need = 2 * R + CIRCLE_GAP + 2;        // (2: the ring's own width)
+    var on = group.list.filter(function (c) { return (c.on = (c.cap || c.sz * px < small) && !(c.boxed && px < 1.9 * g.basePx)); });
+    var pts = on.map(function (c) { return { x: c.x * px, y: c.y * px, x0: c.x * px, y0: c.y * px }; });
+    var still = [], box = null, B = group.ins;
+    if (marksShown() && !B) g.map.regions.forEach(function (r) {     // a region just too big for a circle: don't cover it
+      if (r.inactive || !r.mk || r.parts || r.sz * px < small || r.sz * px > 2.6 * R) return;
+      still.push({ x: r.mk[0] * px, y: r.mk[1] * px, r: R + 4 });
+    });
+    if (B) box = { x0: B.x * px + R + 1, y0: B.y * px + R + 1, x1: (B.x + B.w) * px - R - 1, y1: (B.y + B.h) * px - R - 1 };
+    if (!B && !g.infinite && g.wholeBox && px < 1.05 * g.basePx) {    // the whole map is showing: none is pushed off its edge
+      var v = g.wholeBox, room = seen;
+      var ex = Math.max(0, (room.w - v.w * px) / 2), ey = Math.max(0, (room.h - v.h * px) / 2);
+      box = { x0: v.x * px - ex + R + 2, y0: v.y * px - ey + R + 2, x1: (v.x + v.w) * px + ex - R - 2, y1: (v.y + v.h) * px + ey - R - 2 };
+      pts.forEach(function (a) { a.free = a.x < box.x0 - R || a.x > box.x1 + R || a.y < box.y0 - R || a.y > box.y1 + R; });   // (one that is really off the map stays there)
+    }
+    spread(pts, need, still, box);
+    on.forEach(function (c, k) {
+      c.at = [pts[k].x / px, pts[k].y / px];
+      c.moved = Math.hypot(pts[k].x - pts[k].x0, pts[k].y - pts[k].y0);
+      c.room = Infinity;
+      pts.forEach(function (q, m) { if (m !== k) c.room = Math.min(c.room, Math.hypot(q.x - pts[k].x, q.y - pts[k].y)); });
+    });
   }
 
   // ---- Flags on the map (Learn's Flags page) ----
@@ -1509,105 +1673,297 @@
     for (k = 0; k < 3; k++) { w /= 3; h /= 3; look(at.x, at.y, 2, w, h); }
     return { x: at.x * FLAG, y: at.y, r: at.r };
   }
-  function placeFlags(parent, map) {
+  // Every place has its flag, on the whole map too, and no flag covers another. A place with room for its flag has it in
+  // the middle; a small one's sits over it or beside it, at least FLAG_MIN big, on the sea or over the places round it,
+  // with a line back to the place when it isn't on it. Zooming in makes room, so more of them sit on their own place.
+  // (Half a flag's height, in screen pixels. The picture keeps its own shape inside a space 1.5 times as wide as tall.)
+  function flagMin() { return document.body.classList.contains('small') || (g.wrap && !g.view) ? 6.5 : 8; }    // (smaller on a phone, and on the whole World)
+  var FLAG_MAX = 20, FLAG_GAP = 3, flagShape = {};     // flagShape: the shapes (width / height) of the pictures loaded
+  // The flags of the main map, or of one box under a world map (ins). A place in a box has its flag there.
+  function placeFlags(parent, map, ins) {
+    var group = { list: [], ins: ins || null }, at = g.flags.length, leads = svgEl('g', { 'class': 'leads' });
+    function biggest(a, b) { return b.sz > a.sz ? b : a; }
     map.regions.forEach(function (r, i) {
-      if (r.inactive || !r.flag || !r.d) return;
-      var view = g.view;
-      if (view && g.across && r.mk && r.mk[0] < view.x) view = { x: view.x - map.size[0], y: view.y, w: view.w, h: view.h };   // (drawn on the second copy)
-      var spot = flagSpot(r.d, view);
+      if (r.inactive || !r.flag) return;
+      var v = g.view, spot, dx = 0, d = r.d, mk = r.mk;
+      if (g.across && mk && mk[0] < v.x) dx = map.size[0];             // (shown on the second copy)
+      spot = d ? flagSpot(d, v && dx ? { x: v.x - dx, y: v.y, w: v.w, h: v.h } : v) : null;
+      // a place too small for its flag that is also in a box: its flag is in the box where it's drawn biggest
+      var boxes = (map.insets || []).filter(function (b) { return r.ins && r.ins[b.id]; });
+      if (boxes.length && (!spot || spot.r * g.basePx < 5)) {
+        var best = boxes.reduce(function (a, b) { return r.ins[b.id].reduce(biggest).sz > r.ins[a.id].reduce(biggest).sz ? b : a; });
+        if (best !== ins) return;
+        d = r.ins[ins.id].reduce(biggest);
+        mk = d.mk; dx = 0;
+        spot = d.d ? flagSpot(d.d, null) : null;
+      } else if (ins) return;
+      if (!spot || (spot.r < 0.5 && mk)) spot = mk ? { x: mk[0], y: mk[1], r: 0 } : spot;
       if (!spot) return;
-      var f = svgEl('g', { 'class': 'lflag', 'data-i': i, 'data-x': spot.x.toFixed(1), 'data-y': spot.y.toFixed(1), 'data-r': spot.r.toFixed(1) });
-      f.style.display = 'none';
-      f.appendChild(svgEl('rect', {}));                // (a thin edge: a white flag on light land)
-      f.appendChild(svgEl('image', {}));
-      parent.appendChild(f);
+      group.list.push({ i: i, x: spot.x + dx, y: spot.y, r: spot.r, dx: dx });
     });
-  }
-  // Each flag is as big as its place has room for, between a size that can be read and one that hides too much of the
-  // map. A place too small for that shows its flag when it's zoomed in (or tapped). A flag's picture loads when it first shows.
-  var FLAG_MIN = 9, FLAG_MAX = 26, flagShape = {};     // half its height, in screen pixels; the shapes (width / height) of the pictures loaded
-  function sizeFlags(svg, px) {
-    var list = svg.querySelectorAll('.lflag');
-    for (var k = 0; k < list.length; k++) {
-      var f = list[k], r = +f.getAttribute('data-r') * px, on = r >= FLAG_MIN;
-      f.style.display = on ? '' : 'none';
-      if (!on) continue;
-      var src = g.map.regions[+f.getAttribute('data-i')].flag, shape = flagShape[src] || FLAG, box = f.firstChild, im = f.lastChild;
-      if (!im.getAttribute('href')) { im.setAttribute('href', src); loadShape(src); }
-      var h = 2 * Math.max(FLAG_MIN, Math.min(FLAG_MAX, r * 0.72)) / px, w = h * FLAG;
-      if (shape > FLAG) h = w / shape; else w = h * shape;      // (the picture's own shape, in the same room)
-      [box, im].forEach(function (e) {
-        e.setAttribute('x', +f.getAttribute('data-x') - w / 2); e.setAttribute('y', +f.getAttribute('data-y') - h / 2);
-        e.setAttribute('width', w); e.setAttribute('height', h);
-      });
-      box.style.display = flagShape[src] >= 1 ? '' : 'none';    // (not round Nepal's, which isn't a rectangle)
-    }
+    if (!group.list.length) return;
+    g.flags.push(group);
+    group.land = landUnder(map, ins);
+    parent.appendChild(leads);
+    group.list.forEach(function (f, n) {
+      var id = at + ':' + n, e = svgEl('g', { 'class': 'lflag', 'data-i': f.i, 'data-n': id });
+      leads.appendChild(svgEl('line', { 'class': 'lead', 'data-n': id }));
+      leads.appendChild(svgEl('circle', { 'class': 'leadDot', 'data-n': id }));
+      e.appendChild(svgEl('rect', { 'data-i': f.i }));  // (a thin edge: a white flag on light land)
+      e.appendChild(svgEl('image', { 'data-i': f.i, href: map.regions[f.i].flag }));
+      parent.appendChild(e);
+      loadShape(map.regions[f.i].flag);
+    });
   }
   function loadShape(src) {
     if (flagShape[src]) return;
     var im = new Image();
-    im.onload = function () { if (im.naturalWidth && im.naturalHeight) { flagShape[src] = im.naturalWidth / im.naturalHeight; if (g.learn === 'flags') sizeCircles(); } };
+    im.onload = function () {
+      if (!im.naturalWidth || !im.naturalHeight) return;
+      flagShape[src] = im.naturalWidth / im.naturalHeight;
+      if (g.learn === 'flags') drawFlags();
+    };
     im.src = src;
   }
-
-  // Keep circles the same size on screen while zoomed (ratio = current view / full view), and show or
-  // hide the markers of tiny regions. Called after every zoom / pan and when the window changes size.
-  function sizeCircles() {
-    if (!g.svg) return;
-    sizeIn(g.svg, g.ratio || 1, false);
-    if (g.strip) sizeIn(g.strip, 1, true);
+  // What is under each point of the map, roughly: at(x, y) is 0 for sea, 1 for land outside the game, and 2 + its
+  // number for a place in the game. Drawn once, small, on a canvas nobody sees. null where that can't be done.
+  function landUnder(map, ins) {
+    var v = ins ? { x: ins.x, y: ins.y, w: ins.w, h: ins.h } : g.view || { x: 0, y: 0, w: map.size[0], h: map.size[1] };
+    var k = 420 / Math.max(v.w, v.h), W = Math.ceil(v.w * k), H = Math.ceil(v.h * k), c = document.createElement('canvas'), data;
+    try {
+      c.width = W; c.height = H;
+      var ctx = c.getContext('2d', { willReadFrequently: true });
+      (g.across && !ins ? [0, map.size[0]] : [0]).forEach(function (dx) {
+        ctx.setTransform(k, 0, 0, k, (dx - v.x) * k, -v.y * k);
+        map.regions.forEach(function (r, i) {
+          var n = r.inactive ? 1 : i + 2;
+          ctx.fillStyle = 'rgb(' + (n >> 8) + ',' + (n & 255) + ',255)';
+          (ins ? (r.ins && r.ins[ins.id]) || [] : [r]).forEach(function (p) { if (p.d) ctx.fill(new Path2D(p.d), 'evenodd'); });
+        });
+      });
+      data = ctx.getImageData(0, 0, W, H).data;
+    } catch (e) { return null; }
+    return function (x, y) {
+      var a = Math.floor((x - v.x) * k), b = Math.floor((y - v.y) * k);
+      if (a < 0 || b < 0 || a >= W || b >= H) return 1;
+      var q = (b * W + a) * 4;
+      return data[q + 3] < 200 || data[q + 2] < 250 ? 0 : data[q] * 256 + data[q + 1];
+    };
   }
-  // Circles that were moved apart from a close neighbour sit at the moved place only on the most zoomed-out levels
-  // ("nudge_zoom_levels", 2 = the first two); zoomed in further they are back at their real places. The boxes never zoom.
-  function nudgeOn(ratio, fixed) {
-    if (fixed) return true;
-    var L = g.map.nudge_zoom_levels === undefined ? 2 : g.map.nudge_zoom_levels, step = g.map.zoom_step || CONFIG.zoom_step;
-    return ratio > Math.pow(step, -(L - 1)) * 0.9;
-  }
-  function placeAt(e, on) {                           // move a circle (or the three circles of a capital) to its real / moved place
-    if (!e.hasAttribute('data-x0')) return;
-    var x = e.getAttribute(on ? 'data-x1' : 'data-x0'), y = e.getAttribute(on ? 'data-y1' : 'data-y0');
-    var parts = e.tagName === 'g' ? e.querySelectorAll('circle') : [e];
-    for (var k = 0; k < parts.length; k++) { parts[k].setAttribute('cx', x); parts[k].setAttribute('cy', y); }
-  }
-  function sizeIn(svg, ratio, fixed) {
-    var moved = nudgeOn(ratio, fixed), dAttr = moved ? 'data-d' : 'data-d0';
-    var m = svg.getScreenCTM(), px = m && m.a > 0 ? m.a : 1;          // screen pixels per map unit
-    var markerPx = g.map.marker_px || CONFIG.marker_px;
-    var base = Math.max(g.capR * ratio, 4 / px);                       // circle radius in map units (at least 4 pixels)
-    var shown = {}, i, half;
-    if (g.learn === 'flags') sizeFlags(svg, px);
-    var mks = svg.querySelectorAll('.mk');
-    for (i = 0; i < mks.length; i++) {
-      var mk = mks[i], on = +mk.getAttribute('data-sz') * px < markerPx;
-      shown[mk.getAttribute('data-i')] = shown[mk.getAttribute('data-i')] || on;
-      mk.style.display = on ? '' : 'none';
-      placeAt(mk, moved);
-      if (on) mk.setAttribute('r', Math.min(base, +mk.getAttribute(dAttr) / 2));
-    }
-    var groups = svg.querySelectorAll('.cap');
-    for (i = 0; i < groups.length; i++) {
-      var grp = groups[i];
-      placeAt(grp, moved);
-      half = +grp.getAttribute(dAttr) / 2;                             // room available around this capital
-      // click area: 3x the circle in Capitals mode (easy to tap), same size as the circle in Practice mode
-      var hit = Math.min((g.mode === 'practice' ? 1 : 3) * base, half);
-      var ring = Math.min(base, hit);
-      grp.querySelector('.hit').setAttribute('r', hit);
-      grp.querySelector('.ring').setAttribute('r', ring);
-      grp.querySelector('.dot').setAttribute('r', ring * 0.4);
-      var star = grp.querySelector('.star');
-      if (star) {
-        var c0 = grp.querySelector('.ring'), cx = +c0.getAttribute('cx'), cy = +c0.getAttribute('cy'), pts = [];
-        for (var q = 0; q < 10; q++) {                 // a five-pointed star a little bigger than the dot
-          var a = Math.PI / 2 + q * Math.PI / 5, rr = (q % 2 ? 0.36 : 0.85) * ring;
-          pts.push((cx + rr * Math.cos(a)).toFixed(2) + ',' + (cy - rr * Math.sin(a)).toFixed(2));
-        }
-        star.setAttribute('d', 'M' + pts.join('L') + 'z');
+  // Works out where a group's flags go at this zoom. First they push each other apart from their own places, so
+  // neighbours stay in order (spreadFlags). Then each looks for a better place round its own, the nearest first: near,
+  // not over other places of the game (the sea is best), its line not crossing others. All of them look again a few times,
+  // as the others move.
+  function layFlags(group, px) {
+    var min = flagMin(), B = group.ins, v = B ? { x: B.x, y: B.y, w: B.w, h: B.h } : g.view || { x: 0, y: 0, w: g.map.size[0], h: g.map.size[1] };
+    var box = { x0: v.x * px + 3, y0: v.y * px + 3, x1: (v.x + v.w) * px - 3, y1: (v.y + v.h) * px - 3 };
+    if (!B && !g.infinite) {                           // (the room beside the map's own window, when the window is another shape)
+      var room = mapRoom(), ex = Math.max(0, (room.w - v.w * g.basePx) / 2), ey = Math.max(0, (room.h - v.h * g.basePx) / 2);
+      box.x0 -= ex; box.x1 += ex; box.y0 -= ey; box.y1 += ey;
+      var sheet = g.map.sheetBox;
+      if (sheet) {
+        box.x0 = Math.max(box.x0, sheet.x * px + 3); box.x1 = Math.min(box.x1, (sheet.x + sheet.w) * px - 3);
+        box.y0 = Math.max(box.y0, sheet.y * px + 3); box.y1 = Math.min(box.y1, (sheet.y + sheet.h) * px - 3);
       }
-      var co = grp.getAttribute('data-co');
-      grp.style.display = (co !== null && shown[co]) ? 'none' : '';
     }
+    var list = group.list.map(function (f) {
+      var fit = f.r * px * 0.78, h = Math.max(min, Math.min(FLAG_MAX, fit));
+      return { f: f, ax: f.x * px, ay: f.y * px, h: h, w: h * FLAG, own: fit >= min, me: f.i + 2 };
+    });
+    list.forEach(function (a) {
+      a.near = list.filter(function (b) { return b !== a && Math.abs(a.ax - b.ax) < 260 && Math.abs(a.ay - b.ay) < 220; });
+      a.crowd = a.near.filter(function (b) { return Math.hypot(a.ax - b.ax, a.ay - b.ay) < 45; }).length;
+    });
+    var order = list.slice().sort(function (a, b) { return (b.own - a.own) || (b.crowd - a.crowd); });
+    spreadFlags(list, box);
+    function lead(a, x, y) {                          // where the flag's line ends: the nearest point of the flag
+      return [Math.max(x - a.w, Math.min(x + a.w, a.ax)), Math.max(y - a.h, Math.min(y + a.h, a.ay))];
+    }
+    function cost(a, x, y, best) {
+      if (x - a.w < box.x0 || x + a.w > box.x1 || y - a.h < box.y0 || y + a.h > box.y1) return Infinity;
+      var e = lead(a, x, y), len = Math.hypot(e[0] - a.ax, e[1] - a.ay), c = Math.hypot(x - a.ax, y - a.ay) / 14 + len / 10, k;
+      if (c >= best) return Infinity;
+      for (k = 0; k < a.near.length; k++) {
+        var b = a.near[k];
+        if (b.at) {
+          if (Math.abs(x - b.at[0]) < a.w + b.w + FLAG_GAP && Math.abs(y - b.at[1]) < a.h + b.h + FLAG_GAP) return Infinity;
+          if (len > 3 && crossesBox(a.ax, a.ay, e[0], e[1], b)) c += 6;
+          if (b.end && crossesBox(b.ax, b.ay, b.end[0], b.end[1], { at: [x, y], w: a.w, h: a.h })) c += 6;
+          if (len > 3 && b.end && crosses(a.ax, a.ay, e[0], e[1], b.ax, b.ay, b.end[0], b.end[1])) c += 5;
+        }
+        // over a small neighbour's own spot: its line would start under this flag
+        if (!b.own && Math.abs(x - b.ax) < a.w && Math.abs(y - b.ay) < a.h) c += 4;
+      }
+      if (group.land && !a.own) for (k = 0; k < 15; k++) {
+        var on = group.land((x + a.w * 0.9 * (k % 5 - 2) / 2) / px, (y + a.h * 0.8 * (Math.floor(k / 5) - 1)) / px);
+        c += on === a.me ? -0.05 : on === 0 ? 0 : on === 1 ? 0.08 : 0.24;
+      }
+      return c;
+    }
+    function choose(a) {
+      var at = a.at, best = cost(a, at[0], at[1], Infinity), step = min * 0.7, most = 60;
+      for (var ring = 0; ring < most; ring++) {
+        if (ring * step / 14 - 1 > best) break;
+        var n = ring ? Math.max(8, Math.min(36, ring * 6)) : 1;
+        for (var k = 0; k < n; k++) {
+          var t = (k + (ring % 2) / 2) * 2 * Math.PI / n, x = a.ax + Math.cos(t) * ring * step * 1.25, y = a.ay + Math.sin(t) * ring * step;
+          var c = cost(a, x, y, best);
+          if (c < best) { best = c; at = [x, y]; }
+        }
+      }
+      put(a, at);
+    }
+    function put(a, at) {
+      var e = lead(a, at[0], at[1]);
+      a.at = at;
+      a.end = Math.hypot(e[0] - a.ax, e[1] - a.ay) > 2 ? e : null;
+    }
+    function now(a) { return cost(a, a.at[0], a.at[1], Infinity); }
+    // Two flags that would both be better off in each other's place change places.
+    function swap(a) {
+      if (!a.end) return;
+      a.near.forEach(function (b) {
+        if (b.own || a.own || (!b.end && Math.hypot(b.at[0] - a.at[0], b.at[1] - a.at[1]) > 80)) return;
+        var pa = a.at, pb = b.at, before = now(a) + now(b);
+        put(a, pb); put(b, pa);
+        if (!(now(a) + now(b) < before - 0.3)) { put(a, pa); put(b, pb); }
+      });
+    }
+    list.forEach(function (a) { put(a, a.at); });
+    for (var again = 0; again < 5; again++) { order.forEach(choose); if (again < 4) order.forEach(swap); }
+    list.forEach(function (a) { a.f.off = [a.at[0] - a.ax, a.at[1] - a.ay]; a.f.h = a.h; });
+  }
+  // Like spread (circles), for flags: two that overlap move apart up and down, or sideways, whichever is less.
+  function spreadFlags(list, box) {
+    var turns = 260, near = list.map(function (a) { return a.near.filter(function (b) { return list.indexOf(b) > list.indexOf(a); }); });
+    list.forEach(function (a) { a.at = [a.ax, a.ay]; });
+    for (var t = 0; t < turns; t++) {
+      var moved = 0;
+      list.forEach(function (a) {
+        if (t < turns * 0.6) { var pull = a.own ? 0.2 : 0.05; a.at[0] += (a.ax - a.at[0]) * pull; a.at[1] += (a.ay - a.at[1]) * pull; }
+      });
+      list.forEach(function (a, i) {
+        near[i].forEach(function (b) {
+          var dx = b.at[0] - a.at[0], dy = b.at[1] - a.at[1];
+          var ox = a.w + b.w + FLAG_GAP + 0.1 - Math.abs(dx), oy = a.h + b.h + FLAG_GAP + 0.1 - Math.abs(dy);
+          if (ox <= 0 || oy <= 0) return;
+          var k = ox < oy * 1.2 ? 0 : 1, push = (k ? oy : ox) * (k ? (dy < 0 || (dy === 0 && b.ay < a.ay) ? -1 : 1) : (dx < 0 ? -1 : 1));
+          var share = a.own === b.own ? 0.5 : a.own ? 0.15 : 0.85;    // (one with room of its own moves less)
+          a.at[k] -= push * share; b.at[k] += push * (1 - share);
+          moved = Math.max(moved, Math.abs(push));
+        });
+      });
+      list.forEach(function (a) {
+        a.at[0] = Math.max(box.x0 + a.w, Math.min(box.x1 - a.w, a.at[0]));
+        a.at[1] = Math.max(box.y0 + a.h, Math.min(box.y1 - a.h, a.at[1]));
+      });
+      if (t > turns * 0.6 && moved < 0.05) break;
+    }
+  }
+  function crosses(ax, ay, bx, by, cx, cy, dx, dy) {   // do the lines a-b and c-d cross?
+    function side(px, py, qx, qy, rx, ry) { return (qx - px) * (ry - py) - (qy - py) * (rx - px); }
+    return side(ax, ay, bx, by, cx, cy) * side(ax, ay, bx, by, dx, dy) < 0 && side(cx, cy, dx, dy, ax, ay) * side(cx, cy, dx, dy, bx, by) < 0;
+  }
+  function crossesBox(ax, ay, bx, by, b) {             // does the line a-b go through the flag b?
+    var x0 = b.at[0] - b.w, x1 = b.at[0] + b.w, y0 = b.at[1] - b.h, y1 = b.at[1] + b.h;
+    if (Math.max(ax, bx) < x0 || Math.min(ax, bx) > x1 || Math.max(ay, by) < y0 || Math.min(ay, by) > y1) return false;
+    return crosses(ax, ay, bx, by, x0, y0, x1, y1) || crosses(ax, ay, bx, by, x0, y1, x1, y0) || (bx > x0 && bx < x1 && by > y0 && by < y1);
+  }
+  // While the map is being zoomed the flags keep the places they had beside their own; they're worked out again when it
+  // stops (at once the first time).
+  var flagTimer = null;
+  function sizeFlags(svg, px, strip) {
+    g.flags.forEach(function (group) {
+      if (!!group.ins !== strip) return;
+      group.px = px;
+      if (group.laid === undefined) { group.laid = px; layFlags(group, px); }
+    });
+    clearTimeout(flagTimer);
+    flagTimer = setTimeout(function () {
+      if (g.learn !== 'flags') return;
+      var changed = false;
+      g.flags.forEach(function (group) {
+        if (Math.abs(group.laid / group.px - 1) < 0.01) return;
+        group.laid = group.px; layFlags(group, group.px); changed = true;
+      });
+      if (changed) drawFlags();
+    }, 140);
+    drawFlags();
+  }
+  function drawFlags() {
+    [g.svg, g.strip].forEach(function (svg) {
+      if (!svg) return;
+      var els = svg.querySelectorAll('.lflag, .lead, .leadDot');
+      for (var k = 0; k < els.length; k++) {
+        var e = els[k], id = (e.getAttribute('data-n') || '').split(':'), group = g.flags[+id[0]], f = group && group.list[+id[1]];
+        if (!f || !f.off) continue;
+        var px = group.px, x = f.x - f.dx, y = f.y, X = x + f.off[0] / px, Y = y + f.off[1] / px, h = f.h / px, w = h * FLAG;
+        if (e.classList.contains('lflag')) {
+          var src = g.map.regions[f.i].flag, shape = flagShape[src] || FLAG, rect = e.firstChild, im = e.lastChild;
+          if (shape > FLAG) h = w / shape; else w = h * shape;      // (the picture's own shape, in the same room)
+          [rect, im].forEach(function (q) { q.setAttribute('x', X - w); q.setAttribute('y', Y - h); q.setAttribute('width', 2 * w); q.setAttribute('height', 2 * h); });
+          rect.style.display = shape >= 1 ? '' : 'none';            // (not round Nepal's, which isn't a rectangle)
+          continue;
+        }
+        // the line ends inside the flag, so it always meets it, whatever the picture's shape
+        var ex = Math.max(X - w * 0.6, Math.min(X + w * 0.6, x)), ey = Math.max(Y - h * 0.5, Math.min(Y + h * 0.5, y));
+        var far = Math.abs(f.off[0]) > f.h * FLAG + 2 || Math.abs(f.off[1]) > f.h + 2;
+        e.style.display = far ? '' : 'none';
+        if (!far) continue;
+        if (e.classList.contains('leadDot')) { e.setAttribute('cx', x); e.setAttribute('cy', y); e.setAttribute('r', 2.6 / px); }
+        else { e.setAttribute('x1', x); e.setAttribute('y1', y); e.setAttribute('x2', ex); e.setAttribute('y2', ey); }
+      }
+    });
+  }
+
+  // Put every circle and flag where it goes at this zoom, at its own size on screen, and show or hide the circles of tiny
+  // regions. Called after every zoom / pan and when the window changes size.
+  function sizeCircles() {
+    if (!g.svg || g.globe || !g.circles) return;
+    sizeIn(g.svg);
+    if (g.strip) sizeIn(g.strip);
+  }
+  function sizeIn(svg) {
+    var m = svg.getScreenCTM(), px = m && m.a > 0 ? m.a : 1, R = circlePx(px), strip = svg === g.strip;       // px: screen pixels per map unit
+    if (svg._px === px + '|' + R) return;               // (only moved: every circle is where it should be)
+    svg._px = px + '|' + R;
+    g.circles.forEach(function (group) { if (!!group.ins === strip) layCircles(group, px); });
+    if (g.learn === 'flags') sizeFlags(svg, px, strip);
+    if (!g.circles.length) return;
+    var els = svg.querySelectorAll('.lead, .leadDot, .mk, .cap');
+    for (var k = 0; k < els.length; k++) {
+      var e = els[k], id = e.getAttribute('data-n');
+      if (!id) continue;
+      id = id.split(':');
+      var c = g.circles[+id[0]].list[+id[1]], cl = e.classList, r = R / px;
+      var far = c.on && c.moved > R * 1.15;             // (moved less than that, the circle still touches its place)
+      if (cl.contains('lead') || cl.contains('leadDot')) {
+        e.style.display = far ? '' : 'none';
+        if (!far) continue;
+        if (cl.contains('leadDot')) set(e, { cx: c.x, cy: c.y, r: 2.6 / px });
+        else set(e, { x1: c.x, y1: c.y, x2: c.at[0], y2: c.at[1] });
+        continue;
+      }
+      e.style.display = c.on ? '' : 'none';
+      if (!c.on) continue;
+      if (cl.contains('mk')) { set(e, { cx: c.at[0], cy: c.at[1], r: r }); continue; }
+      // a capital's click area: bigger than the circle in the Capitals game (easy to tap), where there's room
+      var hit = g.mode === 'practice' ? R : Math.max(R, Math.min(2.4 * R, c.room / 2)), parts = e.children;
+      for (var q = 0; q < parts.length; q++) {
+        var part = parts[q], what = part.getAttribute('class');
+        if (what === 'star') part.setAttribute('d', starPath(c.at[0], c.at[1], r));
+        else set(part, { cx: c.at[0], cy: c.at[1], r: what === 'hit' ? hit / px : what === 'ring' ? r : r * 0.4 });
+      }
+    }
+    function set(e, attrs) { Object.keys(attrs).forEach(function (a) { e.setAttribute(a, +(+attrs[a]).toFixed(3)); }); }
+  }
+  function starPath(x, y, r) {                          // a five-pointed star a little bigger than the dot
+    var pts = [];
+    for (var q = 0; q < 10; q++) {
+      var a = Math.PI / 2 + q * Math.PI / 5, rr = (q % 2 ? 0.36 : 0.85) * r;
+      pts.push((x + rr * Math.cos(a)).toFixed(2) + ',' + (y - rr * Math.sin(a)).toFixed(2));
+    }
+    return 'M' + pts.join('L') + 'z';
   }
 
   // Small regions (flagged by the map generator) get an invisible wide outline ("halo") so a
@@ -1630,7 +1986,7 @@
   var g = {};   // state of the current game (reset in startGame)
 
   // WORLD MAPS (shapes file with "wrap"): the main svg holds one "tile" of the world; a second copy is added
-  // to its right (see addCapitals) so dragging past the edge shows the other side. The boxes under the map
+  // to its right (see addCircles) so dragging past the edge shows the other side. The boxes under the map
   // (Caribbean, Pacific) are a separate svg that never moves or zooms.
   function svgEl(tag, attrs) {
     var e = document.createElementNS(SVG_NS, tag);
@@ -1699,10 +2055,19 @@
   function buildWorld(map) {
     var svg = svgEl('svg', { viewBox: '0 0 ' + map.size[0] + ' ' + map.size[1] });
     var tile = svgEl('g', { 'class': 'tile' });
+    // A map cut out of a bigger one: its land stops at its edges, so its sea does too, and what is past them isn't map.
+    if (map.sheet) {
+      var c = cutTransform({ area: map.sheet, at: [0, 0] }, map);
+      map.sheetBox = { x: c.x0, y: c.y0, w: c.x1 - c.x0, h: c.y1 - c.y0 };
+      svg.appendChild(svgEl('rect', { x: c.x0, y: c.y0, width: c.x1 - c.x0, height: c.y1 - c.y0, 'class': 'sheet' }));
+    }
     // (No wide invisible "halo" outlines on a world map: the circles of tiny regions do that job, and a halo several
     // times bigger than a tiny island overlapped its neighbours - Wallis and Futuna next to Samoa, for one.)
     if (map.chains) addChains(tile, map);           // (under the regions: a click on an island is the island's)
-    inOrder(map, function (r, i) { if (r.d) addRegion(tile, r, i, r.d, r.s); });
+    inOrder(map, function (r, i) {
+      if (r.parts) r.parts.forEach(function (q) { if (q.d) addRegion(tile, { name: q.name }, i, q.d, q.s); });   // (each part by itself, all one place)
+      else if (r.d) addRegion(tile, r, i, r.d, r.s);
+    });
     // big lakes that cross borders (Great Lakes, Victoria, Malawi...) are drawn as water on top of the land
     (map.lakes || []).forEach(function (l) { tile.appendChild(svgEl('path', { d: l.d, 'class': 'lake' })); });
     addCutouts(map, tile);                          // (in the tile: the circles of tiny places, added later, go on top)
@@ -1824,10 +2189,13 @@
     var box = $('views'), games = g.learn ? learnGames(g.map) : [];
     box.innerHTML = '';
     box.classList.toggle('hidden', !games.length);
-    $('game').classList.toggle('hasViews', !!games.length);
     box.setAttribute('aria-label', modeLabel('practice'));
     games.forEach(function (mode) {
-      var b = el('button', mode === g.learn ? 'cur' : '', modeLabel(mode, g.map));
+      var b = el('button', mode === g.learn ? 'cur' : ''), label = modeLabel(mode, g.map);
+      b.appendChild(el('span', 'w', label));
+      addIcon(b, mode);
+      b.title = label;
+      b.setAttribute('aria-label', label);              // (on a phone only the open page's button shows its name)
       b.setAttribute('data-learn', mode);
       b.setAttribute('aria-pressed', mode === g.learn ? 'true' : 'false');
       b.onclick = function () { if (g.learn !== mode) startGame(g.map, 'practice', mode); };
@@ -1872,7 +2240,6 @@
     if (cls) svg.setAttribute('class', cls);
     g.svg = svg;
     if (wrap) {
-      svg.style.maxHeight = 'none';                                 // the size is set by fitWorld() from the window height
       g.strip = map.insets.length ? buildStrip(map) : null;          // (a window on the world has no boxes)
       if (g.strip && cls) g.strip.setAttribute('class', cls);
     }
@@ -1884,8 +2251,9 @@
     function hoverHalo(e, on) {
       var t = e.target, cl = t.classList, k, els, key = null;
       if (!cl) return;
-      if ((cl.contains('halo') || cl.contains('region') || cl.contains('mk') || cl.contains('chainhit')) && !cl.contains('inactive')) {
-        els = g.root.querySelectorAll('.region[data-i="' + t.getAttribute('data-i') + '"], .mk[data-i="' + t.getAttribute('data-i') + '"]');
+      var flag = t.parentNode && t.parentNode.classList && t.parentNode.classList.contains('lflag');   // (Learn's Flags page: its place is lit up too)
+      if ((flag || cl.contains('halo') || cl.contains('region') || cl.contains('mk') || cl.contains('chainhit')) && !cl.contains('inactive')) {
+        els = g.root.querySelectorAll('.region[data-i="' + t.getAttribute('data-i') + '"], .mk[data-i="' + t.getAttribute('data-i') + '"], .lflag[data-i="' + t.getAttribute('data-i') + '"]');
         for (k = 0; k < els.length; k++) els[k].classList.toggle('hover', on);
         if (g.mode !== 'capitals') key = 'r' + t.getAttribute('data-i');
       } else if (t.parentNode && t.parentNode.classList && t.parentNode.classList.contains('cap')) {
@@ -1913,47 +2281,40 @@
       });
       g.strip.addEventListener('pointerleave', hideTip);
     }
-    $('gameCredit').textContent = mapStr(map, 'credit') || '';     // (before fitWorld, which measures the page)
+    // What the row shows (before show(), which measures it)
+    $('row1').classList.toggle('learning', practice);
+    $('row1').classList.toggle('flags', mode === 'flags');
+    $('skipBtns').classList.toggle('hidden', practice || !skipEnabled(map, mode));
+    $('playBtn').classList.toggle('hidden', !(practice && (map.learn_first || g.learn)));   // Learn first: Learn has its own Play button
+    $('promptFlag').classList.toggle('hidden', mode !== 'flags');
+    $('total').textContent = g.order.length;
+    drawViews();
     show('game');                                    // must be visible before measuring shapes
     try {                                            // ask for landscape where the browser allows it (usually only in full screen)
       if (map.orientation === 'horizontal' && screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () {});
     } catch (e) {}
-    if (globe) fitGlobe();
+    if (globe) fillRoom();
     else {
-      if (wrap && map.window) fitWindow(svg);         // (before fitWorld: the view decides the map's shape)
-      if (!wrap) fitView(svg); else fitWorld();
+      if (wrap && map.window) fitWindow(svg);         // (the view decides the map's shape)
+      if (!wrap) { fitView(svg); fillRoom(); } else fitWorld();
       if (wrap) greyLakes(g.tile);                     // (after show: it measures the shapes)
-      // practice shows capitals too; world maps, and flat maps with tiny places (Sierra Leone's coast), add markers
-      if (mode === 'capitals' || practice || wrap || map.markers) addCapitals(svg, map);
+      addCircles(svg, map);
       if (mode !== 'capitals' && !wrap) addHalos(svg, map);
     }
-    $('promptFlag').classList.add('hidden');
-    $('game').classList.toggle('flagMode', mode === 'flags');    // layout: the flag alone on line 2
-    $('game').classList.toggle('practice', practice);            // Practice has no timer or prompts
     var c = globe ? globeZoom(g.globe, svg) : setupZoom(svg, map);
     c.onZoom = function (ratio) { g.ratio = ratio; sizeCircles(); kbRing(); drawPointers(); };
     sizeCircles();
-    $('gameCredit').textContent = mapStr(map, 'credit') || '';
     g.pending = g.order.slice();                     // prompts not shown yet
     g.skipped = [];                                  // prompts skipped, waiting for the others to cycle first
-    $('total').textContent = g.order.length;
-    // Practice: how many regions and capitals the map has (shown where Time / Found are in the other modes)
-    var capCount = map.regions.filter(function (r) { return !r.inactive && r.capital; }).length;
-    $('totRegLabel').textContent = modeLabel('regions', map);
-    $('totReg').textContent = g.order.length;
-    $('totCapLabel').textContent = modeLabel('capitals', map);
-    $('totCap').textContent = capCount;
-    $('totals').classList.toggle('noCaps', !capCount);
-    $('skipBtns').classList.toggle('hidden', practice || !skipEnabled(map, mode));
-    $('playBtn').classList.toggle('hidden', !(practice && (map.learn_first || g.learn)));   // Learn first: Learn has its own Play button
-    drawViews();
     focusMap();
     if (practice) {
       showPrompt();
-      setFeedback('');
+      face('smiling');
+      learnHint(true);
     } else {
       g.target = undefined;
       nextTarget();
+      face('smiling');
       tick();
       g.timer = setInterval(tick, 500);    // the count-up timer
       EG.start({ board: saveId(map, mode) });    // the helper times the round
@@ -1964,13 +2325,12 @@
 
   // Every on-screen copy of something: a region may be drawn on both tiles of a world map and in a box
   // under it, so state (found, hint, hover...) is always applied to all copies.
-  // TWIN CAPITALS (Rome and Vatican City, Capitals mode): one circle, numbered as the HOST. hostOf(i) = the number the
+  // TWIN CAPITALS (Rome and Vatican City, in the Capitals game and its Learn page): one circle, numbered as the HOST. hostOf(i) = the number the
   // circle carries; membersOf(h) = every entry it stands for. g.done[i] = true once entry i was answered (g.grade[i]: 0
   // first try, 1 retry, 2 hint), so a shared circle only changes colour when ALL its entries are answered.
-  function hostOf(i) { var r = g.map.regions[i]; return g.mode === 'capitals' && r.capHost !== undefined ? r.capHost : i; }
-  function membersOf(h) { return (g.mode === 'capitals' && g.map.regions[h].capMembers) || [h]; }
+  function hostOf(i) { var r = g.map.regions[i]; return twinsShared() && r.capHost !== undefined ? r.capHost : i; }
+  function membersOf(h) { return (twinsShared() && g.map.regions[h].capMembers) || [h]; }
   function groupDone(h) { return membersOf(h).every(function (j) { return g.done[j]; }); }
-  function regionEls(i) { return g.root.querySelectorAll('.region[data-i="' + i + '"]'); }
   // The shapes the player clicks for region number i in the current mode (a capital circle, or the region and its marker).
   function shapeEls(i) {
     var h = hostOf(i);
@@ -1979,7 +2339,6 @@
   }
   function addCls(list, names) { for (var k = 0; k < list.length; k++) list[k].classList.add.apply(list[k].classList, names.split(' ')); }
   function remCls(list, names) { for (var k = 0; k < list.length; k++) list[k].classList.remove.apply(list[k].classList, names.split(' ')); }
-  function hasCls(list, name) { return list.length > 0 && list[0].classList.contains(name); }
 
   // The next prompt: anything not seen yet comes first; skipped ones only come back after
   // every other prompt has been through.
@@ -2015,15 +2374,28 @@
     }
     showPrompt();
     var left = MAX_TRIES - g.tries;
-    setFeedback(!g.tries ? '' : left > 0 ? tr('feedback.retry', { n: left }) : tr('feedback.hint'));
+    if (!g.tries) setFeedback('');
+    else setFeedback(tr(left > 0 ? 'feedback.retry' : 'feedback.hint', { n: left }), 'wrong');
     if (g.tries && left <= 0) addCls(shapeEls(g.target), 'hint');   // the answer was shown before: show it again
     drawPointers();
     $('found').textContent = g.found;
   }
 
   // The prompt's words (made again when the learner chooses another language in Options).
-  // The right/wrong line under the prompt; screen readers read it out (the kit's EduGame.say)
-  function setFeedback(text) { $('feedback').textContent = text; if (text) EduGame.say(text); }
+  // The line about the last answer, with a tick or a cross when it's right or wrong (kind); screen readers read it out
+  // (the kit's EduGame.say)
+  function setFeedback(text, kind) {
+    var f = $('feedback');
+    f.textContent = text;
+    f.className = (kind || '') + (text.length > 60 ? ' long' : '');
+    if (text && (kind === 'right' || kind === 'wrong')) f.insertAdjacentHTML('afterbegin', '<i aria-hidden="true">' + (kind === 'right' ? '\u2713' : '\u2717') + '</i>');
+    if (text && kind !== 'hintline') EduGame.say(text);
+  }
+  // Learn's hint. Beside the monkey in a wide window; over the map on a small screen, until the map is first touched.
+  function learnHint(on) {
+    if (!g.map || g.mode !== 'practice') return;
+    setFeedback(on && document.body.classList.contains('small') ? tr('prompt.practice') : '', 'hintline');
+  }
   function showPrompt() {
     if (g.mode === 'practice') $('prompt').textContent = tr('prompt.practice');
     else if (g.mode === 'flags') $('prompt').textContent = tr('prompt.flag');
@@ -2032,6 +2404,7 @@
       if (g.mode === 'languages') $('prompt').textContent = tr('prompt.language', { language: regionStr(g.map, tr0, 'language') });
       else withNative($('prompt'), 'prompt.find', 'name', regionStr(g.map, tr0, isCap ? 'capital' : 'name'), isCap ? tr0.capital.native : tr0.native);
     }
+    fitPrompt();
     EduGame.say($('prompt').textContent);               // (in Flags mode the question is only for screen readers)
   }
 
@@ -2069,24 +2442,20 @@
     if (!t || !t.getAttribute) return null;
     var i = t.getAttribute('data-i'), c = t.getAttribute('data-c'), practice = g.mode === 'practice', parts = [];
     if (i !== null) {
-      membersOf(+i).forEach(function (j) {
+      [+i].forEach(function (j) {
         if (!(practice || ((g.mode === 'regions' || g.mode === 'flags' || g.mode === 'languages') && g.done[j]))) return;
         var r = g.map.regions[j], nm = regionStr(g.map, r, 'name') + nativeText(r.native);
-        // a marker works for both the country and its capital
-        if (practice && t.classList.contains('mk') && r.capital) nm += ' \u2013 ' + tr('label.capital', { name: regionStr(g.map, r, 'capital') });
         parts.push(nm);
       });
       if (parts.length) return parts.join(' / ');
     }
     if (c !== null && (practice || g.mode === 'capitals')) {
       var mem = membersOf(+c);
-      var w = t.parentNode.getAttribute('data-w');            // a circle shared by a capital and a region
       mem.forEach(function (j) {
         var r = g.map.regions[j];
         if (r.capital && (practice || g.done[j])) parts.push(regionStr(g.map, r, 'capital') + nativeText(r.capital.native));
       });
       if (!parts.length) return null;
-      if (w !== null && mem.length === 1) return tr('label.shared', { capital: parts[0], region: regionStr(g.map, g.map.regions[+w], 'name') });
       return parts.join(' / ');
     }
     return null;
@@ -2109,7 +2478,7 @@
                  text: uniq(mem.map(function (r) { return regionStr(g.map, r, 'capital_info'); })).join('\n\n') };
       }
     } else if (i !== null) {                             // a region
-      mem = membersOf(+i).map(function (j) { return g.map.regions[j]; });
+      mem = [g.map.regions[+i]];
       var any = mem.some(function (r) { return r.info || r.flag || regionStr(g.map, r, 'info'); });
       if (any) {
         mem.forEach(function (r) { names.push(regionStr(g.map, r, 'name')); texts.push(regionStr(g.map, r, 'info')); });
@@ -2121,11 +2490,11 @@
   }
 
   // On maps with a Learn page for each game, a place's box is the same wherever it was clicked (the place, its circle or
-  // its capital's): its name, capital, flag, and notes. (A circle that stands for two places, like Rome with Vatican City: both.)
+  // its capital's): its name, capital, flag, and notes. (Rome's circle, which is Vatican City's too: both.)
   function placeInfo(t) {
-    var i = t.getAttribute('data-i'), c = t.getAttribute('data-c'), w = c !== null ? t.parentNode.getAttribute('data-w') : null;
+    var i = t.getAttribute('data-i'), c = t.getAttribute('data-c');
     if (i === null && c === null) return null;
-    var list = membersOf(+(c !== null ? c : i)).concat(w !== null ? [+w] : []).map(function (j) { return g.map.regions[j]; });
+    var list = (c !== null ? membersOf(+c) : [+i]).map(function (j) { return g.map.regions[j]; });
     function all(f) { return list.map(f).filter(function (x, k, a) { return x && a.indexOf(x) === k; }); }
     var caps = all(function (r) { return r.capital && regionStr(g.map, r, 'capital'); }), flags = all(function (r) { return r.flag; });
     var texts = [];
@@ -2133,7 +2502,8 @@
     texts = texts.filter(function (x, k) { return x && texts.indexOf(x) === k; });
     if (!caps.length && !flags.length && !texts.length) return null;
     return { title: all(function (r) { return regionStr(g.map, r, 'name'); }).join(' / '), native: list.length === 1 ? list[0].native : null,
-             sub: caps.length ? tr('label.capital', { name: caps.join(' / ') }) : '', flag: flags[0], flag2: flags[1], text: texts.join('\n\n') };
+             sub: caps.length ? tr('label.capital', { name: caps.join(' / ') }) : '', flag: flags[0], flag2: flags[1], text: texts.join('\n\n'),
+             heads: list[0].parts && list[0].parts.length > 1 ? list[0].parts.map(function (p) { return regionStr(g.map, p, 'name'); }) : null };
   }
 
   // The panels over the page (information, list of keys, big flag): the kit's EduGame.dialog holds the keyboard
@@ -2157,7 +2527,14 @@
     var img2 = $('infoFlag2');
     img2.classList.toggle('hidden', !item.flag2);
     if (item.flag2) { img2.src = item.flag2; img2.alt = ''; }        // (the first flag's words name both places)
-    $('infoText').textContent = item.text || '';       // plain text (line breaks are kept)
+    var box = $('infoText');
+    box.textContent = item.heads ? '' : item.text || '';       // plain text (line breaks are kept)
+    (item.heads ? item.text.split('\n') : []).forEach(function (line, k) {      // (the parts of a country: their names stand out)
+      if (k) box.appendChild(document.createTextNode('\n'));
+      var el = item.heads.indexOf(line) >= 0 ? document.createElement('b') : null;
+      if (el) el.textContent = line;
+      box.appendChild(el || document.createTextNode(line));
+    });
     infoPanel.open();
   }
   function closeInfo() { infoPanel.close(); }
@@ -2192,6 +2569,7 @@
       addCls(shape, 'notmain'); drawPointers();
       setTimeout(function () { remCls(shape, 'notmain'); drawPointers(); }, 700);
       setFeedback(text);
+      face('surprised');
     }
     if (g.mode !== 'capitals' && [].concat(pickedR.part_of || []).indexOf(askedR.name) >= 0) {
       notWrong(tr('feedback.not_main', { name: regionStr(g.map, askedR, 'name') }));
@@ -2204,10 +2582,12 @@
       notWrong(tr('feedback.within', { place: regionStr(g.map, pickedR, 'name'), group: regionStr(g.map, askedR, 'name') }));
       return;
     }
-    if (g.mode !== 'capitals' && picked !== g.target && (pickedR.claimedBy || []).indexOf(askedR.name) >= 0) {
-      var by = pickedR.claimedBy.map(function (n) { return placeName(g.map, n); });
+    var part = (pickedR.parts || []).filter(function (q) { return q.name === t.getAttribute('data-name'); })[0];   // (the part that was clicked)
+    var claims = (part || pickedR).claimedBy || [];
+    if (g.mode !== 'capitals' && picked !== g.target && claims.indexOf(askedR.name) >= 0) {
+      var by = claims.map(function (n) { return placeName(g.map, n); });
       notWrong(tr(by.length > 1 ? 'feedback.claimed_two' : 'feedback.claimed_one',
-                  { place: regionStr(g.map, pickedR, 'name'), a: by[0], b: by[1] }));
+                  { place: regionStr(g.map, part || pickedR, 'name'), a: by[0], b: by[1] }));
       return;
     }
 
@@ -2232,7 +2612,8 @@
         }
       }
       g.found++;
-      if (!g.pending.length && !g.skipped.length) finishGame(); else nextTarget(takeNext());
+      if (!g.pending.length && !g.skipped.length) finishGame();
+      else { nextTarget(takeNext()); if (!g.tries) setFeedback(tr('feedback.right'), 'right'); face('excited'); }
     } else {
       // ---- wrong ----
       g.wrong++; g.tries++; g.triesOf[g.target] = g.tries;
@@ -2240,9 +2621,11 @@
       setTimeout(function () { remCls(shape, 'wrong'); }, 350);
       var left = MAX_TRIES - g.tries;
       if (left > 0) {
-        setFeedback(tr('feedback.retry', { n: left }));
+        setFeedback(tr('feedback.retry', { n: left }), 'wrong');
+        face('confused');
       } else {
-        setFeedback(tr('feedback.hint'));
+        setFeedback(tr('feedback.hint'), 'wrong');
+        face('winking');
         addCls(shapeEls(g.target), 'hint');   // reveal the answer
         drawPointers();
       }
@@ -2275,8 +2658,15 @@
   function showResult() {
     var x = g.result;
     if (!x) return;
-    var acc = x.acc, secs = x.secs, goal = x.goal, r = x.r, best = r.kept;
+    var acc = x.acc, secs = x.secs, goal = x.goal, r = x.r, best = r.kept, won = !!goal && acc >= goal;
     {
+      // The monkey, and at the top right the badge, every time the goal is reached (a game with no goal has no badge)
+      var mood = goal && !won ? 'confused' : 'excited';
+      $('resMonkey').src = faceUrl(mood);
+      $('resMonkey').setAttribute('data-face', mood);
+      $('resBadge').classList.toggle('hidden', !won);
+      $('resBadge').classList.toggle('pop', won);
+      $('resBadge').firstChild.src = pictureUrl(PICTURES.badge.big);
       $('resMap').textContent = tr('results.map', { map: mapStr(g.map, 'name'),
         mode: g.map.model ? globeStr(g.map.base, 'models', g.map.model.id, 'title') : modeLabel(g.mode, g.map) });
       $('resAcc').textContent = tr('results.pct', { pct: acc });
@@ -2454,15 +2844,6 @@
     zc = c;
     return c;
   }
-  // A globe fills the width, but no more than the window's height under the bar allows.
-  function fitGlobe() {
-    var svg = g.svg, box = $('mapBox');
-    if (!svg) return;
-    var top = box.getBoundingClientRect().top + (window.pageYOffset || 0);
-    var side = Math.max(240, Math.min(box.clientWidth || 600, window.innerHeight - top - 40));
-    svg.style.width = svg.style.height = side + 'px';
-  }
-
   /* =====================================================================
      5d. KEYBOARD
        While a map is on screen it has the keyboard (Escape goes back to the menu):
@@ -2493,6 +2874,7 @@
         var el = els[e].classList.contains('cap') ? els[e].querySelector('.ring') : els[e];
         if (!el || el.style.display === 'none' || (els[e].style && els[e].style.display === 'none')) continue;
         if (el.classList.contains('region') && !el.getAttribute('d')) continue;
+        if (el.classList.contains('lflag')) continue;                 // (index.html: a thicker edge)
         ['ptr ptr-edge', 'ptr ptr-band'].forEach(function (cls) {
           var c;
           if (el.tagName === 'circle') {
@@ -2528,7 +2910,7 @@
 
   function kbEls(key) {
     var i = key.slice(1);
-    return g.root.querySelectorAll(key.charAt(0) === 'c' ? '.cap[data-c="' + i + '"]' : '.region[data-i="' + i + '"], .mk[data-i="' + i + '"]');
+    return g.root.querySelectorAll(key.charAt(0) === 'c' ? '.cap[data-c="' + i + '"]' : '.region[data-i="' + i + '"], .mk[data-i="' + i + '"], .lflag[data-i="' + i + '"]');
   }
   function kbClear() {
     if (kb.key && g.root) remCls(kbEls(kb.key), 'kbd');
@@ -2677,6 +3059,7 @@
     row('tab_menu', null, { keys: ['Tab', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'] }),
     row('ends', null, { keys: ['Home', 'End'] }),
     row('choose', 'choose_menu', { keys: ['Enter', ' '] }),
+    row('number', null, { when: function () { return onMenu() && !!$('menuList').querySelector('[data-number]'); } }),
     { help: true }
   ] });
   EduGame.addKeys({ id: 'map', title: 'keys.on_map', when: function () { return onMenu() || inGame(); },
@@ -2748,19 +3131,12 @@
   });
   // A button clicked with the mouse gives the keyboard back to the map; so does a click on the map, which also
   // drops the keyboard highlight (the mouse is in charge then).
-  $('row1').addEventListener('click', function (e) { if (e.target.closest('button') && e.target.id !== 'backBtn') focusMap(); });
+  $('row1').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b && b.id !== 'backBtn') focusMap(); });
   $('zoomBtns').addEventListener('click', function () { focusMap(); });
-  // The zoom buttons go just under the button and prompt lines laid over the map (index.html, --topH). The feedback
-  // line is centred and narrow, so they don't move when a message comes and goes.
-  function placeZoom() {
-    var h = 0, top = $('mapTop');
-    ['row1', 'row2'].forEach(function (id) { var el = $(id); if (el.parentNode === top) h = Math.max(h, el.offsetTop + el.offsetHeight); });
-    $('mapWrap').style.setProperty('--topH', h + 'px');
-  }
-  if (window.ResizeObserver) new ResizeObserver(placeZoom).observe($('mapTop'));
-  $('mapBox').addEventListener('pointerdown', function () { kbClear(); });
-  // The menu's arrow keys: the nearest mode button that way, Home and End the first and last (the kit's).
-  EduGame.arrowNav($('menuList'), '.modeBtn, .boxLearn');
+  $('mapBox').addEventListener('pointerdown', function () { kbClear(); learnHint(false); });
+  // The menu's arrow keys: the nearest mode button that way, Home and End the first and last, and the number keys the main
+  // game of the map with that number (the kit's).
+  EduGame.arrowNav($('menuList'), '.modeBtn, .boxLearn', { numbers: true });
 
   /* =====================================================================
      6. START UP
@@ -2771,45 +3147,36 @@
   window.addEventListener('pointermove', function (e) { if (zc) zc.move(e); if (learn.view) learn.view.move(e); });
   window.addEventListener('pointerup',     function (e) { if (zc) zc.up(e); if (learn.view) learn.view.up(e); });
   window.addEventListener('pointercancel', function (e) { if (zc) zc.up(e); if (learn.view) learn.view.up(e); });
-  window.addEventListener('resize', function () { if (g.globe && inGame()) fitGlobe(); });
   $('playBtn').onclick = playFromLearn;
-  // WORLD MAP SIZE. The map is as big as the window allows ("max_map_height", if the settings give one, is a limit). On a window at least "fit_all_min_height" tall the
-  // map AND the boxes fit together; on a shorter one (a 768p laptop) just the map fits and the page scrolls to the
-  // boxes. The boxes overlap the bottom of the map (where it is empty). The width is set through the page width (--pageW).
+  // MAP SIZE. A map takes all the room under the row (fillRoom). Only a world map with boxes under it (the World maps) is
+  // sized by its shape: on a window at least "fit_all_min_height" tall the map AND the boxes fit together; on a shorter
+  // one (a 768p laptop) just the map fits and the page scrolls to the boxes, which overlap the bottom of the map (where
+  // it is empty). "max_map_height", if the settings give one, is a limit. The width is set through the page's (--pageW).
   function fitWorld() {
-    if (!g.wrap || !g.map || $('game').classList.contains('hidden')) return;
-    var map = g.map, vh = window.innerHeight, vw = document.documentElement.clientWidth;
-    var fr = $('frame'), cs = getComputedStyle(fr);
-    var sideX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
-    var W = g.view ? g.view.w : map.size[0], H = g.view ? g.view.h : map.size[1], SH = map.strip ? map.strip[1] : 0;   // (g.view: a window)
+    if (!g.wrap || !g.map || !inGame()) return;
+    if (g.view) { fillRoom(); sizeCircles(); return; }
+    var map = g.map, vh = window.innerHeight, vw = document.documentElement.clientWidth, room = mapRoom();
+    var W = map.size[0], H = map.size[1], SH = map.strip ? map.strip[1] : 0;
     var TOT = map.total || (H + SH), overlap = map.strip_y ? H - map.strip_y : 0;   // map units
-    var maxW = Math.min(map.page_width || 2000, vw, (map.max_map_height || 100000) * W / H + sideX) - sideX;
     var both = vh >= (map.fit_all_min_height || 800);
-    function setW(w) {
-      // A tall window (East Africa) can be narrower than the bar above it needs: the page keeps room for the bar and
-      // the map is centred in it at its own width.
-      if (g.view) { g.svg.style.width = Math.round(w) + 'px'; g.svg.style.margin = '0 auto'; }
-      document.body.style.setProperty('--pageW', Math.round((g.view ? Math.max(w, 620) : w) + sideX) + 'px');
-      $('stripBox').style.marginTop = (-overlap * w / W).toFixed(1) + 'px';          // the boxes overlap the map's empty bottom
-    }
-    var minW = g.view ? 320 : 500;                              // (a window on the world can be tall and narrow: East Africa)
-    var w = Math.max(minW, Math.min(1400, maxW));
-    for (var pass = 0; pass < 3; pass++) {                      // measure the space around the map, size, measure again
-      setW(w);
-      var mapBox = $('mapBox').getBoundingClientRect(), strip = $('stripBox').getBoundingClientRect(), fRect = fr.getBoundingClientRect();
-      var head = document.querySelector('.eg-header');            // the kit's header (title and Options), above the frame
-      var chrome = fRect.height + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom) - (strip.bottom - mapBox.top) +
-                   (head ? head.getBoundingClientRect().height : 0);
-      var topSpace = mapBox.top + (window.pageYOffset || 0);
-      w = Math.max(minW, Math.min(both ? (vh - chrome - 1) * W / TOT : (vh - topSpace - 4) * W / H, maxW));
-    }
-    setW(w);
+    var w = Math.min(both ? room.h * W / TOT : room.h * W / H, map.page_width || 2000, vw, (map.max_map_height || 100000) * W / H);
+    w = Math.max(500, w);
+    document.body.style.setProperty('--pageW', Math.round(w) + 'px');
+    $('mapBox').style.height = '';
+    $('stripBox').style.marginTop = (-overlap * w / W).toFixed(1) + 'px';          // the boxes overlap the map's empty bottom
     sizeCircles();
+  }
+  function fitAll() {                                  // the window, or the text, changed size
+    placeRow();
+    if (!inGame() || !g.svg) return;
+    if (g.wrap) fitWorld(); else fillRoom();
+    if (!g.globe) sizeCircles();
+    drawPointers();
   }
   window.addEventListener('orientationchange', checkRotate);
   $('rotateOk').onclick = function () { rotateDismissed = true; checkRotate(); };
   window.addEventListener('scroll', function () { if (kb.key) kbRing(); }, { passive: true });
-  window.addEventListener('resize', function () { if (kb.key) setTimeout(kbRing, 50); checkRotate(); if (g.svg && !$('game').classList.contains('hidden')) { fitWorld(); sizeCircles(); } });
+  window.addEventListener('resize', function () { if (kb.key) setTimeout(kbRing, 50); checkRotate(); fitAll(); });
 
   // ---- Full Screen button (in the header; hidden where the browser does not allow it) ----
   var fsRoot = document.documentElement;
@@ -2825,8 +3192,8 @@
         else (fsRoot.requestFullscreen || fsRoot.webkitRequestFullscreen).call(fsRoot);
       } catch (e) {}
     };
-    document.addEventListener('fullscreenchange', function () { fsLabel(); setTimeout(function () { fitWorld(); sizeCircles(); }, 100); });
-    document.addEventListener('webkitfullscreenchange', function () { fsLabel(); setTimeout(function () { fitWorld(); sizeCircles(); }, 100); });
+    document.addEventListener('fullscreenchange', function () { fsLabel(); setTimeout(fitAll, 100); });
+    document.addEventListener('webkitfullscreenchange', function () { fsLabel(); setTimeout(fitAll, 100); });
   }
   $('skipNext').onclick = skipPrompt;
   $('skipPrev').onclick = backPrompt;
@@ -2856,10 +3223,8 @@
       buildMenu();
       if (!$('game').classList.contains('hidden')) {
         showPrompt();
-        $('gameCredit').textContent = mapStr(g.map, 'credit') || '';
-        $('totRegLabel').textContent = modeLabel('regions', g.map);
-        $('totCapLabel').textContent = modeLabel('capitals', g.map);
         drawViews();
+        placeRow();
       }
       if (!$('results').classList.contains('hidden')) showResult();
       if (learn.map && !$('learn').classList.contains('hidden')) drawLearn();
@@ -2890,6 +3255,8 @@
     if (!loaded['s|' + e.shapes]) files.push({ src: 'maps/' + e.shapes + '/shapes.js', kind: 'shapes' });
     if (!loaded['m|' + e.file]) files.push({ src: 'maps/' + e.file + '/settings.js', kind: 'settings' });
     if (e.shapes === 'world' && !loaded.places) files.push({ src: 'maps/places/places.js', kind: 'settings' });   // the place catalogue
+    // (a continent's small maps, for its menu's cards)
+    if (e.shapes === 'world' && e.file !== 'world' && !loaded['m|' + e.file]) files.push({ src: 'maps/' + e.file + '/small.js', kind: 'settings' });
     loaded['s|' + e.shapes] = loaded['m|' + e.file] = true;
     if (e.shapes === 'world') loaded.places = true;
   });
@@ -2899,6 +3266,7 @@
     if (--pendingStart) return;
     lang = EG.language();
     MAPS = buildMaps();
+    menuPicture();
     if ($('fsBtn')) fsLabel();
     ensureMapText(function () {
       buildMenu();

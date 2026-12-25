@@ -5,7 +5,7 @@
   "variants": {
     "south_america_coastal": {
       "name": "Côte caraïbe",
-      "blurb": "Trouvez les 5 pays de la côte caraïbe de l'Amérique du Sud, et 2 lieux qui appartiennent à la France et aux Pays-Bas"
+      "blurb": "Trouvez les 5 pays de la côte caraïbe de l'Amérique du Sud, et des parties de la France et des Pays-Bas"
     },
     "south_america_amazonia": {
       "name": "Amazonie",
@@ -18,7 +18,7 @@
     },
     "south_america": {
       "name": "Amérique du Sud : pays de l'ONU",
-      "blurb": "Trouvez les 13 pays d'Amérique du Sud, et 2 lieux qui appartiennent à la France et aux Pays-Bas",
+      "blurb": "Trouvez les 13 pays d'Amérique du Sud, et des parties de la France et des Pays-Bas",
       "credit": "Limites et capitales : Natural Earth (domaine public, naturalearthdata.com), comme sur la carte du monde. Les frontières suivent les lignes de fait de Natural Earth. Les petits pays et les îles sont marqués par des cercles. Les îles Galápagos sont montrées dans un cadre."
     },
     "south_america_all": {

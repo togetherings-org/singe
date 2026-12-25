@@ -5,7 +5,7 @@
   "variants": {
     "south_america_coastal": {
       "name": "Pwani ya Karibi",
-      "blurb": "Tafuta nchi 5 za pwani ya Karibi ya Amerika Kusini, na mahali 2 panapomilikiwa na Ufaransa na Uholanzi"
+      "blurb": "Tafuta nchi 5 za pwani ya Karibi ya Amerika Kusini, na sehemu za Ufaransa na Uholanzi"
     },
     "south_america_amazonia": {
       "name": "Amazonia",
@@ -17,7 +17,7 @@
     },
     "south_america": {
       "name": "Amerika Kusini: nchi za UN",
-      "blurb": "Tafuta nchi 13 za Amerika Kusini, na mahali 2 panapomilikiwa na Ufaransa na Uholanzi"
+      "blurb": "Tafuta nchi 13 za Amerika Kusini, na sehemu za Ufaransa na Uholanzi"
     },
     "south_america_all": {
       "name": "Amerika Kusini: nchi na maeneo yote",

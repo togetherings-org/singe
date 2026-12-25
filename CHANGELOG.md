@@ -4,6 +4,39 @@ SINGE uses `major.minor.patch` version numbers. Builds made before versioning (v
 
 ## 0.7.1
 
+### A new look
+- **Singe Maps looks like its pictures:** one blue behind the page and its header, the map on paper, titles in the lettering of
+  the name, and buttons and cards with gradients (gold for what comes next, green for a goal that's reached), in light and
+  dark, in the game and on the website's menu. `docs/GUIDE.md`, "The look", has the rules.
+- **Much bigger maps.** The question, Back, Skip, the time, and Learn's pages share one line with the header where there's
+  room, and the map fills the rest of the window. The sources at the bottom of each map are on the set's menu now ("Where these
+  maps come from").
+- **The monkey asks the question,** and looks pleased, surprised, delighted, or confused by the answer.
+- **Each set's own picture** is at the top of its menu. In the Countries of the world, a small map on each card shows which
+  part of the continent it is, and a candle is lit for each practice map that's done.
+- **A badge for a goal that's reached:** in place of the map's number on the menu (the number is the key that opens it), and on
+  the results page each time. The results page is a folded map, and has the confused monkey below the goal.
+- The British Isles; Japan, Korea, and Taiwan; and the Guianas end at the edge of their maps: before, a wide window showed sea
+  where there is land.
+
+### One question for each country on the maps of UN countries
+- **The parts of a country that isn't on the map are one place,** with the country first: "Spain (Canary Islands and Autonomous
+  Cities)", where the Canary Islands, Ceuta, and Melilla were three questions. The same for France, Portugal, the Netherlands
+  (Bonaire, Saba, and Sint Eustatius: the Caribbean Netherlands), Colombia, the United States, Chile, and Japan. Clicking any of
+  the parts is right, and the place's box says something about each. North Africa has 8 places now (10 before), East Africa
+  15 (16), Africa 57 (60), the Lesser Antilles 10 (13), and North America 26 (29). The maps of all countries and
+  territories are as before.
+
+### Learn's circles and flags
+- **Capitals have circles of their own.** The Countries page has circles only for small countries, and the Capitals page only for
+  capitals; no circle or label is both. Vatican City and Rome still share one.
+- **Every flag shows at once** on Learn's Flags page, without zooming in, and none is on top of another. A small country's flag is
+  beside it, in the sea where there's room, with a line to the country. Pointing at a flag lights up its country, and a
+  click opens the same box as the country.
+- **Circles that would touch are moved apart, not made smaller,** with a line to the real place when one moves far. They go
+  back to their real places as the map is zoomed in. This is worked out for every map and window, in place of moves set by hand.
+
+### Everything else
 - **Dark on a dark device** (#34): Singe Maps now starts on the kit's Automatic theme, so it opens in its dark colours
   on a device set to dark. Anyone who has chosen a theme in Options keeps it. (It had its dark theme already; it
   started on light.)

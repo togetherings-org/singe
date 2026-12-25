@@ -2,10 +2,13 @@
   "name": "Afrique",
   "blurb": "Trouvez les pays d'Afrique",
   "credit": "Limites et capitales : Natural Earth (domaine public, naturalearthdata.com), comme sur la carte du monde. Les frontières suivent les lignes de fait de Natural Earth. Régions : celles de l'Union africaine. Les petits pays et les îles sont marqués par des cercles.",
+  "part_groups": {
+    "Autonomous Cities": "villes autonomes"
+  },
   "variants": {
     "africa_north": {
       "name": "Afrique du Nord",
-      "blurb": "Trouvez les 6 pays d'Afrique du Nord, et 4 lieux qui appartiennent à l'Espagne et au Portugal"
+      "blurb": "Trouvez les 6 pays d'Afrique du Nord, et des parties de l'Espagne et du Portugal"
     },
     "africa_west": {
       "name": "Afrique de l'Ouest",
@@ -17,7 +20,7 @@
     },
     "africa_east": {
       "name": "Afrique de l'Est",
-      "blurb": "Trouvez les 14 pays d'Afrique de l'Est, et 2 lieux qui appartiennent à la France"
+      "blurb": "Trouvez les 14 pays d'Afrique de l'Est, et des parties de la France"
     },
     "africa_southern": {
       "name": "Afrique australe",
@@ -25,7 +28,7 @@
     },
     "africa": {
       "name": "Afrique : pays de l'ONU",
-      "blurb": "Trouvez les 54 pays d'Afrique, et 6 lieux qui appartiennent à l'Espagne, au Portugal et à la France"
+      "blurb": "Trouvez les 54 pays d'Afrique, et des parties de l'Espagne, du Portugal et de la France"
     },
     "africa_all": {
       "name": "Afrique : tous les pays et territoires",

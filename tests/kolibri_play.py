@@ -35,12 +35,14 @@ PLAY_ROUND = """async () => {
   return -1;
 }"""
 
-# Plays a round with every answer right (the map's own names, in English; "Mayotte (France)" is Mayotte).
+# Plays a round with every answer right (the map's own names, in English). The parts of a country that isn't on the map
+# are one place, "Spain (Canary Islands and Autonomous Cities)": any of them named in the brackets answers it.
 PLAY_RIGHT = """async () => {
   const game = document.getElementById('game'), shapes = [...game.querySelectorAll('[data-i][data-name]:not(.inactive)')];
   for (let n = 0; n < 500 && !game.classList.contains('hidden'); n++) {
     const asked = document.getElementById('prompt').textContent;
-    const el = shapes.find(e => e.dataset.name === asked) || shapes.find(e => asked.indexOf(e.dataset.name + ' (') === 0);
+    const el = shapes.find(e => e.dataset.name === asked) || shapes.find(e => asked.indexOf(e.dataset.name + ' (') === 0) ||
+      shapes.find(e => asked.indexOf(' (') > 0 && asked.indexOf(e.dataset.name) > asked.indexOf(' ('));
     el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     await new Promise(r => setTimeout(r, 0));
   }
@@ -137,7 +139,7 @@ def came_back(game):
         game.check("met" in (btn.get_attribute("class") or ""), "the menu shows the round's goal reached")
         return
     if review_first(game):
-        game.check("met" in (game.frame.locator(FIRST).first.locator('.modeBtn[data-mode="regions"]').get_attribute("class") or "") and
+        game.check(game.frame.locator(FIRST).first.locator('.gameBox.met .modeBtn[data-mode="regions"]').count() == 1 and
                    game.frame.locator(".finish.ok").count() == 1, "the menu shows that the set is finished")
         return
     capitals = game.frame.locator(FIRST).first.locator('.modeBtn[data-mode="capitals"]').first

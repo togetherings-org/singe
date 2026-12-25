@@ -6,7 +6,7 @@
       "blurb": "Encontre os 3 países da América do Norte"
     },
     "north_america_central": {
-      "blurb": "Encontre os 7 países da América Central e 1 lugar que pertence à Colômbia"
+      "blurb": "Encontre os 7 países da América Central e partes da Colômbia"
     },
     "north_america_greater_antilles": {
       "name": "Caribe: Grandes Antilhas e arquipélago das Lucaias",
@@ -14,10 +14,10 @@
     },
     "north_america_lesser_antilles": {
       "name": "Caribe: Pequenas Antilhas",
-      "blurb": "Encontre os 8 países das Pequenas Antilhas e 5 lugares que pertencem à França e aos Países Baixos"
+      "blurb": "Encontre os 8 países das Pequenas Antilhas e partes da França e dos Países Baixos"
     },
     "north_america": {
-      "blurb": "Encontre os 23 países da América do Norte e 6 lugares que pertencem à França, aos Países Baixos e à Colômbia"
+      "blurb": "Encontre os 23 países da América do Norte e partes da França, dos Países Baixos e da Colômbia"
     },
     "north_america_all": {
       "blurb": "Encontre cada país e território da América do Norte"

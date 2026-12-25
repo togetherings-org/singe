@@ -2,6 +2,9 @@
   "name": "Amérique du Nord",
   "blurb": "Trouvez les pays d'Amérique du Nord",
   "credit": "Limites et capitales : Natural Earth (domaine public, naturalearthdata.com), comme sur la carte du monde. Les frontières suivent les lignes de fait de Natural Earth. Les petits pays et les îles sont marqués par des cercles.",
+  "part_groups": {
+    "Caribbean Netherlands": "Pays-Bas caribéens"
+  },
   "variants": {
     "north_america_north": {
       "name": "Amérique du Nord",
@@ -10,7 +13,7 @@
     },
     "north_america_central": {
       "name": "Amérique centrale",
-      "blurb": "Trouvez les 7 pays d'Amérique centrale, et 1 lieu qui appartient à la Colombie"
+      "blurb": "Trouvez les 7 pays d'Amérique centrale, et des parties de la Colombie"
     },
     "north_america_greater_antilles": {
       "name": "Caraïbes : Grandes Antilles et archipel des Lucayes",
@@ -18,11 +21,11 @@
     },
     "north_america_lesser_antilles": {
       "name": "Caraïbes : Petites Antilles",
-      "blurb": "Trouvez les 8 pays des Petites Antilles, et 5 lieux qui appartiennent à la France et aux Pays-Bas"
+      "blurb": "Trouvez les 8 pays des Petites Antilles, et des parties de la France et des Pays-Bas"
     },
     "north_america": {
       "name": "Amérique du Nord : pays de l'ONU",
-      "blurb": "Trouvez les 23 pays d'Amérique du Nord, et 6 lieux qui appartiennent à la France, aux Pays-Bas et à la Colombie",
+      "blurb": "Trouvez les 23 pays d'Amérique du Nord, et des parties de la France, des Pays-Bas et de la Colombie",
       "credit": "Limites et capitales : Natural Earth (domaine public, naturalearthdata.com), comme sur la carte du monde. Les frontières suivent les lignes de fait de Natural Earth. Les petits pays et les îles sont marqués par des cercles. La carte est coupée à l'extrême nord et à l'ouest, et les Petites Antilles sont montrées agrandies dans un cadre."
     },
     "north_america_all": {

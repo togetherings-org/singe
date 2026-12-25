@@ -18,15 +18,12 @@
   orientation: 'vertical',
   insets: false,
   infinite_scroll: false,
+  sheet: [-14, 47, 6, 63],   // [west, south, east, north]: what the shapes were cut to (AREA in tools/british_isles.py): there is no map past it
   view_pad: 0.04,
-  page_width: 1600,
-  fit_all_min_height: 600,
-  circle_ratio: 0.009,
   marker_px: 16,
   zoom_levels: 4,
   pass_accuracy: { regions: 80, capitals: 0, flags: 0 },
   skip: true,
-  nudge_zoom_levels: 2,
   modes: { practice: true, regions: true, capitals: true, flags: true },
   mode_labels: { regions: 'mode.nations_islands' },
   in_game: [

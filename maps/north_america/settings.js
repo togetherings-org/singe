@@ -2,7 +2,7 @@
    MAP SETTINGS: North America   (hand-edited - the map SHAPES are the World map's: maps/world/shapes.js)
    --------------------------------------------------------------------------
    See maps/sierra_leone/settings.js for the settings every map has, maps/world/settings.js for those of world-type
-   maps (scope, circles, nudges...), and maps/africa/settings.js for windows ("in_game", "merge", "view_pad").
+   maps (scope, circles...), and maps/africa/settings.js for windows ("in_game", "merge", "view_pad").
    Like the Africa, Asia and Europe maps, the North America maps are WINDOWS on the World map.
    Settings that are specific to this map:
      view          [west, south, east, north]: the box the map shows (instead of fitting the regions in the game).
@@ -22,10 +22,11 @@
                      Caribbean: Lesser Antilles: Antigua and Barbuda, Saint Kitts and Nevis, Dominica, Saint Lucia,
                        Saint Vincent and the Grenadines, Grenada, Barbados and Trinidad and Tobago, with Guadeloupe and
                        Martinique (France), Saba, Sint Eustatius and Bonaire (Netherlands).
-                   Parts of countries that are not on the map ("stand-ins": Guadeloupe, Martinique, Saba, Sint
-                   Eustatius, Bonaire, San Andrés and Providencia) are in the game on the maps of UN countries too,
-                   named with their country ("Guadeloupe (France)") and with no capital or flag. Self-governing
-                   territories (Puerto Rico, Aruba, the Cayman Islands...) are grey there.
+                   Parts of countries that are not on the map (Guadeloupe, Martinique, Saba, Sint Eustatius, Bonaire,
+                   San Andrés and Providencia) are in the game on the maps of UN countries too. There each such country
+                   is one place, "France (Guadeloupe and Martinique)", with no capital or flag (worldScope in
+                   js/game.js); part_groups names Bonaire, Saba, and Sint Eustatius together, the Caribbean Netherlands.
+                   Self-governing territories (Puerto Rico, Aruba, the Cayman Islands...) are grey there.
                    The "all" map adds Alaska, Newfoundland, the Arctic Archipelago, Prince Edward Island, Greenland, Bermuda, Saint Pierre and
                    Miquelon, Puerto Rico, the Cayman Islands, the Turks and Caicos Islands, the U.S. and British
                    Virgin Islands, Anguilla, Montserrat, Saint Martin, Sint Maarten, Saint Barthélemy, Aruba and
@@ -46,15 +47,12 @@
   credit: 'Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth\'s de facto lines. Small countries and islands are marked with circles.',
   insets: false,
   infinite_scroll: false,
+  part_groups: { 'Caribbean Netherlands': ['Bonaire', 'Saba', 'Sint Eustatius'] },
   view_pad: 0.04,
-  page_width: 1600,
-  fit_all_min_height: 600,
-  circle_ratio: 0.007,
   marker_px: 16,
   zoom_levels: 4,
   pass_accuracy: { regions: 80, capitals: 0, flags: 0 },
   skip: true,
-  nudge_zoom_levels: 2,
   modes: { practice: true, regions: true, capitals: true, flags: true },
   mode_labels: { regions: 'mode.countries' },
   group: 'practice',   // (its maps of one part each; see docs/GUIDE.md, "What finishes a set")
@@ -72,7 +70,7 @@
     },
     north_america_central: {
       name: 'Central America',
-      blurb: 'Find the 7 countries of Central America, and 1 place that belongs to Colombia',
+      blurb: 'Find the 7 countries of Central America, and parts of Colombia',
       orientation: 'horizontal',
       view: [-93.5, 6.5, -77, 18.6],
       in_game: [
@@ -91,10 +89,9 @@
     },
     north_america_lesser_antilles: {
       name: 'Caribbean: Lesser Antilles',
-      blurb: 'Find the 8 countries of the Lesser Antilles, and 5 places that belong to France and the Netherlands',
+      blurb: 'Find the 8 countries of the Lesser Antilles, and parts of France and the Netherlands',
       orientation: 'horizontal',
       view: [-70.5, 9.8, -59.2, 18.9],
-      nudge_zoom_levels: 0,
       in_game: [
         'Antigua and Barbuda', 'Barbados', 'Bonaire', 'Dominica', 'Grenada', 'Guadeloupe', 'Martinique', 'Saba',
         'Saint Kitts and Nevis', 'Saint Lucia', 'Saint Vincent and the Grenadines', 'Sint Eustatius',
@@ -104,7 +101,7 @@
     north_america: {
       group: 'review', required: ['regions'],
       name: 'North America: UN countries',
-      blurb: 'Find the 23 countries of North America, and 6 places that belong to France, the Netherlands, and Colombia',
+      blurb: 'Find the 23 countries of North America, and parts of France, the Netherlands, and Colombia',
       orientation: 'horizontal',
       credit: 'Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth\'s de facto lines. Small countries and islands are marked with circles. The map is cut off in the far north and west, and the Lesser Antilles are shown enlarged in a box.',
       view: [-158, 6, -10, 70],

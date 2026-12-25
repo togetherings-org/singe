@@ -5,7 +5,7 @@
   "variants": {
     "south_america_coastal": {
       "name": "Pantai Karibia",
-      "blurb": "Temukan 5 negara pantai Karibia Amerika Selatan, dan 2 tempat milik Prancis dan Belanda"
+      "blurb": "Temukan 5 negara pantai Karibia Amerika Selatan, dan bagian dari Prancis dan Belanda"
     },
     "south_america_amazonia": {
       "name": "Amazonia",
@@ -17,7 +17,7 @@
     },
     "south_america": {
       "name": "Amerika Selatan: negara-negara PBB",
-      "blurb": "Temukan 13 negara Amerika Selatan, dan 2 tempat milik Prancis dan Belanda"
+      "blurb": "Temukan 13 negara Amerika Selatan, dan bagian dari Prancis dan Belanda"
     },
     "south_america_all": {
       "name": "Amerika Selatan: semua negara dan wilayah",

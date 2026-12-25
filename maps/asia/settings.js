@@ -41,14 +41,10 @@
   insets: false,
   infinite_scroll: false,
   view_pad: 0.04,
-  page_width: 1600,
-  fit_all_min_height: 600,
-  circle_ratio: 0.007,
   marker_px: 16,
   zoom_levels: 4,
   pass_accuracy: { regions: 80, capitals: 0, flags: 0 },
   skip: true,
-  nudge_zoom_levels: 2,
   modes: { practice: true, regions: true, capitals: true, flags: true },
   mode_labels: { regions: 'mode.countries' },
   group: 'practice',   // (its maps of one part each; see docs/GUIDE.md, "What finishes a set")
@@ -145,12 +141,6 @@
     'Azerbaijan': {
       info: 'Azerbaijan is between Europe and Asia. Most of it lies south of the main ridge of the Caucasus mountains, which is often taken as the line between them, so it is usually counted in Asia; a little of the north lies beyond it. It is a member of the Council of Europe and is often counted in Europe too. Nakhchivan is a separate place on the maps of all countries and territories.'
     },
-    'Bahrain': {
-      capital: { nudge: [27.136, 49.983] }
-    },
-    'Cyprus': {
-      capital: { nudge: [34.97, 33.37] }
-    },
     'Egypt': {
       info: 'Cairo is the capital. A planned New Capital is being built to the east of Cairo, and much of the government has moved there. Egypt is in both Africa and Asia: most of it is in Africa, but the Sinai Peninsula, east of the Suez Canal, is in Asia.'
     },
@@ -160,9 +150,6 @@
     'Indonesia': {
       info: 'Jakarta is the capital. A new capital, Nusantara, is being built on Borneo; the move is planned but hasn\'t happened yet. Indonesia is in both Asia and Oceania: Western New Guinea (its Papua provinces), on the island of New Guinea, is usually counted as part of Oceania.'
     },
-    'Israel': {
-      capital: { nudge: [31.5, 34.9] }
-    },
     'Kazakhstan': {
       info: 'Astana has been the capital since 1997 (before that it was Almaty); it was called Nur-Sultan from 2019 to 2022. Kazakhstan is in both Asia and Europe: a small part, west of the Ural River, is counted as Europe.'
     },
@@ -170,14 +157,7 @@
       info: 'An exclave of Azerbaijan: an autonomous republic, cut off from the rest of the country by Armenia. It has no official flag of its own. Like Azerbaijan, it is usually counted in Asia, and often in Europe too.'
     },
     'Northern Cyprus': {
-      capital: { nudge: [35.3, 33.55] },
       info: 'The north of the island of Cyprus, which declared itself independent in 1983. Only Türkiye recognises it, and Cyprus claims it. The island of Cyprus is in Asia, south of Türkiye, but it is usually counted in Europe too.'
-    },
-    'Palestine': {
-      capital: { nudge: [32.1, 35.25] }
-    },
-    'Qatar': {
-      capital: { nudge: [24.387, 52.433] }
     },
     'Russia': {
       info: 'Russia is in both Europe and Asia. Its Asian part, Siberia, east of the Ural Mountains, is about three-quarters of its land, but most Russians live in its European part, west of the Urals, where Moscow is. This map is cut off in the north and east, so northern Siberia, Kamchatka, and Chukotka don\'t show. Kaliningrad, and Sakhalin and the Kuril Islands, are separate places on the maps of all countries and territories.'

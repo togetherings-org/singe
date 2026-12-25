@@ -25,10 +25,8 @@
   orientation: 'horizontal',
   insets: false,
   infinite_scroll: false,
+  sheet: [-69, -3, -48.5, 12],   // [west, south, east, north]: what the shapes were cut to (AREA in tools/guianas.py): there is no map past it
   view: [-68.4, -1.9, -49.2, 11.0],
-  page_width: 1600,
-  fit_all_min_height: 500,
-  circle_ratio: 0.009,
   marker_px: 16,
   zoom_levels: 4,
   skip: true,

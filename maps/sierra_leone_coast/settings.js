@@ -17,7 +17,6 @@
   credit: 'Coast and islands: Sierra Leone - Subnational Administrative Boundaries (COD-AB), Government of Sierra Leone / OCHA / ITOS, via the Humanitarian Data Exchange. License: CC BY-IGO. Rivers: HydroRIVERS (Lehner and Grill, 2013; www.hydrosheds.org), simplified. Lake Mape and Lake Mabesi: HydroLAKES (Messager et al., 2016; CC BY 4.0). Lake Sonfon and the Bumbuna reservoir: drawn from the Copernicus GLO-90 elevation model (Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved). Modified by SINGE: the estuaries\' mouths, Turner\'s Peninsula, and Tiwai Island are drawn by hand and are approximate, and Lake Sonfon and the Bumbuna reservoir are drawn wider than they are.',
   orientation: 'vertical',
   zoom_levels: 5,
-  circle_ratio: 0.008,
   marker_px: 16,
   pass_accuracy: { regions: 80 },
   skip: true,

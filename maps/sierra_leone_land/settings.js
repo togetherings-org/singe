@@ -15,7 +15,6 @@
   credit: 'Elevation: Copernicus GLO-90 (Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved). Mountain ranges checked against the GMBA Mountain Inventory v2 (Snethlage et al., 2022; CC BY 4.0). Coast: Sierra Leone - Subnational Administrative Boundaries (COD-AB), Government of Sierra Leone / OCHA / ITOS, via the Humanitarian Data Exchange. License: CC BY-IGO. Drawn by SINGE from the elevation data: the regions\' lines are smoothed and approximate.',
   orientation: 'vertical',
   zoom_levels: 4,
-  circle_ratio: 0.008,
   marker_px: 16,
   pass_accuracy: { regions: 80 },
   skip: true,

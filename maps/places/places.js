@@ -5,9 +5,9 @@
    part, and disputed place, with its capital, note, flag, and claims. Every map that draws the World map's shapes
    uses these, so a place's note or capital is written once. A map's own settings (maps/<map>/settings.js "regions")
    only add to an entry or change it for that map: a note about how that map shows the place ("This map is cut off
-   at 59° E"), or a capital's circle moved on that map (nudge). docs/PLACES.md explains how places are chosen.
+   at 59° E"). docs/PLACES.md explains how places are chosen.
 
-   Fields: capital { name, lat, lon, info, and optional twin, with, hide_in_practice } (lat/lon as on Google Maps),
+   Fields: capital { name, lat, lon, info, and optional twin, hide_in_practice } (lat/lon as on Google Maps),
    info (the note in Learn mode), flag (a path to its flag), claimed_by (the countries that claim a place).
    Translations: maps/places/lang/<code>.json, with each place's name, info, capital, and capital_info.
    tools/geodata.py makes the published geodata (data/geodata/) from this file and the World map's shapes.
@@ -561,7 +561,7 @@ window.GeoPlaces = {
     flag: 'maps/world/flags/il.svg'
   },
   'Italy': {
-    capital: { name: 'Rome', lat: 41.8979, lon: 12.4813, info: '', with: 'Vatican City' },
+    capital: { name: 'Rome', lat: 41.8979, lon: 12.4813, info: '' },
     info: 'Sardinia and Sicily are separate places on the maps of all countries and territories.',
     flag: 'maps/world/flags/it.svg'
   },
@@ -1141,7 +1141,7 @@ window.GeoPlaces = {
     flag: 'maps/world/flags/uz.svg'
   },
   'Vatican City': {
-    capital: { name: 'Vatican City', lat: 41.9029, lon: 12.4534, info: '', twin: 'Italy', hide_in_practice: true },
+    capital: { name: 'Vatican City', lat: 41.9029, lon: 12.4534, info: '', twin: 'Italy' },
     info: 'A city-state inside Rome, the smallest country in the world. Its capital is Vatican City itself: in the Capitals game it shares Rome\'s circle, which stands for both capitals.',
     flag: 'maps/world/flags/va.svg'
   },

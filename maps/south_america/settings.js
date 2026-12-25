@@ -2,8 +2,8 @@
    MAP SETTINGS: South America   (hand-edited - the map SHAPES are the World map's: maps/world/shapes.js)
    --------------------------------------------------------------------------
    See maps/sierra_leone/settings.js for the settings every map has, maps/world/settings.js for those of world-type
-   maps (scope, circles, nudges...), maps/africa/settings.js for windows ("in_game", "view_pad") and
-   maps/north_america/settings.js for "view", "cutouts" and stand-ins.
+   maps (scope, circles...), maps/africa/settings.js for windows ("in_game", "view_pad") and
+   maps/north_america/settings.js for "view", "cutouts" and parts of countries.
    Settings that are specific to this map:
      cutouts       the Galápagos Islands in a box west of Ecuador, at about their real latitude (on Amazonia and the
                    two whole-continent maps). In UN scope the box shows Ecuador's islands, as Ecuador.
@@ -14,8 +14,9 @@
                        Guiana (France) and Bonaire (Netherlands).
                      Amazonia: Peru, Ecuador, Brazil and Bolivia.
                      Southern Cone: Paraguay, Uruguay, Argentina and Chile.
-                   French Guiana and Bonaire are "stand-ins" on the maps of UN countries (see the North America
-                   settings): named with their country, with no capital or flag.
+                   French Guiana and Bonaire are parts of countries that are not on the map: on the maps of UN countries
+                   they are named after their country, "France (French Guiana)", with no capital or flag (see the
+                   North America settings).
                    The "all" map adds Aruba, Curaçao, the Falkland Islands, the Galápagos Islands, Tierra del Fuego
                    (one place: Argentina's and Chile's parts together) and San Andrés and Providencia. Easter Island
                    is left out (it is in Oceania).
@@ -36,14 +37,10 @@
   insets: false,
   infinite_scroll: false,
   view_pad: 0.04,
-  page_width: 1600,
-  fit_all_min_height: 600,
-  circle_ratio: 0.007,
   marker_px: 16,
   zoom_levels: 4,
   pass_accuracy: { regions: 80, capitals: 0, flags: 0 },
   skip: true,
-  nudge_zoom_levels: 2,
   modes: { practice: true, regions: true, capitals: true, flags: true },
   mode_labels: { regions: 'mode.countries' },
   group: 'practice',   // (its maps of one part each; see docs/GUIDE.md, "What finishes a set")
@@ -51,7 +48,7 @@
   variants: {
     south_america_coastal: {
       name: 'Coastal Caribbean',
-      blurb: 'Find the 5 countries of the Caribbean coast of South America, and 2 places that belong to France and the Netherlands',
+      blurb: 'Find the 5 countries of the Caribbean coast of South America, and parts of France and the Netherlands',
       orientation: 'horizontal',
       view: [-80, -4.5, -51, 13.5],
       in_game: [
@@ -83,7 +80,7 @@
     south_america: {
       group: 'review', required: ['regions'],
       name: 'South America: UN countries',
-      blurb: 'Find the 13 countries of South America, and 2 places that belong to France and the Netherlands',
+      blurb: 'Find the 13 countries of South America, and parts of France and the Netherlands',
       orientation: 'vertical',
       credit: 'Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth\'s de facto lines. Small countries and islands are marked with circles. The Galápagos Islands are shown in a box.',
       view: [-86, -56.5, -34, 13.5],

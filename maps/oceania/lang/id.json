@@ -9,15 +9,15 @@
     },
     "oceania_micronesia": {
       "name": "Mikronesia",
-      "blurb": "Temukan 5 negara Mikronesia, dan 1 tempat milik Jepang"
+      "blurb": "Temukan 5 negara Mikronesia, dan bagian dari Jepang"
     },
     "oceania_polynesia": {
       "name": "Polinesia",
-      "blurb": "Temukan 4 negara Polinesia, dan 2 tempat milik Amerika Serikat dan Chili"
+      "blurb": "Temukan 4 negara Polinesia, dan bagian dari Amerika Serikat dan Chili"
     },
     "oceania": {
       "name": "Oseania: negara-negara PBB",
-      "blurb": "Temukan 16 negara Oseania (beserta Indonesia dan Timor Leste), dan 3 tempat milik Amerika Serikat, Chili, dan Jepang"
+      "blurb": "Temukan 16 negara Oseania (beserta Indonesia dan Timor Leste), dan bagian dari Amerika Serikat, Chili, dan Jepang"
     },
     "oceania_all": {
       "name": "Oseania: semua negara dan wilayah",

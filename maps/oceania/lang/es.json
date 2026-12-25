@@ -9,15 +9,15 @@
     },
     "oceania_micronesia": {
       "name": "Micronesia",
-      "blurb": "Encuentra los 5 países de Micronesia y 1 lugar que pertenece a Japón"
+      "blurb": "Encuentra los 5 países de Micronesia y partes de Japón"
     },
     "oceania_polynesia": {
       "name": "Polinesia",
-      "blurb": "Encuentra los 4 países de Polinesia y 2 lugares que pertenecen a los Estados Unidos y Chile"
+      "blurb": "Encuentra los 4 países de Polinesia y partes de los Estados Unidos y Chile"
     },
     "oceania": {
       "name": "Oceanía: países de la ONU",
-      "blurb": "Encuentra los 16 países de Oceanía (con Indonesia y Timor Oriental) y 3 lugares que pertenecen a los Estados Unidos, Chile y Japón"
+      "blurb": "Encuentra los 16 países de Oceanía (con Indonesia y Timor Oriental) y partes de los Estados Unidos, Chile y Japón"
     },
     "oceania_all": {
       "name": "Oceanía: todos los países y territorios",

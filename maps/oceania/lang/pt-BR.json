@@ -7,14 +7,14 @@
       "blurb": "Encontre os 7 países da Austrália e da Melanésia, com a Indonésia e Timor-Leste"
     },
     "oceania_micronesia": {
-      "blurb": "Encontre os 5 países da Micronésia e 1 lugar que pertence ao Japão"
+      "blurb": "Encontre os 5 países da Micronésia e partes do Japão"
     },
     "oceania_polynesia": {
-      "blurb": "Encontre os 4 países da Polinésia e 2 lugares que pertencem aos Estados Unidos e ao Chile"
+      "blurb": "Encontre os 4 países da Polinésia e partes dos Estados Unidos e do Chile"
     },
     "oceania": {
       "name": "Oceania: países da ONU",
-      "blurb": "Encontre os 16 países da Oceania (com a Indonésia e Timor-Leste) e 3 lugares que pertencem aos Estados Unidos, ao Chile e ao Japão"
+      "blurb": "Encontre os 16 países da Oceania (com a Indonésia e Timor-Leste) e partes dos Estados Unidos, do Chile e do Japão"
     },
     "oceania_all": {
       "name": "Oceania: todos os países e territórios",
