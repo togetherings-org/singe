@@ -44,7 +44,7 @@ hand. What each picture shows is in `SETS` and `WORLD` at the top of the script.
 
 Add its package to `edugame.json`, then run `node tools/pictures.js`. For a set that isn't in `SETS`, the script:
 
-- shows the part of the map its places are in;
+- shows the part of the map that the set's final review opens on (`view` in the map's settings, or the box round its places);
 - colours up to five medium-sized places, apart from each other, and not behind the name or the monkey;
 - adds the picture's names to the package in `edugame.json` (`"icon_wide"`, and `pics/<set>.svg` in `"files"`).
 

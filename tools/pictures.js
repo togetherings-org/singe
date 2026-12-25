@@ -252,7 +252,7 @@ function mapOf(id) {
 }
 
 // ---------- a set with no entry in SETS ----------
-// What someone would choose by hand: the part of the map its places are in, and a few medium-sized places to colour,
+// What someone would choose by hand: the view of its final review, and a few medium-sized places to colour,
 // apart from each other, and not behind the name or the monkey.
 const NAME_AT = [13, 100, 135, 170], MONKEY_AT = [252, 110, 307, 166], ON_PAPER = [10, 15, 310, 162];
 const areaOf = ring => Math.abs(ring.reduce((sum, p, i) => {
@@ -265,34 +265,24 @@ function choose(id) {
     throw new Error(id + ": its map isn't one of places with borders, so say what its picture shows in SETS (tools/pictures.js).");
   const set = { map };
   if (map === "world" && file === "world") set.view = SETS.world.view;
-  else if (map !== file) { set.places = file; set.box = boxAround(set); }
-  else if ((shapes[map].projection || {}).type === "miller") set.box = boxAround(set);
+  else {
+    if (map !== file) set.places = file;
+    if ((shapes[map].projection || {}).type === "miller") Object.assign(set, reviewView(set, maps));
+  }
   set.colours = chooseColours(set);
   return set;
 }
 
-// The box round the biggest piece of each place, so France's islands far away don't count. One place that would make it
-// much wider (Russia, on a map of Europe) goes off the edge, and so does the far north, which this projection stretches. A map that goes round the world is cut where
-// it's emptiest, so the Pacific stays in one piece.
-function boxAround(set) {
-  const { inGame, nameOf } = placesOf(set), shape = shapes[set.map], round = shape.wrap ? shape.size[0] : 0, biggest = new Map();
-  for (const r of shape.regions) if (inGame.has(nameOf(r))) for (const ring of rings(r.d)) {
-    const size = areaOf(ring), was = biggest.get(nameOf(r));
-    if (!was || size > was.size) biggest.set(nameOf(r), { size, box: around(ring) });
-  }
-  let boxes = [...biggest.values()].map(b => b.box).sort((a, b) => a[0] - b[0]);
-  if (round) {
-    let start = 0, widest = boxes[0][0] + round - Math.max(...boxes.map(b => b[2])), reach = boxes[0][2];
-    boxes.forEach((b, i) => { if (i && b[0] - reach > widest) { widest = b[0] - reach; start = i; } reach = Math.max(reach, b[2]); });
-    boxes = boxes.map((b, i) => i < start ? [b[0] + round, b[1], b[2] + round, b[3]] : b);
-  }
-  const all = list => around(list.flatMap(b => [[b[0], b[1]], [b[2], b[3]]]));
-  const wide = boxes.reduce((a, b) => b[2] - b[0] > a[2] - a[0] ? b : a), others = boxes.filter(b => b !== wide);
-  const rest = others.length > 2 ? all(others) : null;
-  let box = all(boxes);
-  if (rest && box[2] - box[0] > 1.75 * (rest[2] - rest[0])) box = rest;
-  box[1] = Math.max(box[1], onMap(set.map, 0, 70)[1]);
-  return withRoom(box);
+// The part of the map the set's final review opens on, as the game does it (fitWindow in js/game.js): its "view", or the
+// box round its places with "view_pad" round it.
+function reviewView(set, maps) {
+  const own = settings[set.places || set.map], variants = own.variants || {}, ids = maps.map(m => m.id || m);
+  const last = variants[ids.find(v => (variants[v] || {}).group === "review")] || {};
+  if (last.view || own.view) return { view: last.view || own.view };
+  const { inGame, nameOf } = placesOf(set), names = last.in_game ? new Set(last.in_game) : inGame;
+  const box = around(shapes[set.map].regions.filter(r => names.has(r.name) || names.has(nameOf(r))).flatMap(r => rings(r.d)).flat());
+  const pad = Math.max(box[2] - box[0], box[3] - box[1]) * (own.view_pad === undefined ? 0.05 : own.view_pad);
+  return { box: [box[0] - pad, box[1] - pad, box[2] + pad, box[3] + pad] };
 }
 
 function chooseColours(set) {
