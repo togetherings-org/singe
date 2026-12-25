@@ -445,7 +445,8 @@
   //   p: { board id: rounds played below the goal before the board had a result }   (so "times played" counts them)
   //   m: { map id: { last: id of the model last played, done: [ids of models whose round reached the goal] } }
   //      (the globe maps' models: js/globe.js, maps/continents/settings.js)
-  var extra = { p: {}, m: {} };
+  //   f: { set id: 1 } once a set with a final review was reported finished (on the website, the sets share one save)
+  var extra = { p: {}, m: {}, f: {} };
 
   // The board of one map in one mode (the map's id is unique: the two World variants are "world" and "world_all").
   function saveId(map, mode) { return mode === 'regions' ? map.id : map.id + '_' + mode; }
@@ -481,13 +482,24 @@
     return need.length > 0 && need.every(function (x) { return gameDone(x.map, x.mode); });
   }
 
+  // Tell the learning system once that a set with required games is finished: after the round that did it, or when the
+  // game opens with results that already reach it.
+  function reportFinished() {
+    var set = (EG.config.package && EG.config.package.id) || 'all';
+    if (extra.f[set] || !setFinished()) return;
+    extra.f[set] = 1;
+    saveExtra();
+    EG.complete();
+  }
+
   // Read what the helper has: every board's kept result. (done: called with nothing, once everything is read)
   function loadScores(done) {
     EG.ready().then(function (info) {
       helperInfo = info || {};
       scores = {};
       var sv = helperInfo.save;
-      extra = { p: (sv && typeof sv.p === 'object' && sv.p) || {}, m: (sv && typeof sv.m === 'object' && sv.m) || {} };
+      extra = { p: (sv && typeof sv.p === 'object' && sv.p) || {}, m: (sv && typeof sv.m === 'object' && sv.m) || {},
+                f: (sv && typeof sv.f === 'object' && sv.f) || {} };
       var res = helperInfo.results || {};
       Object.keys(res).forEach(function (id) {
         var r = res[id];
@@ -508,7 +520,7 @@
       if (k && typeof k.acc === 'number') scores[id] = [k.acc, k.time || 0, k.plays || 0];
       // The set is finished: learning systems get "passed", and the website ticks this set of maps on the kit's menu
       // page (menu.html), which shows a set as done once its page called complete().
-      if (some ? setFinished() : r.passed) EG.complete();
+      if (some) reportFinished(); else if (r.passed) EG.complete();
       return { kept: scores[id] || null, counted: !!r.passed, newBest: !!r.newBest };
     }, function (err) {
       console.warn('Singe Maps: the result could not be saved: ' + (err && err.message));
@@ -516,7 +528,7 @@
     });
   }
   function saveExtra() {
-    EG.save({ p: extra.p, m: extra.m }).catch(function (err) { console.warn('Singe Maps: could not save: ' + (err && err.message)); });
+    EG.save({ p: extra.p, m: extra.m, f: extra.f }).catch(function (err) { console.warn('Singe Maps: could not save: ' + (err && err.message)); });
   }
   // How many times a board was played (every finished round, whatever its accuracy).
   function playsOf(id) { return (scores[id] ? scores[id][2] : 0) + (extra.p[id] || 0); }
@@ -2891,6 +2903,7 @@
     ensureMapText(function () {
       buildMenu();
       document.body.classList.remove('loading');
+      reportFinished();
     });
   }
   loadScores(start);

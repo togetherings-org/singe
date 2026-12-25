@@ -260,6 +260,15 @@ def check_groups(browser, errors, shots):
         assert page.locator(".nextTag").count() == 0
         if shots:
             page.screenshot(path=os.path.join(shots, "africa-groups-done.png"), full_page=True)
+        page.reload()                                                        # sent once: not again each time it opens
+        page.locator(".finish.ok").wait_for()
+        done = "((JSON.parse(localStorage['edugame:org.togetherings.singe'])._save || {}).f || {}).africa"
+        assert page.evaluate(done) == 1
+        # results that already reach it, never reported: reported when the game opens
+        page.evaluate("localStorage.setItem('edugame:org.togetherings.singe', JSON.stringify({ _v: 1, africa: [85, 300, 1] }))")
+        page.reload()
+        page.locator(".finish.ok").wait_for()
+        page.wait_for_function(done + " === 1")
         context.close()
 
         # a save made by 0.7.0: West Africa's goal reached, East Africa played below it, a Capitals result

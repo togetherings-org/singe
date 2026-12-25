@@ -102,7 +102,7 @@ shows it as done, and the website ticks it on its menu. What finishes a set is i
   its accuracy reaches that game's goal; a goal of 0 means every round counts.
 
 `requiredGames` and `setFinished` in js/game.js decide it, for the menu's words as well as for the learning system, so the
-two always agree. A round that is kept but doesn't finish the set is sent with `EduGame.finish(..., {complete: false})`,
+two always agree. It's also checked when the game opens, and sent once for each set (Singe Maps' own save, `f`). A round that is kept but doesn't finish the set is sent with `EduGame.finish(..., {complete: false})`,
 which needs Edugame Kit 0.9.1: an older kit would tell Kolibri that the set is done. A set finished before 0.7.1 by
 another round stays finished in Kolibri and on the website; its menu shows what the final review still asks for.
 
