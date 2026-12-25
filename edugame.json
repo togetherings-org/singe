@@ -245,7 +245,8 @@
   ],
   "license": "MIT",
   "package_files": [
-    "maps/*"
+    "maps/*",
+    "pics/*"
   ],
   "packages": [
     {
@@ -254,6 +255,7 @@
       "title": "package.europe",
       "description": "package.europe_about",
       "files": [
+        "pics/europe.svg",
         "maps/europe/*",
         "maps/places/*",
         "maps/world/shapes.js",
@@ -393,6 +395,7 @@
       "title": "package.asia",
       "description": "package.asia_about",
       "files": [
+        "pics/asia.svg",
         "maps/asia/*",
         "maps/places/*",
         "maps/world/shapes.js",
@@ -516,6 +519,7 @@
       "title": "package.africa",
       "description": "package.africa_about",
       "files": [
+        "pics/africa.svg",
         "maps/africa/*",
         "maps/places/*",
         "maps/world/shapes.js",
@@ -642,6 +646,7 @@
       "title": "package.oceania",
       "description": "package.oceania_about",
       "files": [
+        "pics/oceania.svg",
         "maps/oceania/*",
         "maps/places/*",
         "maps/world/shapes.js",
@@ -723,6 +728,7 @@
       "title": "package.north_america",
       "description": "package.north_america_about",
       "files": [
+        "pics/north-america.svg",
         "maps/north_america/*",
         "maps/places/*",
         "maps/world/shapes.js",
@@ -824,6 +830,7 @@
       "title": "package.south_america",
       "description": "package.south_america_about",
       "files": [
+        "pics/south-america.svg",
         "maps/south_america/*",
         "maps/places/*",
         "maps/world/shapes.js",
@@ -894,6 +901,7 @@
       "title": "package.world",
       "description": "package.world_about",
       "files": [
+        "pics/world.svg",
         "maps/places/*",
         "maps/world/*",
         "maps/us/flags/alaska.svg",
@@ -931,6 +939,7 @@
       "title": "package.physical_world",
       "description": "package.physical_world_about",
       "files": [
+        "pics/physical-world.svg",
         "maps/continents/*",
         "maps/plates/*",
         "maps/oceans/*",
@@ -965,6 +974,7 @@
       "title": "package.sierra_leone",
       "description": "package.sierra_leone_about",
       "files": [
+        "pics/sierra-leone.svg",
         "maps/sierra_leone/*",
         "maps/sierra_leone_coast/*",
         "maps/sierra_leone_land/*"
@@ -990,6 +1000,7 @@
       "title": "package.us",
       "description": "package.us_about",
       "files": [
+        "pics/us.svg",
         "maps/us/*",
         "maps/world/flags/as.svg",
         "maps/world/flags/gu.svg",
@@ -1016,6 +1027,7 @@
       "title": "package.british_isles",
       "description": "package.british_isles_about",
       "files": [
+        "pics/british-isles.svg",
         "maps/british_isles/*",
         "maps/world/flags/gb-con.svg",
         "maps/world/flags/gb-els.svg",
@@ -1051,6 +1063,7 @@
       "title": "package.france",
       "description": "package.france_about",
       "files": [
+        "pics/france.svg",
         "maps/france/*"
       ],
       "config": {
@@ -1072,6 +1085,7 @@
       "title": "package.east_asia",
       "description": "package.east_asia_about",
       "files": [
+        "pics/east-asia.svg",
         "maps/east_asia/*",
         "fonts/*",
         "maps/world/flags/jp.svg",
@@ -1112,6 +1126,7 @@
       "title": "package.guianas",
       "description": "package.guianas_about",
       "files": [
+        "pics/guianas.svg",
         "maps/guianas/*",
         "maps/world/flags/gy.svg",
         "maps/world/flags/sr.svg",

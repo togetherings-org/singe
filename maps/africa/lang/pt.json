@@ -2,10 +2,13 @@
   "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
   "name": "África",
   "blurb": "Encontra os países de África",
+  "part_groups": {
+    "Autonomous Cities": "cidades autónomas"
+  },
   "variants": {
     "africa_north": {
       "name": "Norte de África",
-      "blurb": "Encontra os 6 países do Norte de África e 4 lugares que pertencem a Espanha e a Portugal"
+      "blurb": "Encontra os 6 países do Norte de África e partes de Espanha e de Portugal"
     },
     "africa_west": {
       "name": "África Ocidental",
@@ -17,7 +20,7 @@
     },
     "africa_east": {
       "name": "África Oriental",
-      "blurb": "Encontra os 14 países da África Oriental e 2 lugares que pertencem a França"
+      "blurb": "Encontra os 14 países da África Oriental e partes de França"
     },
     "africa_southern": {
       "name": "África Austral",
@@ -25,7 +28,7 @@
     },
     "africa": {
       "name": "África: países da ONU",
-      "blurb": "Encontra os 54 países de África e 6 lugares que pertencem a Espanha, Portugal e França"
+      "blurb": "Encontra os 54 países de África e partes de Espanha, de Portugal e de França"
     },
     "africa_all": {
       "name": "África: todos os países e territórios",

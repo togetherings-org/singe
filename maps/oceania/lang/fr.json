@@ -9,16 +9,16 @@
     },
     "oceania_micronesia": {
       "name": "Micronésie",
-      "blurb": "Trouvez les 5 pays de Micronésie, et 1 lieu qui appartient au Japon"
+      "blurb": "Trouvez les 5 pays de Micronésie, et des parties du Japon"
     },
     "oceania_polynesia": {
       "name": "Polynésie",
-      "blurb": "Trouvez les 4 pays de Polynésie, et 2 lieux qui appartiennent aux États-Unis et au Chili",
+      "blurb": "Trouvez les 4 pays de Polynésie, et des parties des États-Unis et du Chili",
       "credit": "Limites et capitales : Natural Earth (domaine public, naturalearthdata.com), comme sur la carte du monde. Les frontières suivent les lignes de fait de Natural Earth. Les petits pays et les îles sont marqués par des cercles, et un contour en pointillés entoure chaque groupe d'îles : un clic n'importe où à l'intérieur compte. La carte passe le 180e méridien ; l'île de Pâques/Rapa Nui est montrée dans un cadre au bord est."
     },
     "oceania": {
       "name": "Océanie : pays de l'ONU",
-      "blurb": "Trouvez les 16 pays d'Océanie (avec l'Indonésie et le Timor oriental), et 3 lieux qui appartiennent aux États-Unis, au Chili et au Japon",
+      "blurb": "Trouvez les 16 pays d'Océanie (avec l'Indonésie et le Timor oriental), et des parties des États-Unis, du Chili et du Japon",
       "credit": "Limites et capitales : Natural Earth (domaine public, naturalearthdata.com), comme sur la carte du monde. Les frontières suivent les lignes de fait de Natural Earth. Les petits pays et les îles sont marqués par des cercles, et un contour en pointillés entoure chaque groupe d'îles : un clic n'importe où à l'intérieur compte. La carte passe le 180e méridien ; l'île de Pâques/Rapa Nui est montrée dans un cadre au bord est."
     },
     "oceania_all": {

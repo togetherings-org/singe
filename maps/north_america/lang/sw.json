@@ -2,6 +2,9 @@
   "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
   "name": "Amerika Kaskazini",
   "blurb": "Tafuta nchi za Amerika Kaskazini",
+  "part_groups": {
+    "Caribbean Netherlands": "Uholanzi ya Karibi"
+  },
   "variants": {
     "north_america_north": {
       "name": "Amerika Kaskazini",
@@ -9,7 +12,7 @@
     },
     "north_america_central": {
       "name": "Amerika ya Kati",
-      "blurb": "Tafuta nchi 7 za Amerika ya Kati, na mahali 1 panapomilikiwa na Kolombia"
+      "blurb": "Tafuta nchi 7 za Amerika ya Kati, na sehemu za Kolombia"
     },
     "north_america_greater_antilles": {
       "name": "Karibi: Antili Kubwa na Funguvisiwa la Lucaya",
@@ -17,11 +20,11 @@
     },
     "north_america_lesser_antilles": {
       "name": "Karibi: Antili Ndogo",
-      "blurb": "Tafuta nchi 8 za Antili Ndogo, na mahali 5 panapomilikiwa na Ufaransa na Uholanzi"
+      "blurb": "Tafuta nchi 8 za Antili Ndogo, na sehemu za Ufaransa na Uholanzi"
     },
     "north_america": {
       "name": "Amerika Kaskazini: nchi za UN",
-      "blurb": "Tafuta nchi 23 za Amerika Kaskazini, na mahali 6 panapomilikiwa na Ufaransa, Uholanzi, na Kolombia"
+      "blurb": "Tafuta nchi 23 za Amerika Kaskazini, na sehemu za Ufaransa, Uholanzi, na Kolombia"
     },
     "north_america_all": {
       "name": "Amerika Kaskazini: nchi na maeneo yote",

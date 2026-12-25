@@ -63,15 +63,15 @@ TITLES = {"europe": ("European countries", "Pays d'Europe"), "asia": ("Asian cou
 EUROPE_MAPS = [(8, [-25, 53.5, 32.5, 71.5], ["svalbard"]), (6, [-11, 41.2, 10, 61], []), (8, None, []),
                (11, [-20.5, 34, 45, 47.5], ["azores"]), (8, None, []), (9, [19, 38, 59, 70.5], []),
                (50, [-24.8, 34, 59, 71.5], ["svalbard", "azores"]), (75, [-24.8, 34, 59, 71.5], ["svalbard", "azores"])]
-# The Africa maps (windows on the World map): how many places each asks about (with the Canary Islands, Madeira,
-# Ceuta, Melilla, Réunion and Mayotte on the UN maps, named with their country).
-AFRICA_TOTALS = [10, 15, 9, 16, 10, 60, 66]
+# The Africa maps (windows on the World map): how many places each asks about (on the UN maps, a country's parts in
+# Africa are one place, named with the country: "Spain (Canary Islands and Autonomous Cities)").
+AFRICA_TOTALS = [8, 15, 9, 15, 10, 57, 66]
 # The North America and South America maps: how many places each asks about, the box set by hand, the cut-out boxes,
 # and places of other countries asked about on the UN maps (named with their country).
 NA_MAPS = [(3, [-158, 14, -50, 70], [], []), (8, [-93.5, 6.5, -77, 18.6], [], ["San Andrés and Providencia"]),
            (5, [-85.5, 17, -65.1, 27.5], [], []),
-           (13, [-70.5, 9.8, -59.2, 18.9], [], ["Guadeloupe", "Martinique", "Saba", "Sint Eustatius", "Bonaire"]),
-           (29, [-158, 6, -10, 70], ["lesser_antilles"], ["Guadeloupe", "San Andrés and Providencia"]),
+           (10, [-70.5, 9.8, -59.2, 18.9], [], ["Guadeloupe", "Martinique", "Saba", "Sint Eustatius", "Bonaire"]),
+           (26, [-158, 6, -10, 70], ["lesser_antilles"], ["Guadeloupe", "San Andrés and Providencia"]),
            (48, [-158, 6, -10, 70], ["lesser_antilles"], [])]
 # The Oceania maps cross 180 deg (east of it written as 180 + degrees): places asked about, the box, the cut-out boxes,
 # and places of other countries asked about on the UN maps.
@@ -104,7 +104,7 @@ def open_game(game, card, mode):
     it has been played once; Learn's Play button then starts it."""
     learn = mode == "practice" and not card.locator('.modeBtn[data-mode="practice"]').count()
     card.locator('.modeBtn[data-mode="%s"]' % ("regions" if learn else mode)).first.click()
-    game.locator("#prompt:not(:empty)").wait_for()
+    game.locator("#prompt:not(:empty)").wait_for(state="attached")                 # (a small screen has Learn's line on the map)
     if not learn and mode != "practice" and game.locator("#playBtn").is_visible():
         game.locator("#playBtn").click()
 
@@ -167,6 +167,24 @@ def check(browser, package, shots):
         server.shutdown()
 
 
+# What of these overlaps on the screen: the flags on Learn's Flags page, or the circles (each shown once a map: the copies
+# of a map that goes round the world are left out). Boxes under a World map cover what's beneath them. Returns the pairs.
+OVERLAPS = """selector => {
+  const all = [...document.querySelectorAll('#mapBox svg')].map(s => [...s.querySelectorAll(selector)].filter(e => !e.closest('[aria-hidden]') &&
+    getComputedStyle(e).display !== 'none' && e.getClientRects().length));
+  const out = [];
+  all.forEach(list => {
+    const seen = list.map(e => ({ name: (e.closest('[data-n], [data-c], [data-i]') || e).outerHTML.slice(0, 90), round: e.tagName === 'circle', r: e.getBoundingClientRect() }));
+    seen.forEach((a, i) => seen.slice(i + 1).forEach(b => {
+      const dx = Math.abs((a.r.left + a.r.right) - (b.r.left + b.r.right)) / 2, dy = Math.abs((a.r.top + a.r.bottom) - (b.r.top + b.r.bottom)) / 2;
+      const w = (a.r.width + b.r.width) / 2, h = (a.r.height + b.r.height) / 2;
+      if (a.round ? Math.hypot(dx, dy) < w - 2.5 : dx < w - 1 && dy < h - 1) out.push([a.name, b.name, dx, dy, w, h]);
+    }));
+  });
+  return out;
+}"""
+
+
 def check_learn_pages(game, package):
     """Learn has a page for each game (Countries, Capitals, Flags), and a place's box says the same on all of them."""
     review = game.locator('.mapCard:has(.modeBtn[data-map="%s"])' % package.replace("-", "_"))
@@ -182,7 +200,13 @@ def check_learn_pages(game, package):
         assert (game.locator("#mapBox .lflag").count() > 0) == (mode == "flags"), mode
         if mode == "flags":
             game.locator("#mapBox .lflag image[href]").first.wait_for(state="attached")
-            assert game.locator("#mapBox .lflag").evaluate_all("e => e.some(x => x.style.display !== 'none')")
+            flags = game.locator("#mapBox .lflag").evaluate_all("e => e.map(x => x.getBoundingClientRect().width)")
+            assert all(w > 10 for w in flags), (package, sorted(flags)[:3])             # every flag shows...
+            overlaps = game.locator("body").evaluate("(b, s) => (%s)(s)" % OVERLAPS, "#mapBox .lflag > image")
+            assert not overlaps, (package, len(overlaps), overlaps[:3])                 # ...and none is on another
+        if mode == "capitals":
+            overlaps = game.locator("body").evaluate("(b, s) => (%s)(s)" % OVERLAPS, "#mapBox .cap > .ring")
+            assert not overlaps, (package, len(overlaps), overlaps[:3])
         game.locator('#mapBox .region[data-name="%s"]:not(.inactive)' % name).first.dispatch_event("click")
         game.locator("#infoBack:not(.hidden)").wait_for()
         boxes.append([game.locator("#infoTitle").inner_text(), game.locator("#infoSub").inner_text(),
@@ -192,6 +216,17 @@ def check_learn_pages(game, package):
     assert boxes[0] == boxes[1] == boxes[2], boxes
     game.locator("#backBtn").click()
     game.locator("#menu .mapCard").first.wait_for()
+
+
+# Plays a round with wrong answers first, until the hint shows, then the hinted place.
+PLAY_BADLY = """async () => {
+  const game = document.getElementById('game'), click = e => e.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+  for (let n = 0; n < 2000 && !game.classList.contains('hidden'); n++) {
+    const hint = game.querySelector('.region.hint[data-i]'), open = [...game.querySelectorAll('.tile > .region[data-i]:not(.inactive):not(.done)')];
+    click(hint || open[n % open.length]);
+    await new Promise(r => setTimeout(r, 0));
+  }
+}"""
 
 
 def check_groups(browser, errors, shots):
@@ -216,6 +251,13 @@ def check_groups(browser, errors, shots):
         learn = lambda map, mode: page.locator('.boxLearn[data-map="%s"][data-mode="learn-%s"]' % (map, mode))
         assert page.locator(".nextTag").count() == 1 and "Next" in btn("africa_north", "regions").inner_text()
 
+        # the circles' numbers are keys: 2 opens the second map
+        assert [t.strip() for t in page.locator(".modeBtn .mapNo").all_inner_texts()] == [str(n) for n in range(1, 8)]
+        page.keyboard.press("2")
+        page.locator("#row1.learning").wait_for()
+        assert page.locator("#mapBox .region[data-name='Ghana']:not(.inactive)").count() == 1, "2 opened another map"
+        page.locator("#backBtn").click()
+
         # a poor Capitals round: played, so Capitals opens the game from now on, and Countries still opens Learn
         btn("africa_west", "capitals").click()
         assert page.locator('#views .cur').get_attribute("data-learn") == "capitals"
@@ -223,7 +265,7 @@ def check_groups(browser, errors, shots):
         assert page.locator('#views .cur').get_attribute("data-learn") == "flags"
         page.keyboard.press("2")
         page.keyboard.press("p")
-        page.locator("#game:not(.practice)").wait_for()
+        page.locator("#row1:not(.learning)").wait_for()
         assert page.locator("#views").is_hidden()
         assert page.evaluate(PLAY_ROUND) > 0
         page.locator("#results:not(.hidden)").wait_for()
@@ -231,21 +273,33 @@ def check_groups(browser, errors, shots):
         assert page.evaluate("document.activeElement.getAttribute('data-map') + ':' + document.activeElement.getAttribute('data-mode')") == "africa_west:capitals"
         assert "Best:" in btn("africa_west", "capitals").inner_text()
         btn("africa_west", "capitals").click()
-        assert page.locator("#game.practice").count() == 0
+        assert page.locator("#row1.learning").count() == 0
         page.locator("#backBtn").click()
         learn("africa_west", "capitals").click()                             # the small Learn button
-        assert page.locator("#game.practice").count() == 1 and page.locator('#views .cur').get_attribute("data-learn") == "capitals"
+        assert page.locator("#row1.learning").count() == 1 and page.locator('#views .cur').get_attribute("data-learn") == "capitals"
         page.keyboard.press("Escape")
         assert learn("africa_west", "regions").count() == 0
         assert page.evaluate("window.finished") == 0, "an optional game finished the set"
+
+        # a round below the goal: the confused monkey, and no badge
+        btn("africa_southern", "regions").click()
+        page.locator("#playBtn").click()
+        page.evaluate(PLAY_BADLY)
+        page.locator("#results:not(.hidden)").wait_for()
+        assert page.locator("#resMonkey").get_attribute("data-face") == "confused" and page.locator("#resBadge").is_hidden()
+        page.locator("#menuBtn").click()
+        assert btn("africa_southern", "regions").locator(".badge").count() == 0
 
         # a practice map, with every answer right: its goal is reached; the set isn't finished
         btn("africa_central", "regions").click()
         page.locator("#playBtn").click()
         page.evaluate(PLAY_RIGHT)
         page.locator("#results:not(.hidden)").wait_for()
+        assert page.locator("#resMonkey").get_attribute("data-face") == "excited" and page.locator("#resBadge").is_visible()
         page.locator("#menuBtn").click()
-        assert "met" in btn("africa_central", "regions").get_attribute("class")
+        assert page.locator('.gameBox.met .modeBtn[data-map="africa_central"]').count() == 1
+        assert btn("africa_central", "regions").locator(".badge").count() == 1      # the badge, in the number's place
+        assert btn("africa_central", "regions").locator(".mapNo").count() == 0
         assert page.locator(".groupDone").inner_text() == "1 of 5 done"
         assert page.evaluate("window.finished") == 0, "a practice map finished the set"
 
@@ -363,15 +417,16 @@ def view_of(game):
 
 def check_americas(game, maps):
     """Each North or South America map asks about the right number of places and shows its box and cut-out boxes;
-    on the UN maps a part of a country that is not on the map is asked about, named with its country ("Guadeloupe
-    (France)"). The North America "all" map has the two halves of Saint Martin and Saba and Sint Eustatius apart, and
+    on the UN maps the parts of a country that is not on the map are asked about as one place, named with the country
+    ("France (Guadeloupe and Martinique)"). The North America "all" map has the two halves of Saint Martin and Saba and Sint Eustatius apart, and
     the South America "all" map has Tierra del Fuego as one place, made of Argentina's and Chile's parts."""
     for i, (total, view, cuts, stand_ins) in enumerate(maps):
         open_game(game, game.locator("#menu .mapCard").nth(i), "practice")       # Practice: every name shows
         game.locator("#mapBox svg").first.wait_for()
         box = view_of(game)
         assert abs(box[0] - (view[0] + 180) * 20.0) < 1 and abs(box[2] - (view[2] - view[0]) * 20.0) < 1, (i, box)
-        assert game.locator("#totReg").text_content() == str(total), (i, game.locator("#totReg").text_content())
+        asked = game.locator("#mapBox .region:not(.inactive), #mapBox .mk").evaluate_all("e => new Set(e.map(x => x.dataset.i)).size")
+        assert asked == total, (i, asked)
         assert game.locator("#mapBox .tile:not([transform]) .cutout").count() == len(cuts), i   # (not the copy past 180 deg)
         for name in stand_ins:
             el = game.locator('#mapBox .tile > .region[data-name="%s"]' % name)
@@ -507,7 +562,13 @@ def check_africa(game):
             assert somaliland.count() == 1 and "inactive" not in somaliland.get_attribute("class")
         else:
             assert somaliland.count() == 0                                # merged into Somalia
-        if i in (0, 5):                                                   # Spain's islands, named with their country
+        if i in (0, 5):                                                   # Spain's islands: one place, named with the country
+            asked = set()
+            for _ in range(total):
+                asked.add(game.locator("#prompt").inner_text().strip())
+                game.locator("#skipNext").click()
+            assert len(asked) == total and [a for a in asked if "Espagne" in a] == ["Espagne (Îles Canaries et villes autonomes)"], asked
+            assert not i or [a for a in asked if "France" in a] == ["France (La Réunion et Mayotte)"], asked
             canaries = game.locator('#mapBox .region[data-name="Canary Islands"]')
             assert canaries.count() == 1 and "inactive" not in canaries.get_attribute("class"), i
         north = i == 0 and game.locator('.region[data-name="Western Sahara"]').get_attribute("class")

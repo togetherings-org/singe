@@ -34,10 +34,8 @@
   orientation: 'vertical',
   insets: false,
   infinite_scroll: false,
+  sheet: [119, 21.4, 150.2, 46.9],   // [west, south, east, north]: what the shapes were cut to (AREA in tools/east_asia.py): there is no map past it
   view: [119.4, 21.6, 149.6, 46.4],
-  page_width: 1600,
-  fit_all_min_height: 600,
-  circle_ratio: 0.008,
   marker_px: 16,
   zoom_levels: 4,
   skip: true,

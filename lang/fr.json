@@ -43,8 +43,7 @@
   "game.time": "Temps",
   "game.found": "Trouvés",
   "label.capital": "Capitale : {name}",
-  "label.shared": "{capital} et {region}",
-  "label.stand_in": "{place} ({country})",
+  "label.country_parts": "{country} ({parts})",
   "zoom.in": "Zoom avant",
   "zoom.out": "Zoom arrière",
   "zoom.full": "Tout",
@@ -61,6 +60,7 @@
     "other": "Pas tout à fait. Encore {n} essais."
   },
   "feedback.hint": "Celle-ci est en surbrillance : cliquez dessus.",
+  "feedback.right": "Bravo !",
   "feedback.not_main": "C'est une partie de {name}, mais pas sa zone principale. Cliquez sur la zone principale de {name}.",
   "feedback.claimed_one": "{place} : territoire revendiqué par le pays suivant : {a}. Ce n'est pas compté comme une erreur.",
   "feedback.claimed_two": "{place} : territoire revendiqué par deux pays, {a} et {b}. Ce n'est pas compté comme une erreur.",
@@ -316,6 +316,8 @@
   "keys.on_map": "Sur une carte",
   "keys.t_tab_menu": "Aller d'un bouton à l'autre",
   "keys.t_choose_menu": "Ouvrir le bouton en surbrillance",
+  "keys.k_number": "1–9",
+  "keys.t_number": "Ouvrir la carte qui porte ce numéro",
   "keys.k_tab_menu": "Tab ou flèches",
   "keys.k_ends": "Début, Fin",
   "keys.t_ends": "Le premier ou le dernier bouton",
@@ -362,7 +364,7 @@
   "credits": [
     "Cartes : Natural Earth (domaine public), geoBoundaries, OCHA et le gouvernement de la Sierra Leone, les limites de l'Organisation hydrographique internationale (numérisées par Rainer Sieger), HydroSHEDS, Copernicus, RESOLVE Ecoregions, le National Snow and Ice Data Center et le modèle de plaques de Peter Bird.",
     "Drapeaux : Flagpedia et Wikimedia Commons.",
-    "Polices pour le japonais, le coréen et le chinois : Noto Sans CJK. Le globe : d3-geo.",
+    "Polices : Lilita One pour les titres, et Noto Sans CJK pour le japonais, le coréen et le chinois. Le globe : d3-geo.",
     "Chaque source, avec sa licence, est dans CREDITS.md, dans le code de Cartes Singe."
   ],
   "menu.finish_title": "Pour terminer cette série",
@@ -377,6 +379,7 @@
   "menu.group_extra_about": "À explorer après la révision finale.",
   "menu.needed": "Nécessaire pour terminer",
   "menu.optional": "Facultatif",
+  "menu.sources": "D’où viennent ces cartes",
   "keys.k_views": "1, 2, 3",
   "keys.t_views": "Dans Apprendre : afficher une autre de ses pages",
   "keys.k_play": "P ou J",

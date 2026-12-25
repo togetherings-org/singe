@@ -48,13 +48,6 @@ OVERRIDE = {                               # capitals chosen by hand where the "
 
 
 NO_CAPITAL = {'VAT'}                        # Vatican City is a region only: no capital circle in the Capitals mode
-NUDGE = {                                   # capitals that are too close to a neighbour for their circles to show
-    'COG': (-4.014, 15.115),                #   Brazzaville and Kinshasa are 4 km apart: each moved 0.3 degrees
-    'COD': (-4.571, 15.490),
-    'CYP': (34.970, 33.370),                #   Nicosia and North Nicosia are 2 km apart: moved to 0.4 degrees apart
-    'CYN': (35.300, 33.550),                #   away from the other (along the river), so zoomed-in circles are full size
-}
-NUDGE.update({'QAT': (24.387, 52.433), 'BHR': (27.136, 49.983), 'WSM': (-13.336, -173.069)})   # Doha, Manama, Apia: moved about 1.3 degrees
 # Places that are not countries but get a capital because the game combines them in pairs (see COMBINE in world.py):
 # region name -> (capital, lat, lon). They only exist in the 'all' scope.
 CAPITAL_EXTRA = {
@@ -74,7 +67,6 @@ FLAG_FILE = {'Bonaire': 'bq', 'Christmas Island': 'cx', 'Cocos (Keeling) Islands
              'French Guiana': 'gf', 'Guadeloupe': 'gp', 'Martinique': 'mq', 'Réunion': 're', 'Mayotte': 'yt', 'Saint Helena': 'sh'}
 # places left out of the Flags game: their only flag is their country's (France's, Norway's)
 NO_FLAG = {'Saint Martin', 'Svalbard'}
-WITH_REGION = {'ITA': 'Vatican City'}       # Rome's circle also stands for Vatican City in Practice mode
 
 
 def js(s):
@@ -127,11 +119,7 @@ def main():
         else:
             print('  NO CAPITAL for', r['name'], code)
             continue
-        nudge = None
-        if code in NUDGE:                       # the real position stays in lat / lon; the game shows the circle at "nudge"
-            nudge = NUDGE[code]                 # only while the map is zoomed out (see nudge_zoom_levels)
-            report.append('%-26s %-18s (circle moved while zoomed out, so it is not squashed by its neighbour)' % (r['name'], cap[0]))
-        caps[r['name']] = (cap, WITH_REGION.get(code), nudge)
+        caps[r['name']] = cap
 
     # flags: <iso2>.svg in the flags folder; a few places use another place's file
     flags, missing, used = {}, [], set()
@@ -146,7 +134,7 @@ def main():
                 used.add(iso)
             elif r['d'] or r['name'] in caps:
                 missing.append(r)
-    rows = [(r['name'],) + caps.get(r['name'], (None, None, None)) + (flags.get(r['name'], ''),)
+    rows = [(r['name'], caps.get(r['name']), flags.get(r['name'], ''))
             for r in shapes['regions'] if r['name'] in caps or r['name'] in flags]
 
     out = ["""/* ==========================================================================
@@ -163,15 +151,7 @@ def main():
      infinite_scroll   true: dragging the map sideways goes round the world without end. false: the map has edges.
                        (config.js has the default.)
      max_map_height   (optional) the map is never drawn taller than this many pixels. Not set here: the map is as big as
-                       the window allows (see fit_all_min_height)
-     page_width        widest the page may be, in pixels
-     fit_all_min_height  the map is made smaller to fit the WINDOW HEIGHT: the map and the boxes under it together
-                       when the window is at least this tall (px), otherwise just the map (a 768p laptop) and the
-                       page scrolls to the boxes
-     nudge_zoom_levels circles that were moved apart from a close neighbour (nudge: [lat, lon] of a capital, or a region's
-                       circle) sit at the moved place only for this many of the most zoomed-out levels; zoomed in further
-                       they are back at their real places
-     circle_ratio      size of the capital and tiny-country circles (share of the map's width)
+                       the window allows
      marker_px         a country smaller than this many screen pixels gets a circle, so it can be found and clicked
                        (it disappears as you zoom in and the shape gets bigger)
      insets            the fixed boxes under the map, which do not scroll or zoom: title of each box
@@ -183,11 +163,7 @@ def main():
    Combined places: Saint Martin + Sint Maarten and Sint Eustatius + Saba are ONE region and ONE circle on the
    map (they are next to each other), but each keeps its own entry here (capital, info, flag) and its own question
    in every game mode: either can be answered by clicking the shared circle. Their capitals are added by hand.
-   Doha / Manama and Apia are moved so their circles are apart from their neighbours' (the circles of their regions
-   are moved the same way, see NUDGE_MARKER in world.py).
-   Two more exceptions: Brazzaville and Kinshasa (4 km apart) are each moved 0.3 degrees away from the other so that
-   their circles can be full size; and Vatican City has no capital (it is only a region). A capital with
-   with: 'Vatican City' (Rome) is the same circle as that region in Practice mode.
+   Vatican City has no capital (it is only a region).
    ========================================================================== */
 (window.GeoMapSettings = window.GeoMapSettings || []).push({
   id: 'world',
@@ -197,25 +173,18 @@ def main():
   orientation: 'horizontal',
   scope: 'all',
   infinite_scroll: true,
-  page_width: 2000,
-  fit_all_min_height: 800,
-  circle_ratio: 0.0045,
   marker_px: 16,
   zoom_levels: 5,
   insets: { caribbean: { title: 'Caribbean Islands' }, pacific: { title: 'Pacific Islands' } },
   pass_accuracy: { regions: 80, capitals: 0, flags: 0 },
   skip: true,
-  nudge_zoom_levels: 2,
   modes: { practice: true, regions: true, capitals: true, flags: true },
 
   regions: {"""]
-    for i, (name, cap, with_r, nudge, flag) in enumerate(rows):
+    for i, (name, cap, flag) in enumerate(rows):
         if cap:
             cn, lat, lon = cap
-            extra = (", with: %s" % js(with_r)) if with_r else ''
-            if nudge:
-                extra += ", nudge: [%s, %s]" % nudge
-            cline = "      capital: { name: %s, lat: %s, lon: %s, info: ''%s },\n" % (js(cn), lat, lon, extra)
+            cline = "      capital: { name: %s, lat: %s, lon: %s, info: '' },\n" % (js(cn), lat, lon)
         else:
             cline = ''
         out.append("    %s: {\n%s      info: %s,\n      flag: %s\n    }%s" % (

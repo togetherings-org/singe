@@ -4,7 +4,7 @@
   "variants": {
     "south_america_coastal": {
       "name": "Costa do Caribe",
-      "blurb": "Encontre os 5 países da costa do Caribe da América do Sul e 2 lugares que pertencem à França e aos Países Baixos"
+      "blurb": "Encontre os 5 países da costa do Caribe da América do Sul e partes da França e dos Países Baixos"
     },
     "south_america_amazonia": {
       "name": "Amazônia",
@@ -14,7 +14,7 @@
       "blurb": "Encontre os 4 países do Cone Sul"
     },
     "south_america": {
-      "blurb": "Encontre os 13 países da América do Sul e 2 lugares que pertencem à França e aos Países Baixos"
+      "blurb": "Encontre os 13 países da América do Sul e partes da França e dos Países Baixos"
     },
     "south_america_all": {
       "blurb": "Encontre cada país e território da América do Sul"

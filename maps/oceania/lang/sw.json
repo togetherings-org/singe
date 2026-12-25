@@ -9,15 +9,15 @@
     },
     "oceania_micronesia": {
       "name": "Mikronesia",
-      "blurb": "Tafuta nchi 5 za Mikronesia, na mahali 1 panapomilikiwa na Japani"
+      "blurb": "Tafuta nchi 5 za Mikronesia, na sehemu za Japani"
     },
     "oceania_polynesia": {
       "name": "Polinesia",
-      "blurb": "Tafuta nchi 4 za Polinesia, na mahali 2 panapomilikiwa na Marekani na Chile"
+      "blurb": "Tafuta nchi 4 za Polinesia, na sehemu za Marekani na Chile"
     },
     "oceania": {
       "name": "Oceania: nchi za UN",
-      "blurb": "Tafuta nchi 16 za Oceania (pamoja na Indonesia na Timor ya Mashariki), na mahali 3 panapomilikiwa na Marekani, Chile, na Japani"
+      "blurb": "Tafuta nchi 16 za Oceania (pamoja na Indonesia na Timor ya Mashariki), na sehemu za Marekani, Chile, na Japani"
     },
     "oceania_all": {
       "name": "Oceania: nchi na maeneo yote",

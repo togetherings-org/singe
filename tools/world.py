@@ -175,18 +175,6 @@ ISO2_FIX = {'FRA': 'FR', 'NOR': 'NO', 'SXM': 'SX', 'SHN': 'SH', 'KOS': 'XK', 'TW
 # JOINED: regions made of pieces that were cut and glued back together: the cut edges are not drawn
 JOINED = {'Western Sahara', 'Morocco', 'Bosnia and Herzegovina', 'Kashmir (India)'}
 
-# NUDGE_MARKER: circles of neighbours that are too close together are moved apart: name -> (degrees east, degrees north)
-NUDGE_MARKER = {
-    'Hong Kong': (1.5, -0.2), 'Macau': (-1.5, 0.3),
-    'Qatar': (0.9, -0.9), 'Bahrain': (-0.6, 0.9),
-    'Samoa': (-1.3, 0.5), 'American Samoa': (1.0, -0.6),
-    # the islands round Saint Martin (its two halves, Anguilla, Saint Barthélemy, Saba) are spread out like a fan;
-    # Sint Eustatius and Saint Kitts and Nevis stay
-    'Saint Martin': (-0.45, 0.1), 'Sint Maarten': (0.4, 0.05), 'Anguilla': (0.0, 0.35),
-    'Saint Barthélemy': (0.3, -0.25), 'Saba': (-0.45, 0.05),
-    'Golan Heights': (0.55, -0.15),                      # (between Lebanon and Israel: moved east, into Syria)
-}
-
 # The Fuegian archipelago: every island south of the Strait of Magellan (Tierra del Fuego), down to Cape Horn, without the
 # Diego Ramírez Islands. The line follows the middle of the strait (lon, lat).
 FUEGO = [(-68.3, -52.35), (-69.4, -52.5), (-70.1, -52.95), (-70.6, -53.25), (-71.0, -53.6), (-71.3, -53.95), (-72.0, -53.7),
@@ -952,11 +940,8 @@ def main():
         bx = bbox(best[0])
         cx, cy = ring_centroid(best[0])
         size = max((bx[2] - bx[0]) * K, (bx[3] - bx[1]) * K * 1.0)
-        nlon, nlat = NUDGE_MARKER.get(r['name'], (0, 0))
         rec = {'name': r['name'], 'code': r['code'], 'kind': r['kind'], 'cont': r['cont'], 'sub': r['sub'], 'd': d,
                'sz': int(round(size)), 'mk': [int(round(mx(cx))), int(round(my(cy)))]}
-        if nlon or nlat:                                    # the circle sits here while the map is zoomed out (see NUDGE_MARKER)
-            rec['mkn'] = [int(round(mx(cx + nlon))), int(round(my(cy + nlat)))]
         if r['code'] and r.get('iso2'):
             rec['iso2'] = r['iso2']                         # for the flag files
         if r['name'] in JOIN:
@@ -995,9 +980,6 @@ def main():
                 for q in pts:                           # the points of this piece that lie inside the box
                     if spec['x'] <= q[0] <= spec['x'] + spec['w'] and spec['y'] <= q[1] <= spec['y'] + spec['h']:
                         sites[spec['id']].append((q[0], q[1], r['name']))
-            if (nlon or nlat) and best_mk:                    # nudge the circle in the box by the same number of degrees
-                q0, q1 = spec['tf'](cx, cy), spec['tf'](cx + nlon, cy + nlat)
-                best_mk = [best_mk[0] + int(round(q1[0] - q0[0])), best_mk[1] + int(round(q1[1] - q0[1]))]
             idp, ids = region_paths(sel, spec['tf'], shared=shared)
             ins[spec['id']] = {'d': idp, 'mk': best_mk, 'sz': int(round(best_sz))}
             if ids:

@@ -20,7 +20,8 @@ Three kinds of material, each in its own place: words in `lang/`, content (the m
 | `maps/<map>/lang/<code>.json` | the map's text in another language (title, region and capital names, info) | **yes** |
 | `maps/places/places.js`, `maps/places/lang/` | the PLACE CATALOGUE: every place of the World and continent maps, with its capital, note, flag, and claims, and their translations (see "The place catalogue") | **yes** |
 | `maps/<map>/flag.svg`, `maps/world/flags/` | the menu card's picture, and flag images for Flags mode | add files |
-| `icon.svg`, `art/` | the icon, the wide pictures for Kolibri, the name, and the monkey ([PICTURES.md](PICTURES.md)) | with `tools/pictures.js` |
+| `icon.svg`, `art/`, `pics/`, `js/pictures.js`, `maps/<map>/small.js` | the icon, the wide pictures for Kolibri, the name, and the monkey; the game's own pictures: each menu's, the small maps on its cards, the monkey's faces, the candle, and the badge ([PICTURES.md](PICTURES.md)) | with `tools/pictures.js` |
+| `fonts/` | the title font, made by `tools/title_font.py`, and small fonts for names in Japanese, Korean, and Chinese | no |
 | `tools/` | Python scripts that make the shapes files (only needed to add or reshape a map), and `pictures.js`, which draws the pictures | - |
 | `tests/` | `python -m tests.e2e_browser` plays every package in a browser | - |
 
@@ -31,16 +32,31 @@ The kit puts a header at the top of the page: the game's title (the package's, l
 
 The appearance is kept on the device. The language is kept in the learner's save, so it follows them in Kolibri. A learner who hasn't chosen gets Kolibri's language (on the Edugame Hub games page), then the browser's, then English. `"options": {"theme": "light"}` in `edugame.json` sets the appearance a new user starts with.
 
-**Colours** (`index.html`, top): contrast only where it matters. Text is 4.5:1 or more on its background; borders (black in light, white in dark), answered places against unanswered land, and the pointer outline are 3:1 or more; the page and sea, places not in the game, lakes, and boxes are calm and don't need contrast. Answers: first try green, a later try yellow, needed the hint vermillion (Okabe-Ito and Paul Tol colour-blind-safe palettes), which differ in lightness too, so they stay apart with colour blindness (checked with simulations). The light theme's yellow is under 3:1 on white land: a real yellow can't be darker. Capitals mode shows countries in the plain land colour.
+## The look
+The game looks like its pictures ([PICTURES.md](PICTURES.md)): the blue of their background for the page, their folded paper, the gold and wax of the name, its lettering, and the monkey.
+
+- **One blue behind everything** (`--table`), with nothing between the header and the page. The header holds the kit's title and buttons and, while a map is on screen, the game's row too where there's room, so the map gets the rest of the window (`placeRow` and `mapRoom` in `js/game.js`).
+- **Paper** (`--paper`) is the menu's page and the sea of every map: a plain box with round corners. Only the results page is a folded map, with bands: behind a map to study, bands distract.
+- **Buttons and cards have gradients, and no shadow or raised edge.** Plain (`--g-plain`), gold for the one to press next (`--g-gold`), green for a goal that's reached (`--g-green`), and blue for the one chosen (`--g-blue`) and the header's (`--g-header`). Text on them is 4.5:1 or more on both their lightest and their darkest part.
+- **The map never has a gradient or a decoration:** its colours are what the player reads (below).
+- **Titles, the question, and the big buttons are in the title font** ("Singe Title"), the font the name was drawn from; everything else is in the device's own font. `tools/title_font.py` cuts it to the letters the languages use: run it again after adding a language.
+- **The monkey** asks the question, always in the same place: next to Back. It's pleased with a right answer and surprised by a wrong one (`face()` in `js/game.js`); the message is in its speech bubble, beside the question. On the results page it's delighted when the goal is reached, and confused when it isn't.
+- **The badge** marks a goal that's reached: on the menu, in place of the number, and at the top right of the results. **Candles** (the name's i), one for each practice map, or for each goal on a menu without groups, are lit as they're done; with more than six, there's one, lit at the end.
+- `menu/menu.css`, the website's menu, has the same colours, gradients, font, and badge: change them in both.
+
+**Colours** (`index.html`, top): contrast only where it matters. Text is 4.5:1 or more on its background; the map's borders (black in light, white in dark), the edges of buttons and cards, answered places against unanswered land, and the pointer outline are 3:1 or more; the page and sea, places not in the game, lakes, and boxes are calm and don't need contrast. Answers: first try green, a later try yellow, needed the hint vermillion (Okabe-Ito and Paul Tol colour-blind-safe palettes), which differ in lightness too, so they stay apart with colour blindness (checked with simulations). The light theme's yellow is under 3:1 on white land: a real yellow can't be darker. Capitals mode shows countries in the plain land colour.
 
 **Pointing** (hover and keyboard): an unanswered place turns `--land-hover` (white in light, grey in dark), an answered one gets `--shade` (15%) lighter, and it gets an outline drawn above everything (`drawPointers` in `js/game.js`: copies of the shape's outline at the end of its group; a ring 5 pixels round a circle), a band of `--point` edged with `--line`. The hint and the wrong-part flash get a thick dashed outline.
+
 ## The site's menu
-`menu.html` and `menu/menu.js` are Edugame Kit's menu (from `edugame menu`, kit 0.6.2), unchanged, and `menu/menu.css` gives it Singe Maps' look: the first page of the website and of its standalone copy (`singe-standalone-<version>.zip`). Its cards, headings, flags, and names are settings in `edugame.json`, not code (the kit's docs/platforms/GITHUB_PAGES.md, "Cards, headings, pictures and "Coming soon""). `pages.menu.groups` lists the three cards: Countries of the world (`world`: Europe, Asia, Africa, Oceania, North America, South America, then the World across both columns, `"wide": true`), Physical geography (`physical`: Physical world, with the globe maps), and Country maps (`countries`, with `"count": false`: one package per country, with all its maps, its physical ones too). Each card's heading is `menu.<id>_heading` in `lang/`, and each package names its card with `"menu": {"group": ...}`. Each package's `"name"` is its short name on the menu (`package.france_name`: "France", where Kolibri shows "Singe Maps: France"). A country package has a `"heading"`, its continent (`menu.continent_europe` ...), and a `"picture"`, its flag (a path inside the package, such as `maps/france/flag.svg`), in place of the number. `pages.menu.headings` lists the continents in the order they show (Europe, Asia, Africa, Oceania, North America, South America), so a new country package can go anywhere in `packages`. A continent with one package has it across both columns. The numbers run on from one card to the next (Physical world is 8), and the number keys open them. A set still to come can be shown greyed (`"soon"` in `pages.menu`; Oceania was, before it had maps). To update the menu, copy a newer kit's `menu/menu.js` and `menu.html` again. The lists are in two columns, one on phones narrower than 420 px. Its colours, font, frame, and cards match the game's own map menu, in light and dark; keep `menu/menu.css`'s colours in step with `index.html`'s.
+`menu.html` and `menu/menu.js` are Edugame Kit's menu (from `edugame menu`, kit 0.6.2), unchanged, and `menu/menu.css` gives it Singe Maps' look: the first page of the website and of its standalone copy (`singe-standalone-<version>.zip`). Its cards, headings, flags, and names are settings in `edugame.json`, not code (the kit's docs/platforms/GITHUB_PAGES.md, "Cards, headings, pictures and "Coming soon""). `pages.menu.groups` lists the three cards: Countries of the world (`world`: Europe, Asia, Africa, Oceania, North America, South America, then the World across both columns, `"wide": true`), Physical geography (`physical`: Physical world, with the globe maps), and Country maps (`countries`, with `"count": false`: one package per country, with all its maps, its physical ones too). Each card's heading is `menu.<id>_heading` in `lang/`, and each package names its card with `"menu": {"group": ...}`. Each package's `"name"` is its short name on the menu (`package.france_name`: "France", where Kolibri shows "Singe Maps: France"). A country package has a `"heading"`, its continent (`menu.continent_europe` ...), and a `"picture"`, its flag (a path inside the package, such as `maps/france/flag.svg`), in place of the number. `pages.menu.headings` lists the continents in the order they show (Europe, Asia, Africa, Oceania, North America, South America), so a new country package can go anywhere in `packages`. A continent with one package has it across both columns. The numbers run on from one card to the next (Physical world is 8), and the number keys open them. A set still to come can be shown greyed (`"soon"` in `pages.menu`; Oceania was, before it had maps). To update the menu, copy a newer kit's `menu/menu.js` and `menu.html` again. The lists are in two columns, one on phones narrower than 420 px. It has the game's own look, in light and dark ("The look", above), with the badge on a set that's done; keep `menu/menu.css`'s colours in step with `index.html`'s.
 
 ## The game bar and zoom buttons
-Line 1: Back (left; the ⌨ button for the list of keys is the kit's, beside Options in the header), Skip back / Skip (middle), Time and Found, or Learn's totals (right). Line 2: what to find, alone in the middle (just the name, no "Find:"; the flag in Flags mode, whose question is only for screen readers). Line 3: the feedback. The zoom buttons are a stack, ⌂ (the whole map) over + over −, at the top right of the map.
+The game's row is one line: Back, the monkey with what to find in its speech bubble (just the name, no "Find:"; the flag in Flags mode, bigger when it's pressed, whose question is only for screen readers) and the message after an answer, then Learn's pages and Play, Skip back and Skip, and the time over the number found. Where the window is wide enough it's in the header, between the title and the buttons; on a narrower one it's under the header, and on a phone some words give way to their pictures (`placeRow`; the body's classes `oneRow`, `noName`, `small`, and `narrow` say which it is). A long question gets smaller letters rather than more room (`fitPrompt`).
 
-Each line, and the zoom stack, either sits above the map or lies over its top (on see-through chips), set per map in its settings file: `overlay: { buttons: false, prompt: false, feedback: true, zoom: true }` (these are the defaults; on a world map that isn't a window, `buttons` and `prompt` default to `true` too). `zoom: false` puts the stack beside the map. The stack stays under the button and prompt lines laid over the map, and doesn't move when a message shows (`placeZoom` in `js/game.js`).
+On a small screen Learn's line and the message lie over the top of the map (`#mapTop`) and go at the next touch. The zoom buttons are a stack, ⌂ (the whole map) over + over −, over the map's top right corner.
+
+The map takes all of the window that's left, whatever its shape: `mapRoom` measures it, and `fillRoom` shows more of what's round the map on a window of another shape. A map whose shapes were cut out of a bigger one (the British Isles; Japan, Korea, and Taiwan; the Guianas) says where with `sheet: [west, south, east, north]` in its settings: its sea stops where its land does.
 
 ## Keyboard
 While a map is on screen it has the keyboard; Escape goes back to the menu (it closes an open panel first).
@@ -52,7 +68,7 @@ While a map is on screen it has the keyboard; Escape goes back to the menu (it c
 - **F** (or **D**, for drapeau): in Flags mode, the flag bigger; again, or Escape, closes it.
 - **? or /** (or the ⌨ button beside Options): the list of keys, the kit's (`EduGame.addKeys` in `js/game.js`: the menu's part and the map's, with a row only where it applies). **/** also keeps Firefox's Quick Find from opening.
 
-On the map menu: Tab or the arrow keys move between the mode buttons (an arrow goes to the nearest button that way), Home and End go to the first and last, Enter or Space starts a game, and ? or / (or the ⌨ button) lists the keys, the menu's first. Back from a game puts the keyboard on that game's button. The website's menu (`menu/menu.js`) does the same, plus 1-9 for the set of maps with that number; with nothing chosen an arrow goes to "Next". The arrow keys on both menus are the kit's `EduGame.arrowNav`, and the information and big-flag panels its `EduGame.dialog`, which holds the keyboard while one is open (the kit's docs/ACCESSIBILITY.md).
+On the map menu: Tab or the arrow keys move between the mode buttons (an arrow goes to the nearest button that way), 1 to 9 open the map with that number in its circle (menus in groups), Home and End go to the first and last, Enter or Space starts a game, and ? or / (or the ⌨ button) lists the keys, the menu's first. Back from a game puts the keyboard on that game's button. The website's menu (`menu/menu.js`) does the same, plus 1-9 for the set of maps with that number; with nothing chosen an arrow goes to "Next". The arrow keys on both menus are the kit's `EduGame.arrowNav`, and the information and big-flag panels its `EduGame.dialog`, which holds the keyboard while one is open (the kit's docs/ACCESSIBILITY.md).
 
 The highlight is the pointing outline (see Colours above), plus a ring at least 26 pixels across around a small place. It never says the name of a place the learner hasn't found (screen readers hear "a place you haven't found yet"), except in Learn. The map scrolls to keep it in view. The first key in a game shows a line of help at the bottom for a few seconds (the kit's hint), and screen readers hear the prompt, the right and wrong messages, and the highlighted place (`EduGame.say`). `js/game.js`, section 5d.
 
@@ -111,8 +127,10 @@ Maps with a `group` ('practice', 'review', or 'extra') give their set a menu in 
 then **Practice** (a part of the continent each), **Final review**, and **Extra** (with territories too). The World has no
 Practice. On each map's card:
 
-- its main game (Countries) has a big button: an empty circle or a tick, its goal, its best result, and how many times it
-  was played. "Next", in yellow, is on the first map of Practice, then Final review, whose goal isn't reached;
+- a small map shows which part of the continent it is (`maps/<map>/small.js`; tiny places are dots);
+- its main game (Countries) has a big button: its number in a circle (the key that opens it), or the badge once its goal is
+  reached, its goal, its best result, and how many times it
+  was played. "Next", in gold, is on the first map of Practice, then Final review, whose goal isn't reached;
 - its other games are smaller, after "Optional", with only their best result.
 
 `group` is where a map is shown; `required` is what finishes the set; `pass_accuracy` is a game's goal. They're
@@ -122,14 +140,32 @@ separate: a practice map has a goal, and isn't needed to finish.
 result (for each game apart: Capitals can still open Learn when Countries doesn't). After that it opens the game, and
 the small Learn button beside it opens Learn. Learn has a page for each game, with buttons to change page and one to play:
 
-- Countries: the places, without the capitals' circles;
-- Capitals: the capitals' circles too;
-- Flags: each place's flag, drawn on the map as big as there's room for (`flagSpot` finds the middle of the place's
-  biggest piece, inside the part of the map on show). A place that is too small shows its flag when it's zoomed in, or in
-  its box.
+- Countries: the places, with circles round the small ones, and no capitals;
+- Capitals: the capitals' circles, and none for small places. Pointing at one says the capital's name;
+- Flags: every place's flag, all of them showing at once, none on top of another ("Circles and flags", below). Pointing at a
+  flag lights up its place, and a click opens the place's box, like a click on the place.
 
 A place's box is the same on all three: its name, capital, flag, and notes (`placeInfo`). Keys: 1, 2, and 3 change page,
 P (or J) plays.
+
+## Circles and flags
+Small places and capitals have circles, all the same size on a map: 10 pixels in radius, 8.5 on a phone, and 7.5 on the
+whole World (less where all of it is on a phone's screen). A small place has one while it's smaller than `marker_px` on
+screen, a capital always. A place and its capital never share a circle or a name label.
+
+**Circles too close to each other are moved apart, not made smaller** (`layCircles` and `spread` in `js/game.js`): just
+enough not to touch, each as near its real place as it can be. A circle that has moved by more than about its own radius
+gets a line to its real place. It's worked out again at each zoom, so circles go back to their real places as the map is
+zoomed in, with nothing to set by hand. The capitals' and the places' circles are never on the map together, so a capital
+only moves for another capital (Kinshasa and Brazzaville). Vatican City's capital has `twin: 'Italy'`: it shares Rome's
+circle, which answers either (`capHost` and `capMembers`).
+
+**Flags** (Learn's Flags page; `placeFlags`, `layFlags`, `sizeFlags`): a flag goes in the middle of its place's biggest piece,
+inside the part of the map on show, as big as fits there, up to 40 pixels tall. One that would be under 16 pixels tall (13 on
+the whole World and on small screens) goes beside its place instead, at that size: over the sea, or land that isn't in
+the game, where it can, and never over another flag, with a line to a dot on its place. First the flags push each other
+apart, which keeps neighbours in order; then each looks for a better spot near its place, and pairs swap when that
+uncrosses their lines.
 
 ## What the Regions game is called
 The game that asks for a map's places is `regions` everywhere in the code, the saves, and the board ids. What players see
@@ -299,8 +335,7 @@ Every map that draws the World map's shapes (the World maps and every continent 
 `maps/places/places.js`, with `maps/places/lang/<code>.json` for its translations. Each place has its capital, its
 note (`info`), its flag, and who claims it (`claimed_by`), written once. A map's own `regions` in its settings file
 only add to a place or change it for that map, field by field: usually a note about how that map shows it ("This map
-is cut off at 59° E") or a capital's circle moved on that map (`nudge`). In `capital`, each field a map sets replaces
-the catalogue's, and `''` switches one off (the Europe maps: `Italy: { capital: { with: '' } }`). When a map changes a
+is cut off at 59° E"). In `capital`, each field a map sets replaces the catalogue's, and `''` switches one off. When a map changes a
 place's English note or capital, its `lang/<code>.json` must change the translation too (the catalogue's would be of
 different English).
 
@@ -354,18 +389,23 @@ seven countries), Caribbean: Greater Antilles and Lucayan Archipelago (Cuba, Jam
 Bahamas) and Caribbean: Lesser Antilles (eight countries); Coastal Caribbean (Colombia, Venezuela, Guyana, Suriname,
 Trinidad and Tobago), Amazonia (Peru, Ecuador, Brazil, Bolivia) and Southern Cone (Paraguay, Uruguay, Argentina, Chile).
 Hawaii and Easter Island are left out (they are in Oceania).
-- **Stand-ins:** a part of a country that isn't on the map (its country is grey or off the map) is in the game on the
-  maps of UN countries when `in_game` lists it: `worldScope` keeps it apart from its country, names it with its
-  country ("Guadeloupe (France)", the word `label.stand_in`) and gives it no capital or flag. Guadeloupe, Martinique,
-  Saba, Sint Eustatius, Bonaire, and San Andrés and Providencia on North America, French Guiana and Bonaire on South
-  America, and the Canary Islands, Madeira, Ceuta, Melilla, Réunion, and Mayotte on the Africa maps. Self-governing
-  territories (Puerto Rico, Aruba, the Cayman Islands...) are grey on the UN maps, as before.
+- **Parts of a country that isn't on the map** (its country is grey or off the map) are in the game on the maps of UN
+  countries when `in_game` lists them, as **one place for each country**, named with the country first: "France (Guadeloupe
+  and Martinique)". `worldScope` keeps them apart from their country and puts them together (`parts`); the word is
+  `label.country_parts`. Each part keeps its shape, its circle, and its own note in the place's box, and clicking any of them
+  answers for the country. They have no capital or flag. All the parts are named, unless a map's `part_groups` gives some of
+  them a name together: `{ 'Autonomous Cities': ['Ceuta', 'Melilla'] }` on the Africa maps, and the Caribbean Netherlands
+  (Bonaire, Saba, Sint Eustatius) on the North America maps, both translated in the map's `lang/` files (`part_groups`).
+  The countries are Spain (the Canary Islands, Ceuta, Melilla), Portugal (Madeira), and France (Réunion, Mayotte) on the
+  Africa maps; France, the Netherlands, and Colombia (San Andrés and Providencia) on North America; France (French
+  Guiana) and the Netherlands (Bonaire) on South America; and the United States (Hawaii), Chile (Easter Island), and Japan
+  (the Ogasawara Islands) on Oceania. Self-governing territories (Puerto Rico, Aruba, the Cayman Islands...) are grey on the
+  UN maps. The maps of all countries and territories have every part as a place of its own.
 - **Both continents:** Trinidad and Tobago, Bonaire, Aruba, and Curaçao are on both sets of maps, and San Andrés and
   Providencia on both "all" maps; their notes say so.
 - The whole-North-America maps show 158 deg W to 10 deg W and 6 deg N to 70 deg N (`view`): the far north and the
   western Aleutians are cut off. The Lesser Antilles are in a box 5.85 times bigger in the Atlantic, near the map's
-  south-east corner, with Venezuela's coast in grey around them. The Lesser Antilles map has `nudge_zoom_levels: 0`:
-  its islands are big enough there, so the circles round Saint Martin are not moved apart.
+  south-east corner, with Venezuela's coast in grey around them.
 - The Galápagos are in a box off Ecuador, at about their real latitude (Amazonia and the whole-continent maps).
 - **Tierra del Fuego** is one place on the "all" maps, made of two parts in the shapes file (Argentina's and Chile's,
   with `join`): `worldScope` puts their shapes together, keeping the border, and its `part_of` is both countries.
@@ -375,7 +415,7 @@ Five more windows on the World map (`maps/oceania/settings.js`, `maps/oceania/la
 (the owner's choice): Australia and Melanesia (Australia, Papua New Guinea, the Solomon Islands, Vanuatu, Fiji, with
 Indonesia and Timor-Leste, which are in Asia too), Micronesia (Palau, Micronesia, the Marshall Islands, Nauru, Kiribati)
 and Polynesia (New Zealand, Samoa, Tonga, Tuvalu: the Polynesian Triangle). Hawaii, Easter Island/Rapa Nui, and the
-Ogasawara/Bonin Islands are stand-ins on the UN maps. Christmas Island and the Cocos (Keeling) Islands stay on the Asia
+Ogasawara/Bonin Islands are places of their countries on the UN maps ("Parts of a country that isn't on the map", above). Christmas Island and the Cocos (Keeling) Islands stay on the Asia
 maps only.
 - **Across 180°:** the `view` of a map that goes past the 180th meridian is written with east longitudes past 180 (236 =
   124 deg W). The game then draws the second copy of the world (`g.across`), and the keyboard uses the copy's places.
@@ -422,12 +462,11 @@ populated places, and is hand-edited from then on. Antarctica is left out.
 - **Capitals** only exist for UN members, Vatican City, Palestine, and places other states recognise (Taiwan, Kosovo,
   Western Sahara, Northern Cyprus). Where there are several capitals the most populated city was used for now
   (see the list printed by `world_settings.py`); change it by editing the capital in the settings file.
-- **Tiny countries and island chains** get a circle (`marker_px`, `circle_ratio`) while they are too small to click; the
-  circle disappears when you zoom in far enough. In Learn mode the circle shows both the country and its capital.
+- **Tiny countries and island chains** get a circle (`marker_px`) while they are too small to click; the
+  circle disappears when you zoom in far enough ("Circles and flags", above).
 - **Full Screen** button: the code is still there but the button is off (Kolibri has its own full page mode). Set `fullscreen_button: true` in config.js to show it again (in a small header at the top of the page).
-- **Size**: the map is sized to the window height. On a window at least `fit_all_min_height` tall (a 1080p screen) the map AND the boxes fit together; on a shorter one (a 768p laptop) just the map fits and the page scrolls to the boxes. `page_width` is the widest it may get.
-- **Layout**: on the world map the game bar is laid over the top of the map. The boxes have their titles inside them and no spare padding.
-- **Shared circle**: a capital with `with: 'Vatican City'` in the settings (Rome) is the same circle as that region in Learn mode. **Twin capitals**: Vatican City's capital has `twin: 'Italy'`: in Capitals mode it has no circle of its own and shares Rome's, which answers either (`capHost` and `capMembers` in `js/game.js`); `hide_in_practice` keeps it off the map in Learn mode, where its note explains it. Saint Martin and Sint Maarten, Saba and Sint Eustatius are separate places, with their circles moved apart while zoomed out (`NUDGE_MARKER` in `tools/world.py`). Brazzaville/Kinshasa and Nicosia/North Nicosia are moved a little apart (see `NUDGE` in `tools/world_settings.py`).
+- **Size**: the map and the boxes under it are as big as the window allows (`fitWorld`). On a window shorter than `fit_all_min_height` (a 768p laptop) just the map fits, and the page scrolls to the boxes. `page_width` is the widest it may get.
+- **Boxes' titles** are inside them, with no spare padding. A place in a box has no circle on the main map until it's zoomed in, so the Caribbean isn't covered twice.
 - **Outlines**: shapes can have an outline path `s` (see `tools/world.py`) so that the seam between the two copies of the world (Russia, Fiji) and merged leased areas draw no stray lines. A region is highlighted in every place it is drawn.
 
 ### Planning for continent and sub-continental maps
@@ -444,18 +483,15 @@ Data licence: Natural Earth is in the public domain; borders are its de facto li
 - **More parts split off** (All mode only; in UN mode they stay in their country, like Alaska): Easter Island, Galapagos, Tasmania, Newfoundland, Baffin Island, Ryukyu Islands, Nakhchivan (Azerbaijan's exclave), Orkney, Shetland, Hebrides, Corsica, Crete, Sardinia, Sicily, Canary Islands, Balearic Islands, Azores, Madeira, Sakhalin (`SPLITS` in `tools/world.py`; add a line to split off another).
 - **Clicking a part for its country** (Regions and Flags games, All mode): when the country is asked for and a far-away part of it is clicked, the part flashes yellow, is not counted, and a message says to click the main area (`feedback.not_main` in lang/*.json).
 - **Crimea** is a region of its own (`BREAKAWAY`, its outline from Natural Earth's *Admin 0 – Disputed Areas*, `--disputed`): grey in UN mode. **Transnistria**, **Abkhazia**, and **South Ossetia** are too (`BREAKAWAY_CUT`: cut out of Moldova and Georgia along the lines in the disputed-areas file), with capitals (Tiraspol, Sukhumi, Tskhinvali) and flags; grey in UN mode. Nagorno-Karabakh (now held by Azerbaijan) and Natural Earth's 2022 Donetsk and Luhansk lines are left out. **Western Sahara** is the whole territory (the part Morocco controls is cut off Morocco along 27 deg 40' N, the line in the disputed-areas file; grey in UN mode). **Bosnia and Herzegovina**'s east border was moved out over the gap Natural Earth leaves for Republika Srpska (`fill_bosnia`). **Turkey** is called Tuerkiye (Türkiye).
-- **Nudges** only apply on the most zoomed-out levels: `nudge_zoom_levels` (default 2) in the map settings. Zoomed in further, circles are back at their real places (capitals: `nudge: [lat, lon]` next to the real `lat`/`lon`; region circles: `mkn` in the shapes file). The boxes never zoom, so their circles stay moved.
 - **Flags**: `tools/world_settings.py --flags <folder with xx.svg>` links `maps/world/flags/<iso2>.svg` to every region that has one (a few parts use their country's neighbour file: `FLAG_FILE`). Regions without a flag are left out of the Flags game; the script prints the list. The flag has no border, so non-rectangular flags look right.
 - **Default scope** of the world map is now `'all'` (set `scope: 'un'` in maps/world/settings.js for the UN game).
 - **Phones**: a wide map held upright shows "turn your device sideways" (can be dismissed). Browsers only allow a real orientation lock in full screen, so the game asks (`screen.orientation.lock`) but cannot force it.
 
 ## World map notes (v023)
-- **Size**: no height cap any more (`max_map_height` is optional). The map is as big as the window allows; with `fit_all_min_height: 800` the map AND the boxes fit a 1080p window together, on shorter windows the map alone fits.
+- **Size**: no height cap any more (`max_map_height` is optional). The map is as big as the window allows; with `fit_all_min_height: 800` the map AND the boxes fit together, on shorter windows the map alone fits.
 - **Boxes (insets)**: the Pacific box sits under Africa and Australia, the Caribbean box under the south-east Pacific, both starting on the same line just under the lowest land above the Pacific box (`tools/world.py`: `PACIFIC_RIGHT_LON`, `CARIBBEAN_RIGHT_LON`, `CARIBBEAN_HEIGHT`). They overlap the bottom of the map. Inside a box everything is solid (the map underneath cannot be seen or clicked); around the boxes the map shows and works as usual.
 - **Removed (uninhabited)**: U.S. Minor Outlying Islands, Heard & McDonald, Clipperton, South Georgia & S. Sandwich, French Southern & Antarctic Lands, Coral Sea Islands, British Indian Ocean Territory, Ashmore & Cartier (`DROP`), Jan Mayen, Bouvet, Marion & Prince Edward, Ascension, Isla del Perejil (`PIECE_DROPS`). Akrotiri and Dhekelia are merged into Cyprus (`MERGE_INTO`). Saint Helena and Tristan da Cunha are separate regions (`SPLITS`).
 - **Annobon** is drawn but is not part of Equatorial Guinea's highlight (`DECOR`: drawn, never highlighted or clicked).
-- **Combined places** (`COMBINE` in `tools/world.py`): Saint Martin + Sint Maarten and Sint Eustatius + Saba are one shape and one circle, but each keeps its own entry (capital, info, flag) and its own question in every mode. The shape changes colour once both are answered; the hover label shows the answered ones. In the shapes file the second place has `twin: '<first place>'`. Their capitals and info notes are in `tools/world_settings.py` (`CAPITAL_EXTRA`, `INFO`).
-- **Nudges**: circles of close neighbours are moved apart: capitals in `NUDGE` (`tools/world_settings.py`) and region circles in `NUDGE_MARKER` (`tools/world.py`): Hong Kong/Macau, Qatar/Bahrain, Samoa/American Samoa, Congo, Cyprus.
 - **Linked hover**: pointing at a circle (region or capital) in a box also highlights it on the main map (both copies of the world), and the other way round.
 - **World map halos** (wide invisible outlines for tiny regions) are no longer used: the circles do that job (Wallis and Futuna's halo covered its neighbours).
 - Lakes: Natural Earth `ne_10m_lakes` (public domain): lakes that cross borders plus the Great Lakes (`LAKE_FORCE`); `LAKE_SKIP` leaves out Lake Champlain and Lake Nasser.

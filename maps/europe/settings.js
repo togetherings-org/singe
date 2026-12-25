@@ -50,14 +50,10 @@
   insets: false,
   infinite_scroll: false,
   view_pad: 0.04,
-  page_width: 1600,
-  fit_all_min_height: 600,
-  circle_ratio: 0.007,
   marker_px: 16,
   zoom_levels: 4,
   pass_accuracy: { regions: 80, capitals: 0, flags: 0 },
   skip: true,
-  nudge_zoom_levels: 2,
   modes: { practice: true, regions: true, capitals: true, flags: true },
   mode_labels: { regions: 'mode.countries' },
   group: 'practice',   // (its maps of one part each; see docs/GUIDE.md, "What finishes a set")
@@ -179,14 +175,8 @@
     'Azores': {
       info: 'Islands far out in the Atlantic, an autonomous region of Portugal. They are shown in a box, moved east from their real place.'
     },
-    'Cyprus': {
-      capital: { nudge: [34.97, 33.37] }
-    },
     'Georgia': {
       info: 'Georgia is between Europe and Asia. Most of it lies south of the main ridge of the Caucasus mountains, which is often taken as the line between them, so it is usually counted in Asia; a little lies north of it. It is a member of the Council of Europe and is often counted in Europe too. On the maps of UN countries, Abkhazia and South Ossetia are part of Georgia; on the maps of all countries and territories they are separate places.'
-    },
-    'Italy': {
-      capital: { with: '' }
     },
     'Kazakhstan': {
       info: 'Astana has been the capital since 1997 (before that it was Almaty); it was called Nur-Sultan from 2019 to 2022. Kazakhstan is in both Asia and Europe: a small part, west of the Ural River, is counted as Europe. This map is cut off at 59° E.'
@@ -195,7 +185,6 @@
       info: 'An exclave of Azerbaijan: an autonomous republic, cut off from the rest of the country by Armenia. It has no official flag of its own. Like Azerbaijan, it is usually counted in Asia, and often in Europe too.'
     },
     'Northern Cyprus': {
-      capital: { nudge: [35.3, 33.55] },
       info: 'The north of the island of Cyprus, which declared itself independent in 1983. Only Türkiye recognises it, and Cyprus claims it. The island of Cyprus is in Asia, south of Türkiye, but it is usually counted in Europe too.'
     },
     'Norway': {

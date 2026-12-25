@@ -2,6 +2,9 @@
   "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
   "name": "Amerika Utara",
   "blurb": "Temukan negara-negara Amerika Utara",
+  "part_groups": {
+    "Caribbean Netherlands": "Belanda Karibia"
+  },
   "variants": {
     "north_america_north": {
       "name": "Amerika Utara",
@@ -9,7 +12,7 @@
     },
     "north_america_central": {
       "name": "Amerika Tengah",
-      "blurb": "Temukan 7 negara Amerika Tengah, dan 1 tempat milik Kolombia"
+      "blurb": "Temukan 7 negara Amerika Tengah, dan bagian dari Kolombia"
     },
     "north_america_greater_antilles": {
       "name": "Karibia: Antillen Besar dan Kepulauan Lucaya",
@@ -17,11 +20,11 @@
     },
     "north_america_lesser_antilles": {
       "name": "Karibia: Antillen Kecil",
-      "blurb": "Temukan 8 negara Antillen Kecil, dan 5 tempat milik Prancis dan Belanda"
+      "blurb": "Temukan 8 negara Antillen Kecil, dan bagian dari Prancis dan Belanda"
     },
     "north_america": {
       "name": "Amerika Utara: negara-negara PBB",
-      "blurb": "Temukan 23 negara Amerika Utara, dan 6 tempat milik Prancis, Belanda, dan Kolombia"
+      "blurb": "Temukan 23 negara Amerika Utara, dan bagian dari Prancis, Belanda, dan Kolombia"
     },
     "north_america_all": {
       "name": "Amerika Utara: semua negara dan wilayah",

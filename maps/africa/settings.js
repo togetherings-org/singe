@@ -2,7 +2,7 @@
    MAP SETTINGS: Africa   (hand-edited - the map SHAPES are the World map's: maps/world/shapes.js)
    --------------------------------------------------------------------------
    See maps/sierra_leone/settings.js for the settings every map has, and maps/world/settings.js for those of
-   world-type maps (scope, circles, nudges...). The Africa maps are WINDOWS on the World map: they draw its shapes
+   world-type maps (scope, circles...). The Africa maps are WINDOWS on the World map: they draw its shapes
    (borders, circles of small places, lakes, disputed areas) but show only part of the world, and only the regions
    named in "in_game" are asked about. Every other region is drawn grey.
    Settings that are specific to this map:
@@ -17,8 +17,10 @@
                    African Union's; North Africa leaves out Western Sahara (the Sahrawi Arab Democratic Republic),
                    which is not a UN member. Parts of countries that are not on these maps are in the game on the
                    maps of UN countries too (the Canary Islands, Madeira, Ceuta, Melilla, Réunion, Mayotte): there
-                   they are named with their country, "Canary Islands (Spain)", and have no capital or flag (see
-                   worldScope in js/game.js). (translations: maps/africa/lang/<code>.json)
+                   each such country is one place, "Spain (Canary Islands and Autonomous Cities)", with no capital
+                   or flag (see worldScope in js/game.js). (translations: maps/africa/lang/<code>.json)
+     part_groups   one name for several parts of a country, used when they're all on the map: Ceuta and Melilla are
+                   Spain's Autonomous Cities (translations: "part_groups" in maps/africa/lang/<code>.json)
    Region settings: the places' capitals, notes, and flags are in the place catalogue (maps/places/places.js), shared
    with the World map; here only what these maps change (a note about how they show a place). Ceuta and Melilla are
    cities, so they have no capital of their own. The flags are the World map's (maps/world/flags/), so the package
@@ -34,22 +36,19 @@
   insets: false,
   infinite_scroll: false,
   merge: { 'Somaliland': 'Somalia' },
+  part_groups: { 'Autonomous Cities': ['Ceuta', 'Melilla'] },
   view_pad: 0.04,
-  page_width: 1600,
-  fit_all_min_height: 600,
-  circle_ratio: 0.007,
   marker_px: 16,
   zoom_levels: 4,
   pass_accuracy: { regions: 80, capitals: 0, flags: 0 },
   skip: true,
-  nudge_zoom_levels: 2,
   modes: { practice: true, regions: true, capitals: true, flags: true },
   mode_labels: { regions: 'mode.countries' },
   group: 'practice',   // (its maps of one part each; see docs/GUIDE.md, "What finishes a set")
   variants: {
     africa_north: {
       name: 'North Africa',
-      blurb: 'Find the 6 countries of North Africa, and 4 places that belong to Spain and Portugal',
+      blurb: 'Find the 6 countries of North Africa, and parts of Spain and Portugal',
       orientation: 'horizontal',
       in_game: [
         'Algeria', 'Canary Islands', 'Ceuta', 'Egypt', 'Libya', 'Madeira', 'Mauritania', 'Melilla', 'Morocco', 'Tunisia'
@@ -75,7 +74,7 @@
     },
     africa_east: {
       name: 'East Africa',
-      blurb: 'Find the 14 countries of East Africa, and 2 places that belong to France',
+      blurb: 'Find the 14 countries of East Africa, and parts of France',
       orientation: 'vertical',
       in_game: [
         'Comoros', 'Djibouti', 'Eritrea', 'Ethiopia', 'Kenya', 'Madagascar', 'Mauritius', 'Mayotte', 'Rwanda',
@@ -94,7 +93,7 @@
     africa: {
       group: 'review', required: ['regions'],
       name: 'Africa: UN countries',
-      blurb: 'Find the 54 countries of Africa, and 6 places that belong to Spain, Portugal, and France',
+      blurb: 'Find the 54 countries of Africa, and parts of Spain, Portugal, and France',
       orientation: 'vertical',
       in_game: [
         'Algeria', 'Angola', 'Benin', 'Botswana', 'Burkina Faso', 'Burundi', 'Cabo Verde', 'Cameroon',
@@ -127,12 +126,6 @@
   },
 
   regions: {
-    'Democratic Republic of the Congo': {
-      capital: { nudge: [-4.571, 15.49] }
-    },
-    'Republic of the Congo': {
-      capital: { nudge: [-4.014, 15.115] }
-    },
     'Somaliland': {
       info: 'Declared itself independent of Somalia in 1991 and governs itself. Israel recognised it in December 2025, the first country to do so; most countries count it as part of Somalia. On the maps of UN countries it is part of Somalia.'
     }

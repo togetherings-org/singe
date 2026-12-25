@@ -1,77 +1,94 @@
-/* The site's menu of map packages (menu.html), styled like the game's own map menu (index.html): the same colours,
-   font, outlined frame and cards, in light and dark (the kit puts data-theme on <html>). Keep the colours in step
-   with index.html's. */
-:root { --sea: #d6e9f5; --text: #000000; --line: #000000; --card: #ffffff; --accent: #1f6f8b; --accent-strong: #155266; --accent-tint: rgba(31,111,139,.15); --good: #007A58;
-        --frame-bg: rgba(255,255,255,.55); --muted: #3d4650; --next-bg: #fffbe0; }
-:root[data-theme="dark"] { --sea: #0b1d2e; --text: #ffffff; --line: #ffffff; --card: #17314a; --accent: #2f7f9f; --accent-strong: #24657f; --accent-tint: rgba(47,127,159,.3); --good: #007A58;
-                           --frame-bg: rgba(255,255,255,.04); --muted: #c6d0da; --next-bg: #1f3d5c; color-scheme: dark; }
+/* The site's menu of map packages (menu.html), in the game's own look (index.html): the blue page, the paper on it,
+   the title font, and buttons and cards with gradients, in light and dark (the kit puts data-theme on <html>).
+   Keep the colours and the gradients in step with index.html's. docs/GUIDE.md, "The look", says how they're used. */
+@font-face { font-family: "Singe Title"; src: url(../fonts/singe-title.woff2) format("woff2"); font-display: swap; }
+:root { --table: #1f4e79; --paper: #d6e9f5; --ink: #0f2942; --title: #12395c; --edge: #0f2942; --on-table: #fff8ef; --card: #fffdf8;
+        --quiet: #38506a; --met-line: #007a58; --hover: #ffeec0; --hover-ink: #1d1206; --focus: #0f2942; --tint: rgba(31,78,121,.14);
+        --g-plain: linear-gradient(#ffffff, #fdfbf4 45%, #dbe7f0);
+        --g-gold: linear-gradient(#fde08f, #fbbf24 55%, #f59e2c); --gold-ink: #1d1206;
+        --g-green: linear-gradient(#e6f8ee, #c9ecd9 55%, #a5dcc0);
+        --g-header: linear-gradient(#3673a9, #2a6398 55%, #1c4a75); --header-edge: #a9cdec;
+        --title-font: "Singe Title", "Arial Rounded MT Bold", system-ui, sans-serif;
+        --body-font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+:root[data-theme="dark"] { color-scheme: dark; --table: #0a1a2a; --paper: #163249; --ink: #f4f0e6; --title: #ffe2a0; --edge: #8fb4d4; --card: #1d4060;
+        --quiet: #c9d8e6; --met-line: #35c79a; --focus: #ffffff; --tint: rgba(143,180,212,.25);
+        --g-plain: linear-gradient(#2f5b86, #26507a 50%, #1d4060); --g-green: linear-gradient(#17694f, #0f5440 55%, #0a4131);
+        --g-header: linear-gradient(#24527c, #183c5e); --header-edge: #8fb4d4; }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--sea); color: var(--text); font: 1rem/1.5 Georgia, "Times New Roman", serif; }
-.eg-menu { max-width: 760px; margin: 16px auto; padding: 16px; border: 2px solid var(--line); border-radius: 8px;
-           background: var(--frame-bg); }
-.eg-menu-card { background: var(--card); border: 2px solid var(--line); border-radius: 8px; padding: 12px 16px 16px; margin-bottom: 14px; }
+body { margin: 0; background: var(--table); color: var(--ink); font: 1rem/1.5 var(--body-font); }
+h2, h3 { font-family: var(--title-font); font-weight: 400; color: var(--title); letter-spacing: .01em; }
+.eg-menu { max-width: min(760px, calc(100% - 20px)); margin: 6px auto 22px; padding: 22px 24px; background: var(--paper); border-radius: 16px; }
+.eg-menu-card { background: var(--card); border: 2px solid var(--edge); border-radius: 16px; padding: 14px 18px 18px; margin-bottom: 16px; }
 .eg-menu > .eg-menu-card:last-child { margin-bottom: 0; }
 #egMenuCards:empty { display: none; }
 .eg-menu-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-bottom: 10px; }
 .eg-menu-top h2 { flex: 1; }
-.eg-menu-top h2, .eg-menu-get h2 { margin: 0; font-size: 1.6rem; }
-.eg-menu-done { opacity: .8; font-weight: bold; }
+.eg-menu-top h2, .eg-menu-get h2 { margin: 0; font-size: 1.7rem; line-height: 1.15; }
+.eg-menu-done { color: var(--quiet); font-weight: bold; }
 .eg-menu-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-@media (max-width: 420px) { .eg-menu-list { grid-template-columns: 1fr; } }     /* (two columns, except on the narrowest phones) */
 .eg-menu-list li.wide { grid-column: 1 / -1; }
+@media (max-width: 420px) { .eg-menu-list { grid-template-columns: 1fr; } }     /* (two columns, except on the narrowest phones) */
+@media (max-width: 599px) { .eg-menu { max-width: none; margin: 4px 6px 14px; padding: 12px 10px; } .eg-menu-card { padding: 12px; } }
 /* each package: a button like the game's mode buttons. Its text starts at the top; the circle or flag at its left
    sits in the middle. */
 .eg-menu-item { width: 100%; height: 100%; display: flex; align-items: flex-start; gap: 12px; text-align: start; font: inherit;
-                color: var(--text); background: var(--card); border: 2px solid var(--line); border-radius: 6px;
+                color: var(--ink); background: var(--g-plain); border: 2px solid var(--edge); border-radius: 12px;
                 padding: 10px 12px; min-height: 4rem; cursor: pointer; }
-.eg-menu-item:hover, .eg-menu-item:focus-visible { background: var(--accent); color: #fff; outline: none; }
-.eg-menu-item:hover .eg-menu-about, .eg-menu-item:focus-visible .eg-menu-about { color: #fff; }
-.eg-menu-item.next { background: var(--next-bg); }
-.eg-menu-item.next:hover, .eg-menu-item.next:focus-visible { background: var(--accent); }
+.eg-menu-item.done { background: var(--g-green); border-color: var(--met-line); }
+.eg-menu-item.next { background: var(--g-gold); color: var(--gold-ink); }
+.eg-menu-item.next .eg-menu-about { color: inherit; }
+.eg-menu-item:hover, .eg-menu-item:focus-visible { background: var(--hover); color: var(--hover-ink); border-color: var(--edge); outline: none; }
+.eg-menu-item:hover .eg-menu-about, .eg-menu-item:focus-visible .eg-menu-about { color: inherit; }
+.eg-menu-item:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .eg-menu-mark, .eg-menu-picture { align-self: center; }
+/* the circle, with the package's number (its key); once it's done, the badge (menu/badge.svg) in its place */
 .eg-menu-mark { flex: none; width: 2.4rem; height: 2.4rem; border-radius: 50%; display: flex; align-items: center;
-                justify-content: center; font-weight: bold; font-size: 1.1rem; border: 2px solid currentColor;
-                font-family: "EduGame Symbols", Georgia, "Times New Roman", serif; }   /* (the kit's ✓) */
+                justify-content: center; font-size: 1.2rem; line-height: 1; border: 2px solid currentColor;
+                font-family: "Singe Title", "EduGame Symbols", var(--body-font); }
+.eg-menu-item.next .eg-menu-mark { background: #fff8ef; }
+.eg-menu-item.done .eg-menu-mark { background: url(badge.svg) center / contain no-repeat; border-color: transparent; color: transparent; }
 /* a set of maps still to come ("soon" in pages.menu; Oceania was): not a button, and greyed */
 .eg-menu-soon { display: flex; align-items: flex-start; gap: 12px; height: 100%; min-height: 4rem; padding: 10px 12px;
-                border: 2px dashed var(--line); border-radius: 6px; opacity: .6; }
-.eg-menu-item.done .eg-menu-mark { background: var(--good); border-color: var(--line); color: #fff; }
+                border: 2px dashed var(--edge); border-radius: 12px; opacity: .6; }
 /* the country maps: a heading for each continent (a package's "heading"), and the map's flag in place of the circle
    (its "picture") */
-.eg-menu-heading { margin: 14px 0 6px; font-size: 1.15rem; }
+.eg-menu-heading { margin: 14px 0 6px; font-size: 1.2rem; line-height: 1.2; }
 .eg-menu-top + .eg-menu-heading { margin-top: 0; }
 .eg-menu-list + .eg-menu-heading { margin-top: 14px; }
 .eg-menu-list + .eg-menu-list { margin-top: 10px; }
 .eg-menu-picture { flex: none; width: 3.6rem; height: 2.4rem; display: flex; align-items: center; justify-content: center; }
-.eg-menu-picture img { max-width: 100%; max-height: 100%; border: 1px solid var(--line); }
+.eg-menu-picture img { max-width: 100%; max-height: 100%; border: 1px solid #0f2942; }
 .eg-menu-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
-.eg-menu-name { font-weight: bold; font-size: 1.15rem; }
-.eg-menu-about { font-size: .9rem; color: var(--muted); }
-.eg-menu-tag { display: inline-block; padding: 0 .5rem; border-radius: 4px; font-size: .75rem; font-weight: normal;
-               background: var(--accent); color: #fff; vertical-align: middle; }
-.eg-menu-item:hover .eg-menu-tag, .eg-menu-item:focus-visible .eg-menu-tag { background: #fff; color: var(--accent); }
-#egMenuMore { margin: 0 0 14px; opacity: .8; }
+.eg-menu-name { font-family: var(--title-font); font-size: 1.2rem; letter-spacing: .01em; }
+.eg-menu-about { font-size: .9rem; color: var(--quiet); }
+.eg-menu-tag { display: inline-block; padding: 1px .6rem; border-radius: 10px; font: 600 .75rem/1.5 var(--body-font);
+               background: #12395c; color: #fff8ef; vertical-align: middle; }
+#egMenuMore { margin: 0 0 14px; color: var(--quiet); }
 .eg-menu-get p, .eg-menu-get li { margin: .3rem 0; }
-.eg-menu-get a { color: var(--text); font-weight: bold; text-decoration-thickness: 2px; }
+.eg-menu-get a { color: var(--ink); font-weight: bold; text-decoration-thickness: 2px; }
+body .eg-footer, body .eg-footer a { color: var(--on-table); }
 
-/* Buttons: the kit's header (⌨ and Options; on a package's page the link back here), its Options panel and its list
-   of keys. The same as the game's: an outline in the border colour, teal on hover. */
-.eg-header .eg-options-button, .eg-header .eg-keys-button, .eg-header .eg-about-button, .eg-header .eg-menu-link, .eg-card .eg-actions button, .eg-keys .eg-keys-close {
-  font: inherit; cursor: pointer; border: 2px solid var(--line); background: var(--card); color: var(--text);
-  border-radius: 6px; padding: 6px 14px; }
-.eg-header .eg-options-button:hover, .eg-header .eg-options-button:focus-visible,
-.eg-header .eg-keys-button:hover, .eg-header .eg-keys-button:focus-visible, .eg-header .eg-about-button:hover, .eg-header .eg-about-button:focus-visible, .eg-keys .eg-keys-close:hover, .eg-keys .eg-keys-close:focus-visible,
-.eg-header .eg-menu-link:hover, .eg-header .eg-menu-link:focus-visible,
-.eg-card .eg-actions button:hover, .eg-card .eg-actions button:focus-visible { background: var(--accent); color: #fff; outline: none; }
-.eg-card .eg-actions .eg-primary { background: var(--accent); color: #fff; }
-.eg-card .eg-actions .eg-primary:hover, .eg-card .eg-actions .eg-primary:focus-visible { background: var(--accent-strong); }
-html .eg-overlay .eg-card, html[data-theme=dark] .eg-overlay .eg-card { background: var(--card); color: var(--text); border: 2px solid var(--line); border-radius: 8px;
-           font: 1rem/1.45 Georgia, "Times New Roman", serif; }
-.eg-overlay .eg-card fieldset { border-color: var(--line); }
-.eg-overlay .eg-card label { border-radius: 6px; padding-left: 6px; padding-right: 6px; }
-.eg-card label:hover, .eg-card label:focus-within { background: var(--accent-tint); }
+/* The kit's header (on a package's page, with the link back here), its Options panel, and its list of keys: the game's */
+body .eg-header { background: var(--table); color: var(--on-table); border-bottom: 0; }
+body .eg-header .eg-title { font: 400 1.5rem/1.1 var(--title-font); color: var(--on-table); }
+body .eg-header .eg-icon { border-radius: .5rem; box-shadow: 0 0 0 2px rgba(255,248,239,.35); }
+html[data-theme] .eg-header .eg-buttons button, html[data-theme] .eg-header .eg-menu-link {
+  font: inherit; cursor: pointer; background: var(--g-header); color: var(--on-table); border: 2px solid var(--header-edge); border-radius: 12px; }
+html[data-theme] .eg-header .eg-buttons button:hover, html[data-theme] .eg-header .eg-buttons button:focus-visible,
+html[data-theme] .eg-header .eg-menu-link:hover, html[data-theme] .eg-header .eg-menu-link:focus-visible { background: var(--g-gold); color: var(--gold-ink); outline: none; }
+html[data-theme] .eg-header .eg-buttons button:focus-visible, html[data-theme] .eg-header .eg-menu-link:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; }
+html[data-theme] .eg-overlay .eg-card { background: var(--card); color: var(--ink); border: 3px solid var(--edge); border-radius: 18px;
+  box-shadow: none; font: 1rem/1.45 var(--body-font); }
+.eg-overlay .eg-card fieldset { border-color: var(--edge); border-radius: 12px; }
+.eg-overlay .eg-card legend { color: var(--title); }
+.eg-overlay .eg-card label { border-radius: 8px; padding-left: 6px; padding-right: 6px; }
+.eg-overlay .eg-card label:hover, .eg-overlay .eg-card label:focus-within { background: var(--tint); }
+html[data-theme] .eg-overlay .eg-card button { font: inherit; background: var(--g-plain); color: var(--ink); border: 2px solid var(--edge); border-radius: 12px; }
+html[data-theme] .eg-overlay .eg-actions .eg-primary { background: var(--g-gold); color: var(--gold-ink); font-family: var(--title-font); }
+html[data-theme] .eg-overlay .eg-card button:hover, html[data-theme] .eg-overlay .eg-card button:focus-visible,
+html[data-theme] .eg-overlay .eg-actions .eg-primary:hover, html[data-theme] .eg-overlay .eg-actions .eg-primary:focus-visible { background: var(--hover); color: var(--hover-ink); }
+html[data-theme] .eg-overlay .eg-card button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 /* The kit's list of keys (EduGame.addKeys) is a card like the Options panel */
 .eg-keys .eg-card { max-width: 520px; }
 .eg-keys .eg-keys-close { width: 2em; padding: 2px 0; font-size: 1.1rem; line-height: 1; }
-.eg-header .eg-keys-button { padding: 6px 10px; font-weight: bold; }

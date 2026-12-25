@@ -2,10 +2,13 @@
   "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
   "name": "Afrika",
   "blurb": "Temukan negara-negara Afrika",
+  "part_groups": {
+    "Autonomous Cities": "kota otonom"
+  },
   "variants": {
     "africa_north": {
       "name": "Afrika Utara",
-      "blurb": "Temukan 6 negara Afrika Utara, dan 4 tempat milik Spanyol dan Portugal"
+      "blurb": "Temukan 6 negara Afrika Utara, dan bagian dari Spanyol dan Portugal"
     },
     "africa_west": {
       "name": "Afrika Barat",
@@ -17,7 +20,7 @@
     },
     "africa_east": {
       "name": "Afrika Timur",
-      "blurb": "Temukan 14 negara Afrika Timur, dan 2 tempat milik Prancis"
+      "blurb": "Temukan 14 negara Afrika Timur, dan bagian dari Prancis"
     },
     "africa_southern": {
       "name": "Afrika Bagian Selatan",
@@ -25,7 +28,7 @@
     },
     "africa": {
       "name": "Afrika: negara-negara PBB",
-      "blurb": "Temukan 54 negara Afrika, dan 6 tempat milik Spanyol, Portugal, dan Prancis"
+      "blurb": "Temukan 54 negara Afrika, dan bagian dari Spanyol, Portugal, dan Prancis"
     },
     "africa_all": {
       "name": "Afrika: semua negara dan wilayah",
