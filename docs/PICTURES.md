@@ -27,8 +27,10 @@ Edugame Kit's, which began as Singe Maps'.
 - **The name** isn't translated, so one set of pictures works in every language. Never put other words on them.
 - **The i is a candle,** with the flame from the Togetherings logo, shaded. The letters are like wax, a little uneven, and
   singed at the bottom.
-- **The monkey is a brown capuchin** ("singe" is French for monkey). It has a cream edge, so it stands out on any map.
-- **Each set's picture is a folded map** with the set's own places on it, and the places round them in grey.
+- **The monkey is a brown capuchin** ("singe" is French for monkey). It has a cream edge only on the whole game's picture,
+  where its dark outline wouldn't show on the blue: on a map it doesn't need one, and the edge looks rough when small.
+- **Each set's picture is a folded map** with the set's own places on it, and the places round them in grey. The blue round it
+  is room for places that cut a picture's corners round.
 - **Only a few places are coloured,** in the game's three answer colours: green, yellow, and orange. Pick medium-sized
   places that aren't next to one of the same colour or behind the name. The rest stay off-white, so the picture isn't busy.
   Physical world is the exception: it shows the biomes in their own colours.
@@ -41,5 +43,14 @@ Edugame Kit's, which began as Singe Maps'.
 
 ## Adding a set of maps
 
-Add it to `SETS` in `tools/pictures.js`, run the script, look at the picture large and at about 160 pixels wide, and add
-`"icon_wide": "art/wide/<set>.svg"` to its package in `edugame.json`.
+Add its package to `edugame.json`, then run `node tools/pictures.js`. For a set that isn't in `SETS`, the script:
+
+- shows the part of the map that the set's final review opens on (`view` in the map's settings, or the box round its places);
+- colours up to five medium-sized places, apart from each other, and not behind the name or the monkey;
+- adds the picture's names to the package in `edugame.json` (`"icon_wide"`, and `pics/<set>.svg` in `"files"`).
+
+**Look at the picture,** large and at about 160 pixels wide. To choose the places or the part of the map yourself, add the set to
+`SETS` at the top of the script and run it again. A set of globes (like Physical world) always needs an entry there.
+
+GitHub's checks (`node tools/pictures.js --check`) fail when a set has no picture, when a picture is out of date, and when a
+picture belongs to no set.
