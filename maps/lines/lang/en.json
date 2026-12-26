@@ -1,0 +1,75 @@
+{
+  "_about": "Made by tools/english_words.py for translators: change the English in settings.js or places.js.",
+  "_notes": {
+    "regions": "A blank name or capital is the same as in English: fill it in only if your language writes it another way. A blank note shows in English in the game.",
+    "models": "On the menu, for one of the games on this map.",
+    "credit": "Where the map's data comes from. Names of organizations stay as they are.",
+    "learn": "On the Learn page of this map."
+  },
+  "name": "Lines on the globe",
+  "blurb": "The Equator, the tropics, the polar circles, the Prime Meridian, the Date Line, and the poles.",
+  "credit": "The International Date Line and the land: Natural Earth (public domain). Drawn on a globe with d3-geo.",
+  "regions": {
+    "Equator": {
+      "name": "Equator",
+      "a": "Halfway between the North and South Poles: latitude 0°.",
+      "b": "It divides the Earth into the Northern and Southern Hemispheres. Days and nights there are about 12 hours long all year."
+    },
+    "Tropic of Cancer": {
+      "name": "Tropic of Cancer",
+      "a": "About 23.4° north of the Equator.",
+      "b": "The farthest north the sun is ever straight overhead, at noon on the June solstice (about 21 June)."
+    },
+    "Tropic of Capricorn": {
+      "name": "Tropic of Capricorn",
+      "a": "About 23.4° south of the Equator.",
+      "b": "The farthest south the sun is ever straight overhead, at noon on the December solstice (about 21 December). Between the two tropics are the tropics."
+    },
+    "Arctic Circle": {
+      "name": "Arctic Circle",
+      "a": "About 66.6° north of the Equator.",
+      "b": "North of it, the sun does not set for at least one day in summer, and does not rise for at least one day in winter."
+    },
+    "Antarctic Circle": {
+      "name": "Antarctic Circle",
+      "a": "About 66.6° south of the Equator.",
+      "b": "South of it, the sun does not set for at least one day in summer (December), and does not rise for at least one day in winter (June)."
+    },
+    "Prime Meridian": {
+      "name": "Prime Meridian",
+      "a": "Longitude 0°, from the North Pole to the South Pole through Greenwich in London.",
+      "b": "The line from which longitude is measured east and west, agreed in 1884. With the 180° meridian it divides the Eastern and Western Hemispheres."
+    },
+    "International Date Line": {
+      "name": "International Date Line",
+      "a": "Mostly along the 180° meridian, in the middle of the Pacific.",
+      "b": "Cross it going west and the date moves on a day; going east, it goes back a day. It bends around countries so that each one keeps a single date."
+    },
+    "North Pole": {
+      "name": "North Pole",
+      "a": "The northernmost point of the Earth, in the middle of the Arctic Ocean.",
+      "b": "The Earth turns around the line through the two poles. It lies on floating sea ice, not land."
+    },
+    "South Pole": {
+      "name": "South Pole",
+      "a": "The southernmost point of the Earth, in the middle of Antarctica.",
+      "b": "It lies on about 2,700 m of ice. A research station has stood there since 1956."
+    }
+  },
+  "learn": {
+    "heading": "Lines on the globe",
+    "headings": {
+      "a": "Where it is",
+      "b": "About it"
+    }
+  },
+  "models": {
+    "lines": {
+      "title": "Lines and poles",
+      "short": "lines and poles",
+      "add": "Lines and poles",
+      "a": "Five lines of latitude, two of longitude, and the two poles.",
+      "b": "The tropics and the polar circles move very slowly, as the Earth's tilt changes: they are drawn here where they are today."
+    }
+  }
+}

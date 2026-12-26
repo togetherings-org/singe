@@ -437,7 +437,7 @@
   "credits": [
     "Maps: Natural Earth (public domain), geoBoundaries, OCHA and the Government of Sierra Leone, the International Hydrographic Organization's limits (digitized by Rainer Sieger), HydroSHEDS, Copernicus, RESOLVE Ecoregions, the National Snow and Ice Data Center, and Peter Bird's plate model.",
     "Flags: Flagpedia and Wikimedia Commons.",
-    "Fonts: Lilita One for titles, and Noto Sans CJK for Japanese, Korean, and Chinese. The globe: d3-geo.",
+    "The globe: d3-geo.",
     "Every source, with its licence, is in CREDITS.md in Singe Maps' code."
   ],
   "menu.finish_title": "To finish this set",

@@ -1,0 +1,30 @@
+{
+  "_about": "Made by tools/english_words.py for translators: change the English in settings.js or places.js.",
+  "_notes": {
+    "regions": "A blank name or capital is the same as in English: fill it in only if your language writes it another way. A blank note shows in English in the game.",
+    "models": "On the menu, for one of the games on this map.",
+    "credit": "Where the map's data comes from. Names of organizations stay as they are.",
+    "learn": "On the Learn page of this map."
+  },
+  "name": "World",
+  "blurb": "Find the countries of the world",
+  "credit": "Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com). Borders follow Natural Earth's de facto lines. Small countries are marked with circles, and the Caribbean and the Pacific Islands are shown enlarged in the boxes below the map.",
+  "variants": {
+    "world": {
+      "name": "World: UN countries",
+      "blurb": "Find the 193 UN member countries, plus Vatican City and Palestine"
+    },
+    "world_all": {
+      "name": "World: all countries, territories, and islands",
+      "blurb": "Find every country, territory, and island of the world"
+    },
+    "world_other": {
+      "name": "World: territories and other places",
+      "blurb": "Find the places on the map of all countries and territories that are not UN countries"
+    }
+  },
+  "insets": {
+    "caribbean": "Caribbean Islands",
+    "pacific": "Pacific Islands"
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "_about": "Made by tools/english_words.py for translators: change the English in settings.js or places.js.",
+  "_notes": {
+    "regions": "A blank name or capital is the same as in English: fill it in only if your language writes it another way. A blank note shows in English in the game.",
+    "models": "On the menu, for one of the games on this map.",
+    "credit": "Where the map's data comes from. Names of organizations stay as they are.",
+    "learn": "On the Learn page of this map."
+  },
+  "name": "Japan, Korea, and Taiwan",
+  "blurb": "Find the countries of Japan, the Korean Peninsula, and Taiwan, and their neighbours, then their regions and biggest cities",
+  "credit": "Boundaries: Natural Earth 5.1.2 (public domain, naturalearthdata.com); Yanbian and Changbai from geoBoundaries (PDDL), Kaesong from geoBoundaries (CC BY 3.0 IGO, WFP and OCHA), both at geoboundaries.org. Flags: Wikipedia (public domain).",
+  "variants": {
+    "east_asia": {
+      "name": "Japan, Korea, and Taiwan"
+    },
+    "east_asia_regions": {
+      "name": "Japan, Korea, and Taiwan: regions"
+    }
+  },
+  "regions": {
+    "Japan": {
+      "name": "Japan",
+      "info": "An island country of four main islands (Honshu, Hokkaido, Kyushu, and Shikoku) and thousands of smaller ones. Its capital is Tokyo. Japan claims the southern Kuril Islands, which it calls the Northern Territories and which Russia has held since 1945, and the Liancourt Rocks (Takeshima), held by South Korea."
+    },
+    "South Korea": {
+      "name": "South Korea",
+      "info": "The Republic of Korea, the southern part of the Korean Peninsula and its islands. Its capital is Seoul. Like North Korea, it formally claims the whole peninsula. It holds the Liancourt Rocks (Dokdo), which Japan also claims."
+    },
+    "North Korea": {
+      "name": "North Korea",
+      "info": "The Democratic People's Republic of Korea (조선민주주의인민공화국), the northern part of the Korean Peninsula. Its capital is Pyongyang. Like South Korea, it formally claims the whole peninsula. The two have been divided since 1945; the Korean War (1950–1953) ended with an armistice, not a peace treaty, along the Demilitarized Zone."
+    },
+    "Taiwan": {
+      "name": "Taiwan",
+      "capital": "Taipei",
+      "info": "Governed as the Republic of China, from Taipei. The People's Republic of China claims it as one of its provinces. With Taiwan come the Penghu Islands in the strait; Kinmen and Matsu, off China's coast, are governed from Taipei too. On the regions map, Taiwan is one region.",
+      "capital_info": "The capital of Taiwan. New Taipei, the city all round it, has more people."
+    },
+    "China": {
+      "name": "China",
+      "info": "The People's Republic of China; only its part near Korea, Japan, and Taiwan is on this map. Its capital, Beijing, is off the map, to the west. On the regions map, only Yanbian and Changbai, its two Korean autonomous areas, are places."
+    },
+    "Russia": {
+      "name": "Russia",
+      "info": "Only Russia's Far East is on this map: Primorye, Sakhalin, and the Kuril Islands. Its capital, Moscow, is far to the west. The four southern Kuril Islands, which Japan claims, are part of Russia on this map of countries and a place of their own on the regions map."
+    },
+    "Hokkaido": {
+      "name": "Hokkaido",
+      "capital": "Sapporo",
+      "info": "Japan's northern main island and the second largest. It was the land of the Ainu, its Indigenous people, before Japan settled it from the 1870s. Hokkaido is both an island and one of Japan's regions.",
+      "capital_info": "The biggest city of Hokkaido and Japan's fifth biggest."
+    },
+    "Honshu": {
+      "name": "Honshu",
+      "info": "Japan's main island, the largest, where most Japanese people live. It is made of five regions: Tōhoku, Kantō, Chūbu, Kansai, and Chūgoku. Click its dashed outline to choose the whole island."
+    },
+    "Tōhoku": {
+      "name": "Tōhoku",
+      "capital": "Sendai",
+      "info": "The north-east of Honshu (\"Tōhoku\" means north-east): six prefectures of mountains, rice farming, and a long Pacific coast hit by the earthquake and tsunami of 2011.",
+      "capital_info": "The biggest city of Tōhoku."
+    },
+    "Kantō": {
+      "name": "Kantō",
+      "capital": "Tokyo",
+      "info": "The plain round Tokyo Bay, the most populous region of Japan, with Tokyo, Yokohama, and Saitama. Tokyo's Izu Islands are part of it.",
+      "capital_info": "The capital of Japan, and its biggest city."
+    },
+    "Chūbu": {
+      "name": "Chūbu",
+      "capital": "Nagoya",
+      "info": "The middle of Honshu (\"Chūbu\" means middle part), from the Sea of Japan to the Pacific, with the Japanese Alps and Mount Fuji, Japan's highest mountain. Sado Island is part of it.",
+      "capital_info": "The biggest city of Chūbu."
+    },
+    "Kansai": {
+      "name": "Kansai",
+      "capital": "Osaka",
+      "info": "The west of central Honshu, also called Kinki (近畿), with Osaka, Kyoto, and Kobe. Kyoto was Japan's capital for over a thousand years, and Nara before it. Awaji Island, between Honshu and Shikoku, is part of Kansai.",
+      "capital_info": "The biggest city of Kansai."
+    },
+    "Chūgoku": {
+      "name": "Chūgoku",
+      "capital": "Hiroshima",
+      "info": "The western end of Honshu. Its name, \"middle country\", is written like China's in Japanese, but means a region between the old capital and Kyushu.",
+      "capital_info": "The biggest city of Chūgoku, destroyed by an atomic bomb in 1945 and rebuilt."
+    },
+    "Shikoku": {
+      "name": "Shikoku",
+      "capital": "Matsuyama",
+      "info": "The smallest of Japan's four main islands. Its name means \"four provinces\", its four prefectures today. Shikoku is both an island and one of Japan's regions.",
+      "capital_info": "The biggest city of Shikoku. Takamatsu has the national government's offices for the island."
+    },
+    "Kyushu": {
+      "name": "Kyushu",
+      "capital": "Fukuoka",
+      "info": "The southernmost of Japan's four main islands, closest to Korea and China, and long Japan's gate to them. Kyushu is both an island and one of Japan's regions (often counted with Okinawa).",
+      "capital_info": "The biggest city of Kyushu."
+    },
+    "Tsushima": {
+      "name": "Tsushima",
+      "capital": "Izuhara",
+      "info": "Islands in the Korea Strait, halfway between Kyushu and Korea, part of Nagasaki Prefecture. For centuries the lords of Tsushima handled Japan's trade and relations with Korea.",
+      "capital_info": "The main town of Tsushima."
+    },
+    "Okinawa Island": {
+      "name": "Okinawa Island",
+      "capital": "Naha",
+      "info": "The largest of the Ryukyu Islands, with Naha, the capital of Okinawa Prefecture. \"Okinawa\" can mean this island, the islands round it, or the whole prefecture.",
+      "capital_info": "The capital of Okinawa Prefecture, and the biggest city of the Ryukyu Islands."
+    },
+    "Ryukyu Islands": {
+      "name": "Ryukyu Islands",
+      "capital": "Miyakojima",
+      "info": "A chain of islands from Kyushu almost to Taiwan: the Amami Islands (part of Kagoshima Prefecture), the Okinawa Islands, and the Miyako and Yaeyama Islands. They were the Ryukyu Kingdom until Japan took it over in 1879, and have their own languages. Okinawa Island is a place of its own on this map: click the dashed outline for the whole chain. The flag is Okinawa Prefecture's, which does not cover the Amami Islands.",
+      "capital_info": "The biggest city of the Ryukyu Islands outside Okinawa Island, on Miyako Island. Ishigaki, in the Yaeyama Islands, is nearly as big."
+    },
+    "Ogasawara Islands": {
+      "name": "Ogasawara Islands",
+      "capital": "Chichijima",
+      "info": "Also called the Bonin Islands: islands far out in the Pacific, about 1,000 km south of Tokyo, of which they are a part, with the Volcano Islands (Iwo Jima). The two smallest, Okinotorishima and Minami-Torishima, are off this map.",
+      "capital_info": "The main island and village of the Ogasawara Islands."
+    },
+    "Northern Territories/South Kurils": {
+      "name": "Northern Territories/South Kurils",
+      "capital": "Yuzhno-Kurilsk",
+      "info": "Four islands at the south end of the Kuril chain: Iturup (Etorofu), Kunashir (Kunashiri), Shikotan, and the Habomai Islands. The Soviet Union took them in 1945 and Russia holds them; Japan claims them as part of Hokkaido. Their two names are the two countries' names for them.",
+      "capital_info": "The biggest town of the four islands, on Kunashir."
+    },
+    "Gwanseo": {
+      "name": "Gwanseo",
+      "capital": "Pyongyang",
+      "info": "North-western Korea, the old province of Pyeongan: today North and South Pyongan, Chagang, Pyongyang, and Nampo, in North Korea. The name means \"west of the pass\".",
+      "capital_info": "The capital of North Korea, and the biggest city of Gwanseo. It was the old seat of Pyeongan Province too."
+    },
+    "Gwanbuk": {
+      "name": "Gwanbuk",
+      "capital": "Hamhung",
+      "info": "North-eastern Korea, the old province of Hamgyeong: today North and South Hamgyong, Ryanggang, and Rason, in North Korea. The name means \"north of the pass\"; its southern half was also called Gwannam. Many of the Koreans of Yanbian, in China, came from here.",
+      "capital_info": "The biggest city of Gwanbuk, and the old seat of Hamgyeong Province."
+    },
+    "Haeseo": {
+      "name": "Haeseo",
+      "capital": "Sariwon",
+      "info": "The old province of Hwanghae, today North and South Hwanghae, in North Korea. The name means \"west of the sea\" (of Gyeonggi Bay).",
+      "capital_info": "The biggest city of Haeseo. Haeju, the old seat of Hwanghae Province, is a little smaller."
+    },
+    "Gwandong": {
+      "name": "Gwandong",
+      "capital": "Wonju",
+      "info": "Eastern Korea, the old province of Gangwon, split between the two Koreas: Gangwon State in the South and Kangwon Province in the North. The Taebaek Mountains divide it into Yeongseo (west) and Yeongdong (east).",
+      "capital_info": "The biggest city of Gangwon State, and the old seat of Gangwon Province. Wonsan, in the North, is about as big."
+    },
+    "Gyeonggi": {
+      "name": "Gyeonggi",
+      "capital": "Seoul",
+      "info": "The lands round the capital (\"Gyeonggi\" means the capital's surroundings): today Seoul, Incheon, and Gyeonggi Province in the South, and Kaesong, in the North, which was Korea's capital under the Goryeo kingdom.",
+      "capital_info": "The capital of South Korea, and its biggest city. It was the capital of the Joseon kingdom too, as Hanseong."
+    },
+    "Hoseo": {
+      "name": "Hoseo",
+      "capital": "Daejeon",
+      "info": "The old province of Chungcheong: today North and South Chungcheong, Daejeon, and Sejong, the new administrative capital, in South Korea. The name means \"west of the lake\".",
+      "capital_info": "The biggest city of Hoseo."
+    },
+    "Honam": {
+      "name": "Honam",
+      "capital": "Gwangju",
+      "info": "South-western Korea, the old province of Jeolla: today Jeonbuk State and Jeonnam-Gwangju (Gwangju and South Jeolla, joined in 2026), in South Korea. The name means \"south of the lake\". Its many islands and rice plains made it Korea's granary.",
+      "capital_info": "The biggest city of Honam."
+    },
+    "Yeongnam": {
+      "name": "Yeongnam",
+      "capital": "Busan",
+      "info": "South-eastern Korea, the old province of Gyeongsang: today North and South Gyeongsang, Busan, Daegu, and Ulsan, in South Korea, with Ulleungdo island. The name means \"south of the mountain passes\".",
+      "capital_info": "The biggest city of Yeongnam, and South Korea's second biggest."
+    },
+    "Jeju": {
+      "capital": "Jeju City",
+      "info": "South Korea's largest island, with Hallasan, the country's highest mountain. Once the kingdom of Tamna, then part of Jeolla, it has been a province of its own since 1946, and has its own language.",
+      "capital_info": "The biggest city of Jeju."
+    },
+    "Yanbian": {
+      "name": "Yanbian",
+      "capital": "Yanji",
+      "info": "Yanbian Korean Autonomous Prefecture, in China's Jilin Province, across the Tumen River from North Korea. Most of its Koreans descend from people who came from Hamgyeong after a famine in 1869–1870, and later under Japanese rule; today they are about a third of its people. Much earlier, the land was part of Goguryeo and the heart of Balhae.",
+      "capital_info": "The capital and biggest city of Yanbian."
+    },
+    "Changbai": {
+      "name": "Changbai",
+      "capital": "Changbai",
+      "info": "Changbai Korean Autonomous County, in China's Jilin Province, on the Yalu River across from Hyesan, North Korea. It is named after the Changbai Mountains (Paektu in Korean).",
+      "capital_info": "The county town of Changbai."
+    }
+  }
+}

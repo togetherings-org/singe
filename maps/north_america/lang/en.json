@@ -1,0 +1,61 @@
+{
+  "_about": "Made by tools/english_words.py for translators: change the English in settings.js or places.js.",
+  "_notes": {
+    "regions": "A blank name or capital is the same as in English: fill it in only if your language writes it another way. A blank note shows in English in the game.",
+    "models": "On the menu, for one of the games on this map.",
+    "credit": "Where the map's data comes from. Names of organizations stay as they are.",
+    "learn": "On the Learn page of this map."
+  },
+  "name": "North America",
+  "blurb": "Find the countries of North America",
+  "credit": "Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth's de facto lines. Small countries and islands are marked with circles.",
+  "variants": {
+    "north_america_north": {
+      "name": "North America",
+      "blurb": "Find the 3 countries of North America",
+      "credit": "Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth's de facto lines. Small countries and islands are marked with circles. The map is cut off in the far north and west."
+    },
+    "north_america_central": {
+      "name": "Central America",
+      "blurb": "Find the 7 countries of Central America, and parts of Colombia"
+    },
+    "north_america_greater_antilles": {
+      "name": "Caribbean: Greater Antilles and Lucayan Archipelago",
+      "blurb": "Find the 5 countries of the Greater Antilles and the Lucayan Archipelago"
+    },
+    "north_america_lesser_antilles": {
+      "name": "Caribbean: Lesser Antilles",
+      "blurb": "Find the 8 countries of the Lesser Antilles, and parts of France and the Netherlands"
+    },
+    "north_america": {
+      "name": "North America: UN countries",
+      "blurb": "Find the 23 countries of North America, and parts of France, the Netherlands, and Colombia",
+      "credit": "Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth's de facto lines. Small countries and islands are marked with circles. The map is cut off in the far north and west, and the Lesser Antilles are shown enlarged in a box."
+    },
+    "north_america_all": {
+      "name": "North America: all countries and territories",
+      "blurb": "Find every country and territory of North America",
+      "credit": "Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth's de facto lines. Small countries and islands are marked with circles. The map is cut off in the far north and west, and the Lesser Antilles are shown enlarged in a box."
+    }
+  },
+  "part_groups": {
+    "Caribbean Netherlands": "Caribbean Netherlands"
+  },
+  "regions": {
+    "Aruba": {
+      "info": "A country within the Kingdom of the Netherlands, off the coast of Venezuela; it is on the South America maps too."
+    },
+    "Bonaire": {
+      "info": "A Dutch special municipality off the coast of Venezuela; it is on the South America maps too."
+    },
+    "Curaçao": {
+      "info": "A country within the Kingdom of the Netherlands, off the coast of Venezuela; it is on the South America maps too."
+    },
+    "San Andrés and Providencia": {
+      "info": "Islands in the Caribbean Sea, off the coast of Nicaragua: a department of Colombia. It is on the South America map of all countries and territories too."
+    },
+    "Trinidad and Tobago": {
+      "info": "Its islands lie just off South America, so it is on the South America maps too."
+    }
+  }
+}

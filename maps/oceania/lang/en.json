@@ -1,0 +1,54 @@
+{
+  "_about": "Made by tools/english_words.py for translators: change the English in settings.js or places.js.",
+  "_notes": {
+    "regions": "A blank name or capital is the same as in English: fill it in only if your language writes it another way. A blank note shows in English in the game.",
+    "models": "On the menu, for one of the games on this map.",
+    "credit": "Where the map's data comes from. Names of organizations stay as they are.",
+    "learn": "On the Learn page of this map."
+  },
+  "name": "Oceania",
+  "blurb": "Find the countries of Oceania",
+  "credit": "Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth's de facto lines. Small countries and islands are marked with circles, and a dashed outline goes round each group of islands: a click anywhere inside it counts.",
+  "variants": {
+    "oceania_melanesia": {
+      "name": "Australia and Melanesia",
+      "blurb": "Find the 7 countries of Australia and Melanesia, with Indonesia and Timor-Leste"
+    },
+    "oceania_micronesia": {
+      "name": "Micronesia",
+      "blurb": "Find the 5 countries of Micronesia, and parts of Japan"
+    },
+    "oceania_polynesia": {
+      "name": "Polynesia",
+      "blurb": "Find the 4 countries of Polynesia, and parts of the United States and Chile",
+      "credit": "Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth's de facto lines. Small countries and islands are marked with circles, and a dashed outline goes round each group of islands: a click anywhere inside it counts. The map crosses the 180th meridian; Easter Island/Rapa Nui is shown in a box at its east edge."
+    },
+    "oceania": {
+      "name": "Oceania: UN countries",
+      "blurb": "Find the 16 countries of Oceania (with Indonesia and Timor-Leste), and parts of the United States, Chile, and Japan",
+      "credit": "Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth's de facto lines. Small countries and islands are marked with circles, and a dashed outline goes round each group of islands: a click anywhere inside it counts. The map crosses the 180th meridian; Easter Island/Rapa Nui is shown in a box at its east edge."
+    },
+    "oceania_all": {
+      "name": "Oceania: all countries and territories",
+      "blurb": "Find every country and territory of Oceania",
+      "credit": "Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth's de facto lines. Small countries and islands are marked with circles, and a dashed outline goes round each group of islands: a click anywhere inside it counts. The map crosses the 180th meridian; Easter Island/Rapa Nui is shown in a box at its east edge."
+    }
+  },
+  "regions": {
+    "Hawaii": {
+      "info": "A state of the United States. Geographically in Polynesia, at the northern corner of the Polynesian Triangle."
+    },
+    "Indonesia": {
+      "info": "Jakarta is the capital. A new capital, Nusantara, is being built on Borneo; the move is planned but hasn't happened yet. Indonesia is in both Asia and Oceania: most of it is in Asia, but Western New Guinea (its Papua provinces), on the island of New Guinea, is usually counted in Oceania. These maps are cut off west of Bali."
+    },
+    "Kiribati": {
+      "info": "Formerly the Gilbert Islands (until 1979). Its islands are spread over about 4,000 km of ocean, on both sides of 180°: the Gilbert Islands (with Tarawa), the Phoenix Islands, and the Line Islands."
+    },
+    "New Zealand": {
+      "info": "The Cook Islands, Niue, and Tokelau are separate places on the maps of all countries and territories. Usually counted with Australia, as Australasia; on these maps it is in Polynesia, at the south-west corner of the Polynesian Triangle (Hawaii, New Zealand, and Easter Island): the Māori are a Polynesian people."
+    },
+    "Timor-Leste": {
+      "info": "Also known as East Timor. Timor-Leste is usually counted in Asia (it is a member of ASEAN), but it lies close to Australia and is sometimes counted in Oceania."
+    }
+  }
+}

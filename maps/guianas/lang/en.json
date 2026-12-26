@@ -1,0 +1,46 @@
+{
+  "_about": "Made by tools/english_words.py for translators: change the English in settings.js or places.js.",
+  "_notes": {
+    "regions": "A blank name or capital is the same as in English: fill it in only if your language writes it another way. A blank note shows in English in the game.",
+    "models": "On the menu, for one of the games on this map.",
+    "credit": "Where the map's data comes from. Names of organizations stay as they are.",
+    "learn": "On the Learn page of this map."
+  },
+  "name": "The Guianas",
+  "blurb": "Find the five Guianas, between the Orinoco and the Amazon, their capitals, flags, and languages",
+  "credit": "Boundaries: Natural Earth 5.1.2 (public domain, naturalearthdata.com), Guayana's three states joined. Flags: Wikipedia (public domain; Bolívar State's by its authors on Wikimedia Commons, CC BY-SA 3.0).",
+  "regions": {
+    "Guayana (Venezuela)": {
+      "name": "Guayana (Venezuela)",
+      "capital": "Ciudad Bolívar",
+      "info": "Venezuela's Guayana Region, south and east of the Orinoco: the states of Amazonas, Bolívar, and Delta Amacuro. Once the Spanish province of Guayana, it is the old \"Spanish Guiana\". Its main official language is Spanish; Indigenous languages such as Warao, Pemon, and Yanomami are spoken too.\n\nVenezuela also claims the land of Guyana west of the Essequibo River, about two thirds of Guyana, which it calls Guayana Esequiba. Guyana holds it, under an 1899 arbitration award, and took the case to the International Court of Justice in 2018. This map shows Guyana as it is governed.\n\nThe flag is Bolívar State's (adopted in 2000), the region's most populous state: the region has no flag of its own.",
+      "capital_info": "The capital of Bolívar State, and of Spanish Guayana when it was called Angostura. Ciudad Guayana is the region's biggest city.",
+      "language": "Spanish"
+    },
+    "Guyana": {
+      "info": "Formerly British Guiana (until 1966), made from the Dutch colonies of Essequibo, Demerara, and Berbice. Its official language is English, the only South American country where it is; most people also speak Guyanese Creole, and Indigenous languages and Caribbean Hindustani are spoken too.",
+      "capital_info": "The capital and biggest city of Guyana.",
+      "language": "English"
+    },
+    "Suriname": {
+      "name": "Suriname",
+      "info": "Formerly Dutch Guiana (until 1975). Its official language is Dutch; Sranan Tongo is spoken by most people, and Sarnami Hindustani, Javanese, and Maroon and Indigenous languages are spoken too.\n\nSuriname has two border disputes: with Guyana over the Tigri Area (New River Triangle), and with France over the land between the Litani and Marouini rivers in the south of French Guiana. This map shows the borders as they are governed.",
+      "capital_info": "The capital and biggest city of Suriname.",
+      "language": "Dutch"
+    },
+    "French Guiana": {
+      "name": "French Guiana",
+      "capital": "Cayenne",
+      "info": "An overseas department and region of France, so part of France and of the European Union. Its official language is French; French Guianese Creole is widely spoken, and Maroon and Indigenous languages too. The flag shown is French Guiana's own; France's is its official one.",
+      "capital_info": "The capital of French Guiana. Saint-Laurent-du-Maroni, on the Suriname border, is nearly as big.",
+      "language": "French"
+    },
+    "Amapá (Brazil)": {
+      "name": "Amapá (Brazil)",
+      "capital": "Macapá",
+      "info": "A state of Brazil, north of the Amazon's mouth: the old \"Portuguese Guiana\". France claimed much of it until an arbitration in 1900 gave it to Brazil. Its official language is Portuguese; Indigenous languages and Karipúna Creole (Kheuól) are spoken too.",
+      "capital_info": "The capital and biggest city of Amapá, on the Equator and the Amazon.",
+      "language": "Portuguese"
+    }
+  }
+}

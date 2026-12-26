@@ -42,6 +42,13 @@ SINGE uses `major.minor.patch` version numbers. Builds made before versioning (v
   back to their real places as the map is zoomed in. This is worked out for every map and window, in place of moves set by hand.
 
 ### Everything else
+- **Easier to read:** the menus, notes, and questions are in Atkinson Hyperlegible Next, a font made for people with low vision,
+  in place of whatever font the device has. Titles keep the lettering of the name. Each zip is about 40 KB bigger.
+- **Edugame Kit 0.11.1** (was 0.10.0), for the font. About is shorter, with its credits folded, and lists the fonts by itself.
+- **The spreadsheets for translators have everything again:** every place's name, capital, and notes on every map, with the English
+  beside them. They had only the menus and messages. There's one for French now too. `tools/english_words.py` writes the maps' English
+  for them, in place of `tools/review_files.py`.
+- **French is marked as a draft** in its file and its spreadsheet, since no fluent speaker has checked it. Players don't see that.
 - **Dark on a dark device** (#34): Singe Maps now starts on the kit's Automatic theme, so it opens in its dark colours
   on a device set to dark. Anyone who has chosen a theme in Options keeps it. (It had its dark theme already; it
   started on light.)

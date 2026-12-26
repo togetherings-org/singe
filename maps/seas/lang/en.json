@@ -1,0 +1,500 @@
+{
+  "_about": "Made by tools/english_words.py for translators: change the English in settings.js or places.js.",
+  "_notes": {
+    "regions": "A blank name or capital is the same as in English: fill it in only if your language writes it another way. A blank note shows in English in the game.",
+    "models": "On the menu, for one of the games on this map.",
+    "credit": "Where the map's data comes from. Names of organizations stay as they are.",
+    "learn": "On the Learn page of this map."
+  },
+  "name": "Seas and coasts",
+  "blurb": "The 20 major seas ocean by ocean, the straits and canals that join them, and the great islands, reefs, peninsulas, and capes.",
+  "credit": "Limits of the seas and oceans: International Hydrographic Organization, Limits of Oceans and Seas (1953), digitized by Rainer Sieger, PANGAEA (CC BY 3.0). Land, straits, canals, reefs, islands, peninsulas, and capes: Natural Earth (public domain). Drawn on a globe with d3-geo. Some seas include the smaller seas next to them: each sea's \"Its ocean\" says which.",
+  "regions": {
+    "Atlantic Ocean": {
+      "name": "Atlantic Ocean",
+      "a": "Between the Americas, Europe, and Africa.",
+      "b": "The second largest ocean.",
+      "c": "The seas of the Atlantic are the first box."
+    },
+    "Pacific Ocean": {
+      "name": "Pacific Ocean",
+      "a": "Between Asia, Oceania, and the Americas.",
+      "b": "The largest and deepest ocean.",
+      "c": "The seas of the Pacific are the second box."
+    },
+    "Indian Ocean": {
+      "name": "Indian Ocean",
+      "a": "Between Africa, Asia, and Australia.",
+      "b": "The warmest ocean.",
+      "c": "The seas of the Indian Ocean are the third box."
+    },
+    "Arctic Ocean": {
+      "name": "Arctic Ocean",
+      "a": "Around the North Pole.",
+      "b": "The smallest ocean, covered by sea ice much of the year.",
+      "c": "None of its seas are among the 20 major seas."
+    },
+    "Southern Ocean": {
+      "name": "Southern Ocean",
+      "a": "Around Antarctica.",
+      "b": "Home of the strongest current on Earth.",
+      "c": "None of its seas are among the 20 major seas."
+    },
+    "Mediterranean Sea": {
+      "name": "Mediterranean Sea",
+      "a": "Between Europe, Africa, and Asia, joined to the ocean by the narrow Strait of Gibraltar.",
+      "b": "Its name means \"in the middle of the land\". Its shores were home to ancient Egypt, Greece, and Rome.",
+      "c": "The Atlantic. This map includes its smaller seas, like the Adriatic and the Aegean, and the Sea of Marmara."
+    },
+    "Black Sea": {
+      "name": "Black Sea",
+      "a": "Between Europe and Asia, joined to the Mediterranean by the Bosporus at Istanbul.",
+      "b": "Below about 150 m its water has almost no oxygen, so old shipwrecks stay well preserved.",
+      "c": "The Atlantic, through the Mediterranean. The Sea of Azov is drawn with it."
+    },
+    "Baltic Sea": {
+      "name": "Baltic Sea",
+      "a": "In northern Europe, between Scandinavia, Finland, the Baltic states, Poland, and Germany.",
+      "b": "Its water is brackish: much less salty than the ocean, because so many rivers flow into it.",
+      "c": "The Atlantic, through the straits of Denmark and the North Sea."
+    },
+    "North Sea": {
+      "name": "North Sea",
+      "a": "Between Great Britain, Norway, Denmark, Germany, the Netherlands, Belgium, and France.",
+      "b": "Shallow and stormy, rich in fish, oil, and gas, and lined with wind farms.",
+      "c": "The Atlantic. The Skagerrak, between Norway and Denmark, is drawn with it."
+    },
+    "Caribbean Sea": {
+      "name": "Caribbean Sea",
+      "a": "Between Central America, South America, and the islands of the Caribbean.",
+      "b": "Warm and clear, with coral reefs. Hurricanes cross it from June to November.",
+      "c": "The Atlantic. The Panama Canal joins it to the Pacific."
+    },
+    "Gulf of Mexico": {
+      "name": "Gulf of Mexico",
+      "a": "Between the United States, Mexico, and Cuba.",
+      "b": "A large, nearly enclosed basin. The Mississippi flows into it, and many oil platforms stand in it.",
+      "c": "The Atlantic, through the Florida Straits and the Yucatán Channel. Since 2025 the United States government calls it the Gulf of America."
+    },
+    "Hudson Bay": {
+      "name": "Hudson Bay",
+      "a": "A huge inland sea in northern Canada.",
+      "b": "Frozen for about half the year: polar bears hunt seals on its ice.",
+      "c": "Counted with the Atlantic here, which it opens to through Hudson Strait. Some count it with the Arctic Ocean."
+    },
+    "Gulf of Guinea": {
+      "name": "Gulf of Guinea",
+      "a": "Off West Africa, where the Equator and the Prime Meridian cross.",
+      "b": "Rivers such as the Niger and the Volta flow into it, and it has oil and rich fishing grounds.",
+      "c": "The Atlantic. Sierra Leone's coast is a little to the north-west of it."
+    },
+    "Red Sea": {
+      "name": "Red Sea",
+      "a": "Between Africa and the Arabian Peninsula.",
+      "b": "One of the saltiest seas, with coral reefs. The Suez Canal joins it to the Mediterranean.",
+      "c": "The Indian Ocean, through the strait of Bab-el-Mandeb. The Gulf of Suez and the Gulf of Aqaba, at its north end, are drawn with it."
+    },
+    "Persian Gulf/Arabian Gulf": {
+      "name": "Persian Gulf/Arabian Gulf",
+      "a": "Between the Arabian Peninsula and Iran.",
+      "b": "Shallow and warm. Much of the world's oil is shipped out of it through the Strait of Hormuz.",
+      "c": "The Indian Ocean. Iran and most of the world call it the Persian Gulf; the Arab countries on its shores call it the Arabian Gulf."
+    },
+    "Arabian Sea": {
+      "name": "Arabian Sea",
+      "a": "Between the Arabian Peninsula, Pakistan, and India.",
+      "b": "Its monsoon winds change direction with the seasons, which traders have used for sailing for thousands of years.",
+      "c": "The Indian Ocean. The Gulf of Oman and the Gulf of Aden, its two arms, are drawn with it."
+    },
+    "Bay of Bengal": {
+      "name": "Bay of Bengal",
+      "a": "Between India, Bangladesh, Myanmar, and Sri Lanka.",
+      "b": "The largest bay in the world. The Ganges and the Brahmaputra flow into it through the largest river delta in the world.",
+      "c": "The Indian Ocean."
+    },
+    "South China Sea": {
+      "name": "South China Sea",
+      "a": "Between China, Vietnam, the Philippines, Malaysia, and Borneo.",
+      "b": "One of the busiest shipping routes in the world. Several countries claim its islands and waters.",
+      "c": "The Pacific. The Gulf of Thailand, the Gulf of Tonkin, and the Natuna Sea are drawn with it. The Philippines calls its eastern part the West Philippine Sea, and Vietnam calls it the East Sea."
+    },
+    "East China Sea": {
+      "name": "East China Sea",
+      "a": "Between China, Korea, the southern islands of Japan, and Taiwan.",
+      "b": "Shallow, over a wide continental shelf. The Yangtze flows into it near Shanghai.",
+      "c": "The Pacific. The Taiwan Strait is drawn with it."
+    },
+    "Sea of Japan/East Sea": {
+      "name": "Sea of Japan/East Sea",
+      "a": "Between Japan, Korea, and Russia.",
+      "b": "Almost closed in, joined to the ocean only by narrow straits.",
+      "c": "The Pacific. Japan and most of the world call it the Sea of Japan; Korea calls it the East Sea. The Strait of Tartary, in its north, is drawn with it."
+    },
+    "Philippine Sea": {
+      "name": "Philippine Sea",
+      "a": "East of the Philippines and Taiwan, and south of Japan.",
+      "b": "It lies over the Philippine Sea Plate. The Mariana Trench, the deepest place in the ocean, is at its eastern edge.",
+      "c": "The Pacific."
+    },
+    "Bering Sea": {
+      "name": "Bering Sea",
+      "a": "Between the far east of Russia and Alaska, north of the Aleutian Islands.",
+      "b": "Rich in fish. The Bering Strait at its north joins it to the Arctic Ocean, between Asia and North America.",
+      "c": "The Pacific. The Gulf of Anadyr is drawn with it."
+    },
+    "Sea of Okhotsk": {
+      "name": "Sea of Okhotsk",
+      "a": "Between the far east of Russia, Kamchatka, the Kuril Islands, and Hokkaido.",
+      "b": "Much of it freezes in winter: its sea ice reaches further south than any other in the northern hemisphere.",
+      "c": "The Pacific."
+    },
+    "Coral Sea": {
+      "name": "Coral Sea",
+      "a": "Off north-east Australia, west of Vanuatu and New Caledonia.",
+      "b": "Home of the Great Barrier Reef, the largest system of coral reefs in the world.",
+      "c": "The Pacific."
+    },
+    "Tasman Sea": {
+      "name": "Tasman Sea",
+      "a": "Between Australia and New Zealand.",
+      "b": "Australians and New Zealanders call it \"the ditch\". It lies over part of Zealandia, the sunken continent.",
+      "c": "The Pacific. Bass Strait, between Australia and Tasmania, is drawn with it."
+    },
+    "Bosporus and Dardanelles": {
+      "name": "Bosporus and Dardanelles",
+      "a": "Two narrow straits in Türkiye, with the small Sea of Marmara between them. The Bosporus runs through Istanbul.",
+      "b": "They join the Black Sea to the Mediterranean, and divide Europe from Asia. Every ship between the Black Sea and the rest of the world passes through them."
+    },
+    "Danish Straits": {
+      "name": "Danish Straits",
+      "a": "Between Denmark and Sweden: the Øresund and the Great and Little Belts.",
+      "b": "They join the Baltic Sea to the North Sea, and so to the Atlantic. A bridge and tunnel now cross the Øresund between Copenhagen and Malmö."
+    },
+    "Strait of Gibraltar": {
+      "name": "Strait of Gibraltar",
+      "a": "Between Spain in Europe and Morocco in Africa, about 14 km wide at its narrowest.",
+      "b": "It joins the Mediterranean Sea to the Atlantic Ocean. The ancient Greeks called its two rocks the Pillars of Hercules."
+    },
+    "Strait of Hormuz": {
+      "name": "Strait of Hormuz",
+      "a": "Between Iran and the tip of Oman's Musandam Peninsula.",
+      "b": "It joins the Persian Gulf to the Gulf of Oman and the Arabian Sea. About a fifth of the world's oil is shipped through it."
+    },
+    "Bab-el-Mandeb": {
+      "name": "Bab-el-Mandeb",
+      "a": "Between Yemen in Asia and Djibouti and Eritrea in Africa.",
+      "b": "It joins the Red Sea to the Gulf of Aden and the Indian Ocean. Its name means \"gate of grief\" in Arabic, for its dangers to sailors."
+    },
+    "Strait of Malacca": {
+      "name": "Strait of Malacca",
+      "a": "Between the Malay Peninsula and the island of Sumatra; the Singapore Strait at its southern end is drawn with it.",
+      "b": "It joins the Indian Ocean to the South China Sea and the Pacific. It is one of the busiest shipping routes in the world."
+    },
+    "Strait of Dover": {
+      "name": "Strait of Dover",
+      "a": "Between England and France, about 33 km wide.",
+      "b": "It joins the English Channel to the North Sea. The Channel Tunnel runs under it, and on a clear day you can see France from the white cliffs of Dover."
+    },
+    "Bering Strait": {
+      "name": "Bering Strait",
+      "a": "Between Russia's Chukotka in Asia and Alaska in North America, about 82 km wide.",
+      "b": "It joins the Pacific to the Arctic Ocean. In the last ice age it was dry land, and the first people to reach the Americas probably crossed it."
+    },
+    "Drake Passage": {
+      "name": "Drake Passage",
+      "a": "Between Cape Horn at the tip of South America and the Antarctic Peninsula.",
+      "b": "It joins the Atlantic to the Pacific through the Southern Ocean, and is known for some of the roughest seas in the world."
+    },
+    "Strait of Magellan": {
+      "name": "Strait of Magellan",
+      "a": "Through the far south of Chile, between the mainland and Tierra del Fuego.",
+      "b": "It joins the Atlantic to the Pacific. Ferdinand Magellan sailed through it in 1520, on the first voyage around the world."
+    },
+    "Suez Canal": {
+      "name": "Suez Canal",
+      "a": "In Egypt, across the narrow land between Africa and Asia.",
+      "b": "Opened in 1869, it joins the Mediterranean to the Red Sea, so ships between Europe and Asia no longer have to sail around Africa."
+    },
+    "Panama Canal": {
+      "name": "Panama Canal",
+      "a": "Across Panama, the narrowest part of the Americas.",
+      "b": "Opened in 1914, it joins the Atlantic (the Caribbean Sea) to the Pacific. Locks lift ships up to a lake in the middle and down again."
+    },
+    "Sumatra": {
+      "name": "Sumatra",
+      "a": "In Indonesia, west of Java and Borneo, across the Equator.",
+      "b": "The sixth largest island in the world, and the fifth most populous. Its rainforests are home to orangutans, tigers, and elephants."
+    },
+    "Honshu": {
+      "name": "Honshu",
+      "a": "The main island of Japan.",
+      "b": "The seventh largest island in the world, and the second most populous. Tokyo, Osaka, and Mount Fuji are on it."
+    },
+    "Java": {
+      "name": "Java",
+      "a": "In Indonesia, south of Borneo.",
+      "b": "The most populous island in the world: more than half of all Indonesians live on it, as does Jakarta, the capital."
+    },
+    "Madagascar": {
+      "name": "Madagascar",
+      "a": "In the Indian Ocean, off the south-east coast of Africa.",
+      "b": "The fourth largest island in the world. It split from Africa and India long ago, so most of its plants and animals, like lemurs, live nowhere else."
+    },
+    "Borneo": {
+      "name": "Borneo",
+      "a": "In Southeast Asia, shared by Indonesia, Malaysia, and Brunei.",
+      "b": "The third largest island in the world, and the only one divided among three countries. Its rainforests are some of the oldest on Earth."
+    },
+    "Great Britain": {
+      "name": "Great Britain",
+      "a": "Off the north-west coast of Europe: England, Scotland, and Wales.",
+      "b": "The largest island in Europe, and the ninth largest in the world."
+    },
+    "New Guinea": {
+      "name": "New Guinea",
+      "a": "North of Australia, shared by Indonesia and Papua New Guinea.",
+      "b": "The second largest island in the world. Hundreds of languages are spoken on it, more than anywhere else of its size."
+    },
+    "Luzon": {
+      "name": "Luzon",
+      "a": "The main island of the Philippines, in its north.",
+      "b": "Manila, the capital, is on it. It is one of the most populous islands in the world."
+    },
+    "Sulawesi": {
+      "name": "Sulawesi",
+      "a": "In Indonesia, between Borneo and New Guinea.",
+      "b": "Its odd shape, with four long arms, comes from pieces of land pushed together by moving plates."
+    },
+    "Mindanao": {
+      "name": "Mindanao",
+      "a": "The large island in the south of the Philippines.",
+      "b": "The second largest and second most populous island of the Philippines."
+    },
+    "Hispaniola": {
+      "name": "Hispaniola",
+      "a": "In the Caribbean, shared by Haiti and the Dominican Republic.",
+      "b": "Christopher Columbus landed on it in 1492, and the first Spanish town in the Americas was built there."
+    },
+    "Sri Lanka": {
+      "name": "Sri Lanka",
+      "a": "In the Indian Ocean, south of India.",
+      "b": "The whole country of Sri Lanka. It is famous for its tea, and Adam's Bridge, a chain of shallows, almost joins it to India."
+    },
+    "Cuba": {
+      "name": "Cuba",
+      "a": "The largest island of the Caribbean, south of Florida.",
+      "b": "The whole country of Cuba, apart from its small islands. Havana is its capital."
+    },
+    "Taiwan": {
+      "name": "Taiwan",
+      "a": "Off the south-east coast of China, between the East and South China Seas.",
+      "b": "A crowded, mountainous island: most of its people live on its western plains."
+    },
+    "Ireland": {
+      "name": "Ireland",
+      "a": "West of Great Britain, in the Atlantic.",
+      "b": "Shared by the Republic of Ireland and Northern Ireland (part of the United Kingdom). Its mild, rainy weather keeps it green."
+    },
+    "Kyushu": {
+      "name": "Kyushu",
+      "a": "The southernmost of Japan's four main islands.",
+      "b": "It has many active volcanoes, such as Sakurajima."
+    },
+    "North Island": {
+      "name": "North Island",
+      "a": "The northern of New Zealand's two main islands.",
+      "b": "Most New Zealanders live on it, in Auckland and Wellington, the capital. Its middle is full of volcanoes and hot springs."
+    },
+    "Hokkaido": {
+      "name": "Hokkaido",
+      "a": "The northernmost of Japan's four main islands.",
+      "b": "Cold and snowy in winter. It is home to the Ainu, Japan's Indigenous people."
+    },
+    "Hainan": {
+      "name": "Hainan",
+      "a": "In the south of China, in the South China Sea.",
+      "b": "China's largest island in the tropics, known for its beaches."
+    },
+    "South Island": {
+      "name": "South Island",
+      "a": "The southern of New Zealand's two main islands.",
+      "b": "The Southern Alps run along it, with glaciers and fjords. It is larger than the North Island, but far fewer people live on it."
+    },
+    "Sicily": {
+      "name": "Sicily",
+      "a": "At the toe of Italy, in the middle of the Mediterranean.",
+      "b": "The largest island in the Mediterranean. Mount Etna, one of the most active volcanoes in the world, is on it."
+    },
+    "Greenland": {
+      "name": "Greenland",
+      "a": "In the far north of the Atlantic, between the Arctic Ocean and Canada.",
+      "b": "The largest island in the world, mostly covered by an ice sheet. It is part of the Kingdom of Denmark, and very few people live there."
+    },
+    "Great Barrier Reef": {
+      "name": "Great Barrier Reef",
+      "a": "Along the north-east coast of Australia, in the Coral Sea.",
+      "b": "The largest coral reef system in the world: about 2,300 km long, made of thousands of reefs. It can be seen from space."
+    },
+    "Mesoamerican Reef": {
+      "name": "Mesoamerican Reef",
+      "a": "Along the Caribbean coasts of Mexico, Belize, Guatemala, and Honduras.",
+      "b": "The largest reef system in the Western Hemisphere, home to sea turtles, manatees, and whale sharks."
+    },
+    "New Caledonia Barrier Reef": {
+      "name": "New Caledonia Barrier Reef",
+      "a": "Around New Caledonia, in the south-west Pacific.",
+      "b": "One of the longest barrier reefs in the world, around one of the largest lagoons."
+    },
+    "Red Sea reefs": {
+      "name": "Red Sea reefs",
+      "a": "Along the coasts of the Red Sea.",
+      "b": "The corals of the Red Sea stand heat better than most, so scientists study them to learn how reefs may survive warmer oceans."
+    },
+    "Maldives": {
+      "name": "Maldives",
+      "a": "In the Indian Ocean, south-west of India and Sri Lanka.",
+      "b": "A country of about 1,200 coral islands in 26 atolls: rings of reef around lagoons. It is the lowest country in the world, so rising seas threaten it."
+    },
+    "Coral Triangle": {
+      "name": "Coral Triangle",
+      "a": "The seas between the Philippines, Indonesia, Malaysia, Timor-Leste, Papua New Guinea, and the Solomon Islands.",
+      "b": "It has more kinds of coral and reef fish than anywhere else on Earth. Here it is the water inside it that isn't one of the major seas."
+    },
+    "Arabian Peninsula": {
+      "name": "Arabian Peninsula",
+      "a": "In West Asia, between the Red Sea, the Arabian Sea, and the Persian Gulf.",
+      "b": "The largest peninsula in the world. It sits on its own plate, which is slowly moving away from Africa."
+    },
+    "Indian Peninsula": {
+      "name": "Indian Peninsula",
+      "a": "In South Asia, between the Arabian Sea and the Bay of Bengal.",
+      "b": "Its southern half, from the Deccan Plateau down to Kanyakumari, juts far into the Indian Ocean."
+    },
+    "Indochina Peninsula": {
+      "name": "Indochina Peninsula",
+      "a": "In Southeast Asia, between India and China: Myanmar, Thailand, Laos, Cambodia, Vietnam, and part of Malaysia.",
+      "b": "Its name comes from the two great cultures next to it, India and China."
+    },
+    "Scandinavian Peninsula": {
+      "name": "Scandinavian Peninsula",
+      "a": "In northern Europe: Norway, Sweden, and part of Finland.",
+      "b": "The largest peninsula in Europe. Its west coast is cut by long fjords dug by ice-age glaciers."
+    },
+    "Iberian Peninsula": {
+      "name": "Iberian Peninsula",
+      "a": "In south-west Europe: Spain, Portugal, Andorra, and Gibraltar.",
+      "b": "Only the Pyrenees mountains join it to the rest of Europe, and Africa is just 14 km away across the Strait of Gibraltar."
+    },
+    "Labrador Peninsula": {
+      "name": "Labrador Peninsula",
+      "a": "In eastern Canada, between Hudson Bay and the Atlantic.",
+      "b": "A huge, thinly peopled land of forest, lakes, and tundra. (Natural Earth only marks its coast, so its outline here is drawn by hand.)"
+    },
+    "Kamchatka Peninsula": {
+      "name": "Kamchatka Peninsula",
+      "a": "In the far east of Russia, between the Sea of Okhotsk and the Pacific.",
+      "b": "It has more than 150 volcanoes, about 30 of them active."
+    },
+    "Antarctic Peninsula": {
+      "name": "Antarctic Peninsula",
+      "a": "The long arm of Antarctica that reaches north towards South America.",
+      "b": "The warmest part of Antarctica, and the place most research stations and visitors go."
+    },
+    "Cape Horn": {
+      "name": "Cape Horn",
+      "a": "On a small island at the southern tip of South America, in Chile.",
+      "b": "Where the Atlantic and Pacific meet. Before the Panama Canal, sailing ships had to round it through some of the worst storms at sea."
+    },
+    "Cape of Good Hope": {
+      "name": "Cape of Good Hope",
+      "a": "Near the southern tip of Africa, south of Cape Town.",
+      "b": "The Portuguese sailor Bartolomeu Dias rounded it in 1488, opening the sea route from Europe to India."
+    },
+    "Cape Agulhas": {
+      "name": "Cape Agulhas",
+      "a": "The southernmost point of Africa, in South Africa.",
+      "b": "The usual line between the Atlantic and Indian Oceans."
+    },
+    "North Cape": {
+      "name": "North Cape",
+      "a": "On an island in the far north of Norway.",
+      "b": "Often called the northernmost point of Europe. In summer the sun never sets there."
+    },
+    "Cape York": {
+      "name": "Cape York",
+      "a": "The northernmost point of mainland Australia.",
+      "b": "Across the Torres Strait from New Guinea, at the end of the long Cape York Peninsula."
+    }
+  },
+  "learn": {
+    "heading": "Choose the seas and coasts",
+    "intro": "A sea is a part of an ocean, often partly closed in by land. Learn the major seas of one ocean at a time, the narrow straits and canals that join seas, the great islands and coral reefs, or the peninsulas and capes. Other seas closed off from the ocean, like the Yellow Sea, are shaded in another blue: they are not in the games.",
+    "headings": {
+      "a": "Where it is",
+      "b": "About it",
+      "c": "Its ocean"
+    }
+  },
+  "models": {
+    "atlantic": {
+      "title": "Atlantic seas",
+      "short": "Atlantic seas",
+      "add": "The seas of the Atlantic",
+      "a": "Eight seas of the Atlantic Ocean: the Mediterranean, Black, Baltic, and North Seas, the Caribbean Sea, the Gulf of Mexico, Hudson Bay, and the Gulf of Guinea.",
+      "b": "Many of them are nearly closed in by land, joined to the ocean by narrow straits.",
+      "c": "The Atlantic Ocean."
+    },
+    "pacific": {
+      "title": "Pacific seas",
+      "short": "Pacific seas",
+      "add": "The seas of the Pacific",
+      "a": "Eight seas of the Pacific Ocean: the South China, East China, Japan, Philippine, Bering, Okhotsk, Coral, and Tasman Seas.",
+      "b": "All of them lie along the western side of the Pacific, between the open ocean and the coasts and islands of Asia and Oceania.",
+      "c": "The Pacific Ocean."
+    },
+    "indian": {
+      "title": "Indian seas",
+      "short": "Indian seas",
+      "add": "The seas of the Indian Ocean",
+      "a": "Four seas of the northern Indian Ocean: the Red Sea, the Persian Gulf, the Arabian Sea, and the Bay of Bengal.",
+      "b": "The routes of the monsoon trade between Africa, Arabia, India, and Southeast Asia.",
+      "c": "The Indian Ocean."
+    },
+    "all": {
+      "title": "All oceans and major seas",
+      "short": "all oceans and major seas",
+      "add": "The oceans and the major seas",
+      "a": "The five oceans and the 20 major seas together.",
+      "b": "Each sea is a part of its ocean: here the ocean is the open water around its seas.",
+      "c": "Every ocean."
+    },
+    "straits": {
+      "title": "Straits and canals",
+      "short": "straits and canals",
+      "add": "Straits and canals",
+      "a": "Ten straits and two canals: the narrow waters that join seas and oceans.",
+      "b": "Most of the world's trade by sea passes through a few of them, called chokepoints. Each one has a circle, since most are too narrow to tap on a globe."
+    },
+    "islands": {
+      "title": "Islands and reefs",
+      "short": "islands and reefs",
+      "add": "Islands and coral reefs",
+      "a": "The 22 greatest islands, ranked by their size and their people together, and six famous coral reefs.",
+      "b": "An island is land with water all around it; a coral reef is built in shallow, warm sea by tiny animals, corals."
+    },
+    "peninsulas": {
+      "title": "Peninsulas and capes",
+      "short": "peninsulas and capes",
+      "add": "Peninsulas and capes",
+      "a": "Eight great peninsulas and five capes.",
+      "b": "A peninsula is land with water on three sides; a cape is a point of land that sticks out into the sea."
+    },
+    "coasts_all": {
+      "title": "All seas and coasts",
+      "short": "all seas and coasts",
+      "add": "The seas and the coasts",
+      "a": "The 20 major seas, the straits and canals, the islands and reefs, and the peninsulas and capes together.",
+      "b": "The oceans are plain water here: they have their own map."
+    }
+  }
+}

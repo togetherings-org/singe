@@ -1,0 +1,50 @@
+{
+  "_about": "Made by tools/english_words.py for translators: change the English in settings.js or places.js.",
+  "_notes": {
+    "regions": "A blank name or capital is the same as in English: fill it in only if your language writes it another way. A blank note shows in English in the game.",
+    "models": "On the menu, for one of the games on this map.",
+    "credit": "Where the map's data comes from. Names of organizations stay as they are.",
+    "learn": "On the Learn page of this map."
+  },
+  "name": "Africa",
+  "blurb": "Find the countries of Africa",
+  "credit": "Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth's de facto lines. Regions: the African Union's. Small countries and islands are marked with circles.",
+  "variants": {
+    "africa_north": {
+      "name": "North Africa",
+      "blurb": "Find the 6 countries of North Africa, and parts of Spain and Portugal"
+    },
+    "africa_west": {
+      "name": "West Africa",
+      "blurb": "Find the 15 countries of West Africa"
+    },
+    "africa_central": {
+      "name": "Central Africa",
+      "blurb": "Find the 9 countries of Central Africa"
+    },
+    "africa_east": {
+      "name": "East Africa",
+      "blurb": "Find the 14 countries of East Africa, and parts of France"
+    },
+    "africa_southern": {
+      "name": "Southern Africa",
+      "blurb": "Find the 10 countries of Southern Africa"
+    },
+    "africa": {
+      "name": "Africa: UN countries",
+      "blurb": "Find the 54 countries of Africa, and parts of Spain, Portugal, and France"
+    },
+    "africa_all": {
+      "name": "Africa: all countries and territories",
+      "blurb": "Find every country and territory of Africa"
+    }
+  },
+  "part_groups": {
+    "Autonomous Cities": "Autonomous Cities"
+  },
+  "regions": {
+    "Somaliland": {
+      "info": "Declared itself independent of Somalia in 1991 and governs itself. Israel recognised it in December 2025, the first country to do so; most countries count it as part of Somalia. On the maps of UN countries it is part of Somalia."
+    }
+  }
+}
