@@ -1,0 +1,1267 @@
+{
+  "_about": "Made by tools/english_words.py for translators: change the English in settings.js or places.js.",
+  "_notes": {
+    "regions": "A blank name or capital is the same as in English: fill it in only if your language writes it another way. A blank note shows in English in the game.",
+    "models": "On the menu, for one of the games on this map.",
+    "credit": "Where the map's data comes from. Names of organizations stay as they are.",
+    "learn": "On the Learn page of this map."
+  },
+  "regions": {
+    "Prince Edward Island": {
+      "name": "Prince Edward Island",
+      "info": "Canada's smallest province, an island in the Gulf of Saint Lawrence. The Confederation Bridge, about 13 km long, joins it to the mainland."
+    },
+    "Jeju": {
+      "name": "Jeju",
+      "info": "An island province of South Korea, south of the Korean Peninsula, with Hallasan, the country's highest mountain. It has a special self-governing status."
+    },
+    "Hainan": {
+      "name": "Hainan",
+      "info": "An island province of China in the South China Sea: China's most southern province."
+    },
+    "Lakshadweep": {
+      "name": "Lakshadweep",
+      "info": "India's smallest union territory: coral islands in the Arabian Sea, off the south-west coast of India."
+    },
+    "Socotra Archipelago": {
+      "name": "Socotra Archipelago",
+      "info": "Islands of Yemen in the Arabian Sea, off the Horn of Africa. Many of its plants and animals live nowhere else, like the dragon's blood tree."
+    },
+    "Cabinda": {
+      "name": "Cabinda",
+      "info": "An exclave of Angola, between the Republic of the Congo and the Democratic Republic of the Congo, rich in oil. A separatist movement wants it to be independent. It has no flag of its own other than the separatists'."
+    },
+    "Bougainville": {
+      "name": "Bougainville",
+      "info": "Bougainville and Buka islands, an autonomous region of Papua New Guinea since a peace agreement in 2001 ended a war there. In a referendum in 2019, almost 98% voted for independence; talks with Papua New Guinea's government continue."
+    },
+    "Zanzibar": {
+      "name": "Zanzibar",
+      "info": "The islands of Unguja (often itself called Zanzibar) and Pemba. Zanzibar united with Tanganyika in 1964 to form Tanzania, and it has its own president and parliament for its own affairs."
+    },
+    "Bangsamoro": {
+      "name": "Bangsamoro",
+      "info": "The Bangsamoro Autonomous Region in Muslim Mindanao, in the south of the Philippines, set up in 2019 after a peace agreement with the Moro Islamic Liberation Front. It elected its first parliament in September 2026. Its capital is Cotabato City. Sulu left the region in 2024 after a Supreme Court ruling."
+    },
+    "Gagauzia": {
+      "name": "Gagauzia",
+      "info": "An autonomous region in southern Moldova, home of the Gagauz, a Turkic-speaking Christian people, with its own assembly and an elected leader, the Bașkan. Its capital is Comrat, and its land is in several pieces."
+    },
+    "Karakalpakstan": {
+      "name": "Karakalpakstan",
+      "info": "An autonomous republic in western Uzbekistan, home of the Karakalpak people, with its own parliament and constitution. Its capital is Nukus, and its land reaches the shrinking Aral Sea."
+    },
+    "Kurdistan Region": {
+      "name": "Kurdistan Region",
+      "info": "The autonomous region of Iraq's Kurds, with its own parliament and president, recognised in Iraq's constitution of 2005. Its capital is Erbil. Kirkuk and other areas that both the Kurdistan Region and Iraq's government claim are not part of it here."
+    },
+    "Kashmir": {
+      "name": "Kashmir",
+      "info": "A region in the Himalayas and the Karakoram that India, Pakistan, and China claim, in whole or in part. India holds the largest part, in the south and east (Jammu and Kashmir, and Ladakh), Pakistan the north-west (Azad Kashmir and Gilgit-Baltistan), and China the far east (Aksai Chin) and a valley in the north (the Shaksgam Valley). On the maps of UN countries, each part is with the country that holds it."
+    },
+    "Arctic Archipelago": {
+      "name": "Arctic Archipelago",
+      "info": "The islands of northern Canada, north of the mainland: Baffin Island, Ellesmere Island, Victoria Island, and thousands more. Most are in Nunavut, some in the Northwest Territories. Few people live there, most of them Inuit."
+    },
+    "Aruba": {
+      "name": "Aruba",
+      "info": "A country within the Kingdom of the Netherlands, off the coast of Venezuela, one of the Lesser Antilles."
+    },
+    "Afghanistan": {
+      "name": "Afghanistan",
+      "capital": "Kabul"
+    },
+    "Angola": {
+      "name": "Angola",
+      "capital": "Luanda",
+      "info": "Cabinda, its exclave, is a separate place on the maps of all countries and territories."
+    },
+    "Anguilla": {
+      "name": "Anguilla"
+    },
+    "Albania": {
+      "name": "Albania",
+      "capital": "Tirana"
+    },
+    "Åland Islands": {
+      "name": "Åland Islands"
+    },
+    "Andorra": {
+      "name": "Andorra",
+      "capital": "Andorra la Vella"
+    },
+    "United Arab Emirates": {
+      "name": "United Arab Emirates",
+      "capital": "Abu Dhabi"
+    },
+    "Argentina": {
+      "name": "Argentina",
+      "capital": "Buenos Aires",
+      "info": "Its part of Tierra del Fuego is, together with Chile's, a separate place on the maps of all countries and territories. Argentina claims the Falkland Islands, which it calls the Islas Malvinas."
+    },
+    "Armenia": {
+      "name": "Armenia",
+      "capital": "Yerevan",
+      "info": "All of Armenia lies south of the Caucasus mountains, so it is in Asia, but it is a member of the Council of Europe and is often counted in Europe too."
+    },
+    "American Samoa": {
+      "name": "American Samoa",
+      "info": "A territory of the United States."
+    },
+    "Antigua and Barbuda": {
+      "name": "Antigua and Barbuda",
+      "capital": "Saint John's"
+    },
+    "Australia": {
+      "name": "Australia",
+      "capital": "Canberra",
+      "info": "Christmas Island, Cocos (Keeling) Islands, Norfolk Island, and Tasmania are separate places on the maps of all countries and territories."
+    },
+    "Austria": {
+      "name": "Austria",
+      "capital": "Vienna"
+    },
+    "Azerbaijan": {
+      "name": "Azerbaijan",
+      "capital": "Baku",
+      "info": "Nakhchivan is a separate place on the maps of all countries and territories."
+    },
+    "Burundi": {
+      "name": "Burundi",
+      "capital": "Gitega",
+      "info": "Gitega has been the capital since 2019; Bujumbura, the former capital, is the largest city."
+    },
+    "Belgium": {
+      "name": "Belgium",
+      "capital": "Brussels"
+    },
+    "Benin": {
+      "name": "Benin",
+      "capital": "Porto-Novo",
+      "info": "Formerly called Dahomey (until 1975). Porto-Novo is the official capital; Cotonou, the largest city, is the seat of government."
+    },
+    "Burkina Faso": {
+      "name": "Burkina Faso",
+      "capital": "Ouagadougou",
+      "info": "Formerly called Upper Volta (until 1984)."
+    },
+    "Bangladesh": {
+      "name": "Bangladesh",
+      "capital": "Dhaka",
+      "info": "Formerly East Pakistan (until 1971)."
+    },
+    "Bulgaria": {
+      "name": "Bulgaria",
+      "capital": "Sofia"
+    },
+    "Bahrain": {
+      "name": "Bahrain",
+      "capital": "Manama"
+    },
+    "The Bahamas": {
+      "name": "The Bahamas",
+      "capital": "Nassau"
+    },
+    "Bosnia and Herzegovina": {
+      "name": "Bosnia and Herzegovina",
+      "capital": "Sarajevo",
+      "info": "The country is made of two parts (entities), each with its own government: the Federation of Bosnia and Herzegovina and Republika Srpska. The Brčko District belongs to both and governs itself."
+    },
+    "Saint Barthélemy": {
+      "name": "Saint Barthélemy"
+    },
+    "Belarus": {
+      "name": "Belarus",
+      "capital": "Minsk",
+      "info": "Formerly called Byelorussia (until 1991)."
+    },
+    "Belize": {
+      "name": "Belize",
+      "capital": "Belmopan",
+      "info": "Formerly called British Honduras (until 1973)."
+    },
+    "Bermuda": {
+      "name": "Bermuda"
+    },
+    "Bolivia": {
+      "name": "Bolivia",
+      "capital": "La Paz",
+      "info": "La Paz is the seat of government; Sucre is the constitutional capital."
+    },
+    "Brazil": {
+      "name": "Brazil",
+      "capital": "Brasília"
+    },
+    "Barbados": {
+      "name": "Barbados",
+      "capital": "Bridgetown"
+    },
+    "Brunei": {
+      "name": "Brunei",
+      "capital": "Bandar Seri Begawan"
+    },
+    "Bhutan": {
+      "name": "Bhutan",
+      "capital": "Thimphu"
+    },
+    "Botswana": {
+      "name": "Botswana",
+      "capital": "Gaborone",
+      "info": "Formerly called Bechuanaland (until 1966)."
+    },
+    "Central African Republic": {
+      "name": "Central African Republic",
+      "capital": "Bangui",
+      "info": "Formerly called Ubangi-Shari (until 1958)."
+    },
+    "Canada": {
+      "name": "Canada",
+      "capital": "Ottawa",
+      "info": "The Arctic Archipelago, Newfoundland, and Prince Edward Island are separate places on the maps of all countries and territories."
+    },
+    "Switzerland": {
+      "name": "Switzerland",
+      "capital": "Bern"
+    },
+    "Chile": {
+      "name": "Chile",
+      "capital": "Santiago",
+      "info": "Easter Island/Rapa Nui and its part of Tierra del Fuego (together with Argentina's) are separate places on the maps of all countries and territories. Easter Island/Rapa Nui is on the Oceania maps."
+    },
+    "China": {
+      "name": "China",
+      "capital": "Beijing",
+      "info": "Hong Kong, Macau, and Hainan are separate places on the maps of all countries and territories. There, Kashmir is one place, with the parts that India, Pakistan, and China hold. Tibet, in the south-west, is one of China's five autonomous regions."
+    },
+    "Côte d'Ivoire": {
+      "name": "Côte d'Ivoire",
+      "capital": "Yamoussoukro",
+      "info": "Also known in English as Ivory Coast. Yamoussoukro has been the official capital since 1983; Abidjan, the largest city, is still where most of the government works."
+    },
+    "Cameroon": {
+      "name": "Cameroon",
+      "capital": "Yaoundé"
+    },
+    "Democratic Republic of the Congo": {
+      "name": "Democratic Republic of the Congo",
+      "capital": "Kinshasa",
+      "info": "Called Zaire from 1971 to 1997."
+    },
+    "Republic of the Congo": {
+      "name": "Republic of the Congo",
+      "capital": "Brazzaville"
+    },
+    "Cook Islands": {
+      "name": "Cook Islands",
+      "info": "Self-governing in free association with New Zealand."
+    },
+    "Colombia": {
+      "name": "Colombia",
+      "capital": "Bogotá",
+      "info": "San Andrés and Providencia, islands off Nicaragua, are a separate place on the maps of all countries and territories, and on the North America maps."
+    },
+    "Comoros": {
+      "name": "Comoros",
+      "capital": "Moroni",
+      "info": "The Comoros claim Mayotte, which is French."
+    },
+    "Cabo Verde": {
+      "name": "Cabo Verde",
+      "capital": "Praia",
+      "info": "Also called Cape Verde in English."
+    },
+    "Costa Rica": {
+      "name": "Costa Rica",
+      "capital": "San José"
+    },
+    "Cuba": {
+      "name": "Cuba",
+      "capital": "Havana"
+    },
+    "Curaçao": {
+      "name": "Curaçao",
+      "info": "A country within the Kingdom of the Netherlands, off the coast of Venezuela, one of the Lesser Antilles."
+    },
+    "Cayman Islands": {
+      "name": "Cayman Islands"
+    },
+    "Northern Cyprus": {
+      "name": "Northern Cyprus",
+      "capital": "North Nicosia",
+      "info": "The north of the island of Cyprus, which declared itself independent in 1983. Only Türkiye recognises it, and Cyprus claims it."
+    },
+    "Cyprus": {
+      "name": "Cyprus",
+      "capital": "Nicosia",
+      "info": "The island of Cyprus is in Asia, south of Türkiye, but Cyprus is a member of the European Union and is usually counted in Europe too."
+    },
+    "Czechia": {
+      "name": "Czechia",
+      "capital": "Prague",
+      "info": "Also called the Czech Republic."
+    },
+    "Germany": {
+      "name": "Germany",
+      "capital": "Berlin"
+    },
+    "Djibouti": {
+      "name": "Djibouti",
+      "capital": "Djibouti",
+      "info": "Formerly called French Somaliland, then the French Territory of the Afars and the Issas (until 1977)."
+    },
+    "Dominica": {
+      "name": "Dominica",
+      "capital": "Roseau"
+    },
+    "Denmark": {
+      "name": "Denmark",
+      "capital": "Copenhagen",
+      "info": "The Faroe Islands and Greenland are separate places on the maps of all countries and territories. Greenland, the largest island in the world, is part of the Kingdom of Denmark but governs itself; geographically it is part of North America. The Faroe Islands govern themselves too."
+    },
+    "Dominican Republic": {
+      "name": "Dominican Republic",
+      "capital": "Santo Domingo"
+    },
+    "Algeria": {
+      "name": "Algeria",
+      "capital": "Algiers"
+    },
+    "Ecuador": {
+      "name": "Ecuador",
+      "capital": "Quito",
+      "info": "The Galápagos Islands are a separate place on the maps of all countries and territories."
+    },
+    "Egypt": {
+      "name": "Egypt",
+      "capital": "Cairo",
+      "info": "Cairo is the capital. A planned New Capital is being built to the east of Cairo, and much of the government has moved there."
+    },
+    "Eritrea": {
+      "name": "Eritrea",
+      "capital": "Asmara"
+    },
+    "Spain": {
+      "name": "Spain",
+      "capital": "Madrid",
+      "info": "The Balearic Islands, the Canary Islands, Ceuta, and Melilla are separate places on the maps of all countries and territories."
+    },
+    "Estonia": {
+      "name": "Estonia",
+      "capital": "Tallinn"
+    },
+    "Ethiopia": {
+      "name": "Ethiopia",
+      "capital": "Addis Ababa"
+    },
+    "Finland": {
+      "name": "Finland",
+      "capital": "Helsinki",
+      "info": "The Åland Islands are a separate place on the maps of all countries and territories."
+    },
+    "Fiji": {
+      "name": "Fiji",
+      "capital": "Suva"
+    },
+    "Falkland Islands": {
+      "name": "Falkland Islands",
+      "info": "A British overseas territory in the South Atlantic. Argentina claims the islands, which it calls the Islas Malvinas; the two countries fought a war over them in 1982."
+    },
+    "France": {
+      "name": "France",
+      "capital": "Paris",
+      "info": "Corsica, French Guiana, French Polynesia, Guadeloupe, Martinique, Mayotte, New Caledonia, Réunion, Saint Barthélemy, Saint Martin, Saint Pierre and Miquelon, and Wallis and Futuna are separate places on the maps of all countries and territories."
+    },
+    "Faroe Islands": {
+      "name": "Faroe Islands"
+    },
+    "Micronesia": {
+      "name": "Micronesia",
+      "capital": "Palikir"
+    },
+    "Gabon": {
+      "name": "Gabon",
+      "capital": "Libreville"
+    },
+    "United Kingdom": {
+      "name": "United Kingdom",
+      "capital": "London",
+      "info": "Anguilla, Bermuda, the British Virgin Islands, the Cayman Islands, the Falkland Islands, Gibraltar, Guernsey, the Outer Hebrides, the Isle of Man, Jersey, Montserrat, the Orkney Islands, the Pitcairn Islands, Saint Helena, the Shetland Islands, Tristan da Cunha, and the Turks and Caicos Islands are separate places on the maps of all countries and territories."
+    },
+    "Georgia": {
+      "name": "Georgia",
+      "capital": "Tbilisi",
+      "info": "On the maps of UN countries, Abkhazia and South Ossetia are part of Georgia; on the maps of all countries and territories they are separate places."
+    },
+    "Guernsey": {
+      "name": "Guernsey"
+    },
+    "Ghana": {
+      "name": "Ghana",
+      "capital": "Accra",
+      "info": "Formerly called the Gold Coast (until 1957)."
+    },
+    "Gibraltar": {
+      "name": "Gibraltar",
+      "info": "A British overseas territory at the southern tip of Spain. Spain claims it."
+    },
+    "Guinea": {
+      "name": "Guinea",
+      "capital": "Conakry"
+    },
+    "The Gambia": {
+      "name": "The Gambia",
+      "capital": "Banjul"
+    },
+    "Guinea-Bissau": {
+      "name": "Guinea-Bissau",
+      "capital": "Bissau"
+    },
+    "Equatorial Guinea": {
+      "name": "Equatorial Guinea",
+      "capital": "Ciudad de la Paz",
+      "info": "Formerly called Spanish Guinea (until 1968). Ciudad de la Paz, also known as Djibloho or Oyala, became the capital in January 2026 and is still being built; the previous capital was Malabo."
+    },
+    "Greece": {
+      "name": "Greece",
+      "capital": "Athens",
+      "info": "Crete is a separate place on the maps of all countries and territories."
+    },
+    "Grenada": {
+      "name": "Grenada",
+      "capital": "Saint George's"
+    },
+    "Greenland": {
+      "name": "Greenland",
+      "info": "An autonomous territory of Denmark. Geographically it is part of North America."
+    },
+    "Guatemala": {
+      "name": "Guatemala",
+      "capital": "Guatemala City"
+    },
+    "Guam": {
+      "name": "Guam",
+      "info": "A territory of the United States."
+    },
+    "Guyana": {
+      "name": "Guyana",
+      "capital": "Georgetown",
+      "info": "Formerly called British Guiana (until 1966)."
+    },
+    "Hong Kong": {
+      "name": "Hong Kong"
+    },
+    "Honduras": {
+      "name": "Honduras",
+      "capital": "Tegucigalpa"
+    },
+    "Croatia": {
+      "name": "Croatia",
+      "capital": "Zagreb"
+    },
+    "Haiti": {
+      "name": "Haiti",
+      "capital": "Port-au-Prince"
+    },
+    "Hungary": {
+      "name": "Hungary",
+      "capital": "Budapest"
+    },
+    "Indonesia": {
+      "name": "Indonesia",
+      "capital": "Jakarta",
+      "info": "Jakarta is the capital. A new capital, Nusantara, is being built on Borneo; the move is planned but hasn't happened yet."
+    },
+    "Isle of Man": {
+      "name": "Isle of Man"
+    },
+    "India": {
+      "name": "India",
+      "capital": "New Delhi",
+      "info": "The Andaman and Nicobar Islands and Lakshadweep are separate places on the maps of all countries and territories. There, Kashmir is one place, with the parts that India, Pakistan, and China hold."
+    },
+    "Ireland": {
+      "name": "Ireland",
+      "capital": "Dublin"
+    },
+    "Iran": {
+      "name": "Iran",
+      "capital": "Tehran",
+      "info": "Called Persia in English until 1935. Tehran is the capital; the government has proposed moving it to the Makran coast in the south, but no move has begun."
+    },
+    "Iraq": {
+      "name": "Iraq",
+      "capital": "Baghdad",
+      "info": "The Kurdistan Region is a separate place on the maps of all countries and territories. Kirkuk and some other areas are claimed by both the Kurdistan Region and Iraq's government; on these maps they are part of Iraq."
+    },
+    "Iceland": {
+      "name": "Iceland",
+      "capital": "Reykjavík"
+    },
+    "Israel": {
+      "name": "Israel",
+      "capital": "West Jerusalem",
+      "info": "Israel considers all of Jerusalem its capital; its government and parliament sit in West Jerusalem. Israel has occupied East Jerusalem since 1967, and its annexation of it is not recognised internationally; most countries keep their embassies in Tel Aviv. The Golan Heights, which Israel holds and Syria claims, are a separate place on the maps of all countries and territories."
+    },
+    "Italy": {
+      "name": "Italy",
+      "capital": "Rome",
+      "info": "Sardinia and Sicily are separate places on the maps of all countries and territories."
+    },
+    "Jamaica": {
+      "name": "Jamaica",
+      "capital": "Kingston"
+    },
+    "Jersey": {
+      "name": "Jersey"
+    },
+    "Jordan": {
+      "name": "Jordan",
+      "capital": "Amman"
+    },
+    "Japan": {
+      "name": "Japan",
+      "capital": "Tokyo",
+      "info": "The Ryukyu Islands are a separate place on the maps of all countries and territories. The Ogasawara (Bonin) Islands are a separate place on the maps of all countries and territories, and on the Oceania maps. Japan claims the four southern Kuril Islands (its Northern Territories), which Russia holds."
+    },
+    "Kazakhstan": {
+      "name": "Kazakhstan",
+      "capital": "Astana",
+      "info": "Astana has been the capital since 1997 (before that it was Almaty); it was called Nur-Sultan from 2019 to 2022."
+    },
+    "Kenya": {
+      "name": "Kenya",
+      "capital": "Nairobi"
+    },
+    "Kyrgyzstan": {
+      "name": "Kyrgyzstan",
+      "capital": "Bishkek",
+      "info": "Formerly called Kirghizia (until 1991)."
+    },
+    "Cambodia": {
+      "name": "Cambodia",
+      "capital": "Phnom Penh",
+      "info": "Called Kampuchea from 1975 to 1989."
+    },
+    "Kiribati": {
+      "name": "Kiribati",
+      "capital": "Tarawa",
+      "info": "Formerly the Gilbert Islands (until 1979)."
+    },
+    "Saint Kitts and Nevis": {
+      "name": "Saint Kitts and Nevis",
+      "capital": "Basseterre"
+    },
+    "South Korea": {
+      "name": "South Korea",
+      "capital": "Seoul",
+      "info": "Seoul is the capital. Many government ministries have moved to Sejong, a city built to be the administrative capital. Jeju is a separate place on the maps of all countries and territories."
+    },
+    "Kosovo": {
+      "name": "Kosovo",
+      "capital": "Pristina",
+      "info": "It declared independence from Serbia in 2008. Many countries recognise it; Serbia does not, and claims it."
+    },
+    "Kuwait": {
+      "name": "Kuwait",
+      "capital": "Kuwait City"
+    },
+    "Laos": {
+      "name": "Laos",
+      "capital": "Vientiane"
+    },
+    "Lebanon": {
+      "name": "Lebanon",
+      "capital": "Beirut"
+    },
+    "Liberia": {
+      "name": "Liberia",
+      "capital": "Monrovia"
+    },
+    "Libya": {
+      "name": "Libya",
+      "capital": "Tripoli"
+    },
+    "Saint Lucia": {
+      "name": "Saint Lucia",
+      "capital": "Castries"
+    },
+    "Liechtenstein": {
+      "name": "Liechtenstein",
+      "capital": "Vaduz"
+    },
+    "Sri Lanka": {
+      "name": "Sri Lanka",
+      "capital": "Sri Jayawardenepura Kotte",
+      "info": "Formerly called Ceylon (until 1972). Sri Jayawardenepura Kotte is the official capital, where parliament meets; Colombo, next to it, is the largest city and where most of the government works."
+    },
+    "Lesotho": {
+      "name": "Lesotho",
+      "capital": "Maseru",
+      "info": "Formerly called Basutoland (until 1966)."
+    },
+    "Lithuania": {
+      "name": "Lithuania",
+      "capital": "Vilnius"
+    },
+    "Luxembourg": {
+      "name": "Luxembourg",
+      "capital": "Luxembourg"
+    },
+    "Latvia": {
+      "name": "Latvia",
+      "capital": "Riga"
+    },
+    "Macau": {
+      "name": "Macau"
+    },
+    "Saint Martin": {
+      "name": "Saint Martin",
+      "info": "The northern part of the island of Saint Martin, a French overseas collectivity. The island is shared with Sint Maarten, in the south, which is part of the Kingdom of the Netherlands."
+    },
+    "Morocco": {
+      "name": "Morocco",
+      "capital": "Rabat"
+    },
+    "Monaco": {
+      "name": "Monaco",
+      "capital": "Monaco"
+    },
+    "Moldova": {
+      "name": "Moldova",
+      "capital": "Chișinău",
+      "info": "Formerly called Moldavia (until 1991). Gagauzia is a separate place on the maps of all countries and territories. On the maps of UN countries, Transnistria is part of Moldova; on the maps of all countries and territories it is a separate place."
+    },
+    "Madagascar": {
+      "name": "Madagascar",
+      "capital": "Antananarivo",
+      "info": "Called the Malagasy Republic from 1958 to 1975."
+    },
+    "Maldives": {
+      "name": "Maldives",
+      "capital": "Malé"
+    },
+    "Mexico": {
+      "name": "Mexico",
+      "capital": "Mexico City"
+    },
+    "Marshall Islands": {
+      "name": "Marshall Islands",
+      "capital": "Majuro"
+    },
+    "North Macedonia": {
+      "name": "North Macedonia",
+      "capital": "Skopje",
+      "info": "Called Macedonia until 2019."
+    },
+    "Mali": {
+      "name": "Mali",
+      "capital": "Bamako",
+      "info": "Formerly called French Sudan (until 1960)."
+    },
+    "Malta": {
+      "name": "Malta",
+      "capital": "Valletta"
+    },
+    "Myanmar": {
+      "name": "Myanmar",
+      "capital": "Naypyidaw",
+      "info": "Formerly called Burma (the name changed in 1989, and some countries still use it). Naypyidaw has been the capital since 2005; before that it was Yangon (Rangoon), the largest city."
+    },
+    "Montenegro": {
+      "name": "Montenegro",
+      "capital": "Podgorica",
+      "info": "Podgorica is the capital; Cetinje, the old royal capital, still has the president's official residence."
+    },
+    "Mongolia": {
+      "name": "Mongolia",
+      "capital": "Ulaanbaatar"
+    },
+    "Northern Mariana Islands": {
+      "name": "Northern Mariana Islands",
+      "info": "A territory of the United States."
+    },
+    "Mozambique": {
+      "name": "Mozambique",
+      "capital": "Maputo"
+    },
+    "Mauritania": {
+      "name": "Mauritania",
+      "capital": "Nouakchott"
+    },
+    "Montserrat": {
+      "name": "Montserrat"
+    },
+    "Mauritius": {
+      "name": "Mauritius",
+      "capital": "Port Louis"
+    },
+    "Malawi": {
+      "name": "Malawi",
+      "capital": "Lilongwe",
+      "info": "Formerly called Nyasaland (until 1964)."
+    },
+    "Malaysia": {
+      "name": "Malaysia",
+      "capital": "Kuala Lumpur",
+      "info": "Kuala Lumpur is the capital; most of the government has moved to Putrajaya, nearby."
+    },
+    "Namibia": {
+      "name": "Namibia",
+      "capital": "Windhoek",
+      "info": "Formerly called South West Africa (until 1990)."
+    },
+    "New Caledonia": {
+      "name": "New Caledonia",
+      "info": "A French overseas collectivity."
+    },
+    "Niger": {
+      "name": "Niger",
+      "capital": "Niamey"
+    },
+    "Norfolk Island": {
+      "name": "Norfolk Island",
+      "info": "An external territory of Australia."
+    },
+    "Nigeria": {
+      "name": "Nigeria",
+      "capital": "Abuja"
+    },
+    "Nicaragua": {
+      "name": "Nicaragua",
+      "capital": "Managua"
+    },
+    "Niue": {
+      "name": "Niue",
+      "info": "Self-governing in free association with New Zealand."
+    },
+    "Netherlands": {
+      "name": "Netherlands",
+      "capital": "Amsterdam",
+      "info": "Often called Holland, which is really the name of two of its provinces; since 2020 the government uses only \"the Netherlands\" for the whole country. Amsterdam is the capital; the government, the parliament, and the king work in The Hague. Aruba, Bonaire, Curaçao, Saba, Sint Eustatius, and Sint Maarten are separate places on the maps of all countries and territories."
+    },
+    "Norway": {
+      "name": "Norway",
+      "capital": "Oslo",
+      "info": "Svalbard is a separate place on the maps of all countries and territories."
+    },
+    "Nepal": {
+      "name": "Nepal",
+      "capital": "Kathmandu"
+    },
+    "Nauru": {
+      "name": "Nauru",
+      "capital": "Yaren"
+    },
+    "New Zealand": {
+      "name": "New Zealand",
+      "capital": "Wellington",
+      "info": "The Cook Islands, Niue, and Tokelau are separate places on the maps of all countries and territories."
+    },
+    "Oman": {
+      "name": "Oman",
+      "capital": "Muscat"
+    },
+    "Pakistan": {
+      "name": "Pakistan",
+      "capital": "Islamabad",
+      "info": "On the maps of all countries and territories, Kashmir is one place, with the parts that India, Pakistan, and China hold."
+    },
+    "Panama": {
+      "name": "Panama",
+      "capital": "Panama City"
+    },
+    "Pitcairn Islands": {
+      "name": "Pitcairn Islands",
+      "info": "A British overseas territory."
+    },
+    "Peru": {
+      "name": "Peru",
+      "capital": "Lima"
+    },
+    "Philippines": {
+      "name": "Philippines",
+      "capital": "Manila",
+      "info": "Bangsamoro is a separate place on the maps of all countries and territories."
+    },
+    "Palau": {
+      "name": "Palau",
+      "capital": "Ngerulmud",
+      "info": "Ngerulmud, in Melekeok State, has been the capital since 2006; before that it was Koror."
+    },
+    "Papua New Guinea": {
+      "name": "Papua New Guinea",
+      "capital": "Port Moresby",
+      "info": "Bougainville is a separate place on the maps of all countries and territories."
+    },
+    "Poland": {
+      "name": "Poland",
+      "capital": "Warsaw"
+    },
+    "Puerto Rico": {
+      "name": "Puerto Rico"
+    },
+    "North Korea": {
+      "name": "North Korea",
+      "capital": "Pyongyang"
+    },
+    "Portugal": {
+      "name": "Portugal",
+      "capital": "Lisbon",
+      "info": "The Azores and Madeira are separate places on the maps of all countries and territories."
+    },
+    "Paraguay": {
+      "name": "Paraguay",
+      "capital": "Asunción"
+    },
+    "Palestine": {
+      "name": "Palestine",
+      "capital": "Ramallah",
+      "info": "Palestine declares East Jerusalem its capital; the Palestinian Authority's government works in Ramallah."
+    },
+    "French Polynesia": {
+      "name": "French Polynesia",
+      "info": "A French overseas collectivity."
+    },
+    "Qatar": {
+      "name": "Qatar",
+      "capital": "Doha"
+    },
+    "Romania": {
+      "name": "Romania",
+      "capital": "Bucharest"
+    },
+    "Russia": {
+      "name": "Russia",
+      "capital": "Moscow",
+      "info": "Kaliningrad, and Sakhalin and the Kuril Islands, are separate places on the maps of all countries and territories."
+    },
+    "Rwanda": {
+      "name": "Rwanda",
+      "capital": "Kigali"
+    },
+    "Western Sahara": {
+      "name": "Western Sahara",
+      "capital": "Tifariti",
+      "info": "A disputed territory. Morocco controls most of it. The Sahrawi Arab Democratic Republic, a member of the African Union, claims all of it and controls a strip in the east. On the maps of UN countries it is grey. The Sahrawi Republic claims Laayoune (El Aaiún), which Morocco controls, as its capital; its temporary capital is Tifariti (Bir Lehlou until 2008)."
+    },
+    "Saudi Arabia": {
+      "name": "Saudi Arabia",
+      "capital": "Riyadh"
+    },
+    "Sudan": {
+      "name": "Sudan",
+      "capital": "Khartoum"
+    },
+    "South Sudan": {
+      "name": "South Sudan",
+      "capital": "Juba"
+    },
+    "Senegal": {
+      "name": "Senegal",
+      "capital": "Dakar"
+    },
+    "Singapore": {
+      "name": "Singapore",
+      "capital": "Singapore"
+    },
+    "Solomon Islands": {
+      "name": "Solomon Islands",
+      "capital": "Honiara"
+    },
+    "Sierra Leone": {
+      "name": "Sierra Leone",
+      "capital": "Freetown"
+    },
+    "El Salvador": {
+      "name": "El Salvador",
+      "capital": "San Salvador"
+    },
+    "San Marino": {
+      "name": "San Marino",
+      "capital": "San Marino"
+    },
+    "Somalia": {
+      "name": "Somalia",
+      "capital": "Mogadishu"
+    },
+    "Saint Pierre and Miquelon": {
+      "name": "Saint Pierre and Miquelon"
+    },
+    "Serbia": {
+      "name": "Serbia",
+      "capital": "Belgrade"
+    },
+    "São Tomé and Príncipe": {
+      "name": "São Tomé and Príncipe",
+      "capital": "São Tomé"
+    },
+    "Suriname": {
+      "name": "Suriname",
+      "capital": "Paramaribo",
+      "info": "Formerly called Dutch Guiana (until 1975)."
+    },
+    "Slovakia": {
+      "name": "Slovakia",
+      "capital": "Bratislava"
+    },
+    "Slovenia": {
+      "name": "Slovenia",
+      "capital": "Ljubljana"
+    },
+    "Sweden": {
+      "name": "Sweden",
+      "capital": "Stockholm"
+    },
+    "Eswatini": {
+      "name": "Eswatini",
+      "capital": "Mbabane",
+      "info": "Formerly called Swaziland (until 2018). Mbabane is the seat of government; Lobamba is the royal and legislative capital."
+    },
+    "Seychelles": {
+      "name": "Seychelles",
+      "capital": "Victoria"
+    },
+    "Syria": {
+      "name": "Syria",
+      "capital": "Damascus",
+      "info": "The Golan Heights, which Israel has held since 1967 and Syria claims, are grey on the maps of UN countries and a separate place on the maps of all countries and territories."
+    },
+    "Turks and Caicos Islands": {
+      "name": "Turks and Caicos Islands"
+    },
+    "Chad": {
+      "name": "Chad",
+      "capital": "N'Djamena"
+    },
+    "Togo": {
+      "name": "Togo",
+      "capital": "Lomé"
+    },
+    "Thailand": {
+      "name": "Thailand",
+      "capital": "Bangkok",
+      "info": "Formerly called Siam (until 1939)."
+    },
+    "Tajikistan": {
+      "name": "Tajikistan",
+      "capital": "Dushanbe"
+    },
+    "Turkmenistan": {
+      "name": "Turkmenistan",
+      "capital": "Ashgabat"
+    },
+    "Timor-Leste": {
+      "name": "Timor-Leste",
+      "capital": "Dili",
+      "info": "Also known as East Timor."
+    },
+    "Tonga": {
+      "name": "Tonga",
+      "capital": "Nuku'alofa"
+    },
+    "Trinidad and Tobago": {
+      "name": "Trinidad and Tobago",
+      "capital": "Port-of-Spain",
+      "info": "One of the Lesser Antilles, just off the coast of South America."
+    },
+    "Tunisia": {
+      "name": "Tunisia",
+      "capital": "Tunis"
+    },
+    "Türkiye": {
+      "name": "Türkiye",
+      "capital": "Ankara",
+      "info": "Formerly called Turkey in English: the country asked to be called Türkiye in 2022."
+    },
+    "Tuvalu": {
+      "name": "Tuvalu",
+      "capital": "Funafuti",
+      "info": "Formerly the Ellice Islands (until 1978)."
+    },
+    "Taiwan": {
+      "name": "Taiwan",
+      "capital": "Taipei",
+      "info": "Governed by the Republic of China since 1949. The People's Republic of China claims it."
+    },
+    "Tanzania": {
+      "name": "Tanzania",
+      "capital": "Dodoma",
+      "info": "Formed in 1964, when Tanganyika and Zanzibar united. Dodoma is the capital; Dar es Salaam, the former capital, is the largest city. Zanzibar is a separate place on the maps of all countries and territories."
+    },
+    "Uganda": {
+      "name": "Uganda",
+      "capital": "Kampala"
+    },
+    "Ukraine": {
+      "name": "Ukraine",
+      "capital": "Kyiv"
+    },
+    "Uruguay": {
+      "name": "Uruguay",
+      "capital": "Montevideo"
+    },
+    "United States": {
+      "name": "United States",
+      "capital": "Washington, D.C.",
+      "info": "Alaska, American Samoa, Guam, Hawaii, the Northern Mariana Islands, Puerto Rico, and the U.S. Virgin Islands are separate places on the maps of all countries and territories."
+    },
+    "Uzbekistan": {
+      "name": "Uzbekistan",
+      "capital": "Tashkent",
+      "info": "Karakalpakstan is a separate place on the maps of all countries and territories."
+    },
+    "Vatican City": {
+      "name": "Vatican City",
+      "capital": "Vatican City",
+      "info": "A city-state inside Rome, the smallest country in the world. Its capital is Vatican City itself: in the Capitals game it shares Rome's circle, which stands for both capitals."
+    },
+    "Saint Vincent and the Grenadines": {
+      "name": "Saint Vincent and the Grenadines",
+      "capital": "Kingstown"
+    },
+    "Venezuela": {
+      "name": "Venezuela",
+      "capital": "Caracas"
+    },
+    "British Virgin Islands": {
+      "name": "British Virgin Islands"
+    },
+    "U.S. Virgin Islands": {
+      "name": "U.S. Virgin Islands"
+    },
+    "Vietnam": {
+      "name": "Vietnam",
+      "capital": "Hanoi"
+    },
+    "Vanuatu": {
+      "name": "Vanuatu",
+      "capital": "Port Vila",
+      "info": "Formerly the New Hebrides (until 1980)."
+    },
+    "Wallis and Futuna": {
+      "name": "Wallis and Futuna",
+      "info": "A French overseas collectivity."
+    },
+    "Samoa": {
+      "name": "Samoa",
+      "capital": "Apia",
+      "info": "Called Western Samoa until 1997."
+    },
+    "Yemen": {
+      "name": "Yemen",
+      "capital": "Sanaa",
+      "info": "The Socotra Archipelago is a separate place on the maps of all countries and territories."
+    },
+    "South Africa": {
+      "name": "South Africa",
+      "capital": "Pretoria",
+      "info": "South Africa has three capitals: Pretoria (the government), Cape Town (parliament) and Bloemfontein (the judicial capital). Johannesburg, the largest city, is not one of them."
+    },
+    "Zambia": {
+      "name": "Zambia",
+      "capital": "Lusaka",
+      "info": "Formerly called Northern Rhodesia (until 1964)."
+    },
+    "Zimbabwe": {
+      "name": "Zimbabwe",
+      "capital": "Harare",
+      "info": "Formerly called Rhodesia (until 1980)."
+    },
+    "French Guiana": {
+      "name": "French Guiana",
+      "info": "An overseas department and region of France, on the north coast of South America."
+    },
+    "Guadeloupe": {
+      "name": "Guadeloupe",
+      "info": "An overseas department and region of France."
+    },
+    "Martinique": {
+      "name": "Martinique",
+      "info": "An overseas department and region of France."
+    },
+    "Réunion": {
+      "name": "Réunion",
+      "capital": "Saint-Denis",
+      "info": "An overseas department and region of France."
+    },
+    "Mayotte": {
+      "name": "Mayotte",
+      "capital": "Mamoudzou",
+      "info": "An overseas department and region of France. It is one of the Comoro Islands, and the Comoros claim it."
+    },
+    "Svalbard": {
+      "name": "Svalbard",
+      "info": "Arctic islands, part of Norway."
+    },
+    "Bonaire": {
+      "name": "Bonaire",
+      "info": "A Dutch special municipality off the coast of Venezuela, one of the Lesser Antilles."
+    },
+    "Sint Eustatius": {
+      "name": "Sint Eustatius",
+      "info": "A Dutch special municipality in the Caribbean, south-east of Saba and next to Saint Kitts."
+    },
+    "Christmas Island": {
+      "name": "Christmas Island",
+      "info": "An Australian territory in the Indian Ocean, south of Java. It is on the Asian side of the Wallace Line (between Bali and Lombok), so it is on the Asia maps, though it is often listed with Australia in Oceania."
+    },
+    "Cocos (Keeling) Islands": {
+      "name": "Cocos (Keeling) Islands",
+      "info": "An Australian territory in the Indian Ocean, south-west of Sumatra. It is on the Asian side of the Wallace Line (between Bali and Lombok), so it is on the Asia maps, though it is often listed with Australia in Oceania."
+    },
+    "Tokelau": {
+      "name": "Tokelau",
+      "info": "A territory of New Zealand."
+    },
+    "Ceuta": {
+      "name": "Ceuta",
+      "info": "An autonomous city of Spain on the north coast of Africa. Morocco claims it."
+    },
+    "Melilla": {
+      "name": "Melilla",
+      "info": "An autonomous city of Spain on the north coast of Africa. Morocco claims it."
+    },
+    "Canary Islands": {
+      "name": "Canary Islands",
+      "capital": "Las Palmas de Gran Canaria",
+      "info": "An autonomous community of Spain.",
+      "capital_info": "The Canary Islands have two capitals, Las Palmas de Gran Canaria and Santa Cruz de Tenerife; the bigger one is used here."
+    },
+    "Madeira": {
+      "name": "Madeira",
+      "capital": "Funchal",
+      "info": "An autonomous region of Portugal."
+    },
+    "Tristan da Cunha": {
+      "name": "Tristan da Cunha",
+      "capital": "Edinburgh of the Seven Seas",
+      "info": "Part of the British overseas territory of Saint Helena, Ascension and Tristan da Cunha: the most remote inhabited island in the world."
+    },
+    "Somaliland": {
+      "name": "Somaliland",
+      "capital": "Hargeisa",
+      "info": "Declared itself independent of Somalia in 1991. Israel recognised it in December 2025, the first country to do so; most countries count it as part of Somalia."
+    },
+    "Crimea": {
+      "name": "Crimea",
+      "info": "A peninsula on the Black Sea, part of Ukraine; Russia has occupied it since 2014 and claims it. Its flag is used under both claims."
+    },
+    "Transnistria": {
+      "name": "Transnistria",
+      "capital": "Tiraspol",
+      "info": "A strip of land along the Dniester river, part of Moldova. It broke away in 1990-1992 and has governed itself since, with Russian troops based there. No UN member recognises it; most countries count it as part of Moldova."
+    },
+    "Abkhazia": {
+      "name": "Abkhazia",
+      "capital": "Sukhumi",
+      "info": "On the Black Sea coast, part of Georgia. It broke away after a war in 1992-1993 and governs itself with Russia's support. Russia and a few other countries have recognised it as independent since 2008; most countries count it as part of Georgia."
+    },
+    "South Ossetia": {
+      "name": "South Ossetia",
+      "capital": "Tskhinvali",
+      "info": "In the Caucasus mountains, part of Georgia. It broke away in 1991-1992 and governs itself with Russia's support. Russia and a few other countries have recognised it as independent since 2008; most countries count it as part of Georgia."
+    },
+    "Kaliningrad": {
+      "name": "Kaliningrad",
+      "info": "Russia's exclave on the Baltic Sea, between Poland and Lithuania."
+    },
+    "Newfoundland": {
+      "name": "Newfoundland",
+      "info": "The flag is the flag of the province of Newfoundland and Labrador, which also includes Labrador on the mainland. Newfoundland was a dominion of its own, like Canada, until it joined Canada in 1949."
+    },
+    "Ryukyu Islands": {
+      "name": "Ryukyu Islands",
+      "info": "A chain of Japanese islands from Kyushu almost to Taiwan: the Amami Islands (part of Kagoshima Prefecture), the Okinawa Islands, and the Miyako and Yaeyama Islands. They were the Ryukyu Kingdom until Japan took it over in 1879. The flag is Okinawa Prefecture's, which does not cover the Amami Islands."
+    },
+    "Easter Island/Rapa Nui": {
+      "name": "Easter Island/Rapa Nui",
+      "info": "An island of Chile in the Pacific, 3,500 km off its coast, famous for its stone statues (moai). On the Oceania maps it is shown in a box at the east edge, at about its real latitude."
+    },
+    "Sakhalin and the Kuril Islands": {
+      "name": "Sakhalin and the Kuril Islands",
+      "info": "Russia's Sakhalin Oblast: the island of Sakhalin and the Kuril Islands, a chain that runs to Japan's Hokkaido. Japan claims the four southern Kurils (its Northern Territories), which the Soviet Union took in 1945. The flag is the Sakhalin Oblast's."
+    },
+    "Nakhchivan": {
+      "name": "Nakhchivan",
+      "info": "An exclave of Azerbaijan: an autonomous republic, cut off from the rest of the country by Armenia. It has no official flag of its own."
+    },
+    "Sardinia": {
+      "name": "Sardinia"
+    },
+    "Sicily": {
+      "name": "Sicily"
+    },
+    "Corsica": {
+      "name": "Corsica"
+    },
+    "Tasmania": {
+      "name": "Tasmania",
+      "info": "An island state of Australia."
+    },
+    "Azores": {
+      "name": "Azores",
+      "info": "Islands far out in the Atlantic, an autonomous region of Portugal."
+    },
+    "Balearic Islands": {
+      "name": "Balearic Islands"
+    },
+    "Alaska": {
+      "name": "Alaska",
+      "info": "A state of the United States."
+    },
+    "Hawaii": {
+      "name": "Hawaii",
+      "info": "A state of the United States."
+    },
+    "Outer Hebrides": {
+      "name": "Outer Hebrides",
+      "info": "The Western Isles (Na h-Eileanan Siar), from Lewis and Harris to Barra, with St Kilda. The Inner Hebrides, such as Skye and Mull, stay part of the United Kingdom on these maps. The flag is the Western Isles Council's."
+    },
+    "Orkney Islands": {
+      "name": "Orkney Islands"
+    },
+    "Shetland Islands": {
+      "name": "Shetland Islands"
+    },
+    "Saint Helena": {
+      "name": "Saint Helena",
+      "capital": "Jamestown",
+      "info": "Part of the British overseas territory of Saint Helena, Ascension and Tristan da Cunha."
+    },
+    "Sint Maarten": {
+      "name": "Sint Maarten",
+      "info": "The southern part of the island of Saint Martin, a country within the Kingdom of the Netherlands. The island is shared with Saint Martin, in the north, which is French."
+    },
+    "Saba": {
+      "name": "Saba",
+      "info": "A Dutch special municipality in the Caribbean, north-west of Sint Eustatius."
+    },
+    "Golan Heights": {
+      "name": "Golan Heights",
+      "info": "A plateau in the south-west of Syria. Israel captured it in 1967 and applied its own law there in 1981; Syria claims it, and most countries consider it Syrian territory under Israeli occupation. On the maps of UN countries it is grey."
+    },
+    "San Andrés and Providencia": {
+      "name": "San Andrés and Providencia",
+      "info": "Islands in the Caribbean Sea, off the coast of Nicaragua: a department of Colombia."
+    },
+    "Andaman and Nicobar Islands": {
+      "name": "Andaman and Nicobar Islands",
+      "info": "Islands in the Bay of Bengal, between Myanmar and Indonesia: a union territory of India."
+    },
+    "Tierra del Fuego": {
+      "name": "Tierra del Fuego",
+      "info": "An archipelago at the southern tip of South America, south of the Strait of Magellan, shared by Argentina and Chile. Argentina's part is its province of Tierra del Fuego (the flag is that province's); Chile's part is in its Magallanes region. It has no capital of its own: the biggest towns are Ushuaia in Argentina and Porvenir in Chile."
+    },
+    "Ogasawara/Bonin Islands": {
+      "name": "Ogasawara/Bonin Islands",
+      "info": "Islands of Japan in the Pacific, about 1,000 km south of Tokyo, of which they are a part: the Bonin Islands, the Volcano Islands (with Iwo Jima) and Minami-Torishima. They are on the Oceania maps too (in Micronesia); on the other Asia maps they are part of Japan."
+    },
+    "Crete": {
+      "name": "Crete"
+    },
+    "Galápagos Islands": {
+      "name": "Galápagos Islands",
+      "info": "Islands far out in the Pacific, a province of Ecuador."
+    }
+  }
+}

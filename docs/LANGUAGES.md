@@ -1,7 +1,6 @@
 # Languages
 
-Singe Maps is written in English, and every map is in French too. This page lists the other languages: the drafts
-waiting for a review, and the ones planned. How the language files work is in [GUIDE.md](GUIDE.md) ("Interface
+Singe Maps is written in English. This page lists the other languages: the drafts waiting for a review, and the ones planned. How the language files work is in [GUIDE.md](GUIDE.md) ("Interface
 text" and "Map text").
 
 ## The languages
@@ -9,14 +8,14 @@ text" and "Map text").
 | Language | Code | Status | What is translated |
 |---|---|---|---|
 | English | `en` | The default | Everything |
-| French | `fr` | Done | Everything |
+| French | `fr` | **Draft**, needs a review | Everything but the longer notes on Learn pages of the physical maps (mountains, seas, rivers, and so on), and some notes on Japan, Korea, and Taiwan and the Guianas, which show in English |
 | Spanish | `es` | **Draft**, needs a review | The interface, the maps' names and descriptions, every place's name, and the capitals' names |
 | Portuguese | `pt` | **Draft**, needs a review | The same |
 | Portuguese (Brazil) | `pt-BR` | **Draft**, needs a review | Only what Brazil writes differently from `pt`: place names, a few words, and "você" for "tu" |
 | Swahili | `sw` | **Draft**, needs a review | The same |
 | Indonesian | `id` | **Draft**, needs a review | The same |
 
-**Drafts** were made without a native speaker (the owner's choice, 2026-12-03: these four first, because each is
+**Drafts** were made without a fluent speaker (for the last four, the owner's choice, 2026-12-03: these first, because each is
 spoken across many countries, and so they could be tested before the notes are settled). Their files have `"_draft"` at the top,
 which marks them for the people working on Singe Maps (`edugame check` lists them); players see each language by its own
 name, with no mark (the owner's choice, 2026-12-07, with Edugame Kit 0.5.0).
@@ -27,6 +26,8 @@ are added, so they will be translated once they are settled.
 
 **Questions for reviewers:**
 
+- **French:** the game calls the player "vous", and Flame Music says "tu". Which suits a game for all ages? Check each place name against
+  what schools in French-speaking West Africa teach.
 - **Spanish:** Latin American Spanish, as in Edugame Kit and the other games (the owner's choice, 2026-12-07); it's
   understood in Spain and Equatorial Guinea too. The keys are named as Latin American keyboards print them (Shift,
   Enter, Bloq Mayús, Re Pág, Av Pág, Inicio, Fin).
@@ -50,6 +51,7 @@ You don't need to know how the game is built. Everything to review is in one spr
 
 | Language | File |
 |---|---|
+| French | [docs/translations/fr.csv](translations/fr.csv) |
 | Spanish | [docs/translations/es.csv](translations/es.csv) |
 | Portuguese | [docs/translations/pt.csv](translations/pt.csv) |
 | Portuguese (Brazil) | [docs/translations/pt-BR.csv](translations/pt-BR.csv) |
@@ -57,20 +59,23 @@ You don't need to know how the game is built. Everything to review is in one spr
 | Indonesian | [docs/translations/id.csv](translations/id.csv) |
 
 1. Download the file and open it in a spreadsheet program (LibreOffice Calc, Excel, or Google Sheets).
-2. Each row has the **English**, the **Draft**, and sometimes a **Note for translators** (where the text is shown,
+2. Each row has the **English**, the **Translation** (the first row says it's a draft), and sometimes a **Note for translators** (where the text is shown,
    how long it can be).
-3. Where the draft is wrong, unclear, or not how people say it, write your wording in **Suggestion**. Leave it empty
-   where the draft is good.
-4. Keep anything in `{braces}`, like `{name}` or `{n}`: the game fills it in. Keep `**` round words: it makes them
+3. **A blank name or capital is the same as in English.** Fill it in only if your language writes it another way. A blank note shows in English
+   in the game: there's no need to translate those yet, unless you'd like to.
+4. Where the translation is wrong, unclear, or not how people say it, write your wording in **Suggestion**. Leave it empty
+   where the translation is good.
+5. Keep anything in `{braces}`, like `{name}` or `{n}`: the game fills it in. Keep `**` round words: it makes them
    bold.
-5. Send the file back (an issue on GitHub, or by email to the owner), and say which country's usage you followed.
+6. Send the file back (an issue on GitHub, or by email to the owner), and say which country's usage you followed.
 
 The **Key** and **File** columns tell the developer where each text goes. After a review, the suggestions go into
-the language files, and when a native speaker has checked a whole language, `"_draft"` and the word "draft" in its
-name are taken out.
+the language files, (`edugame review . --apply es.csv`), and when a fluent speaker has checked a whole language, `"_draft"` is taken out.
 
-After changing a language file, make the review files again: `python3 tools/review_files.py` (with Edugame Kit
-installed, so the kit's own words have their English too).
+**After changing any words,** English or not, make the spreadsheets again: `python3 tools/english_words.py`, then `edugame review .`. GitHub's
+checks fail when they're out of date. The first command writes each map's English from its settings into `maps/<map>/lang/en.json`, which
+only the spreadsheets use. The rules every game follows are in Edugame Kit's
+[docs/LANGUAGES.md](https://github.com/togetherings-org/edugame-kit/blob/main/docs/LANGUAGES.md), "The standard for every game".
 
 ## Planned
 
@@ -83,4 +88,4 @@ The next languages, once the notes are settled (the owner's list, 2026-12-03):
 - **West Africa:** Hausa, and Krio (Sierra Leone's lingua franca).
 - **Turkish** and **German**.
 
-Each will start as a draft, like the four above.
+Each will start as a draft, like the ones above.

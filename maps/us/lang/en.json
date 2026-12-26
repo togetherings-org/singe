@@ -1,0 +1,237 @@
+{
+  "_about": "Made by tools/english_words.py for translators: change the English in settings.js or places.js.",
+  "_notes": {
+    "regions": "A blank name or capital is the same as in English: fill it in only if your language writes it another way. A blank note shows in English in the game.",
+    "models": "On the menu, for one of the games on this map.",
+    "credit": "Where the map's data comes from. Names of organizations stay as they are.",
+    "learn": "On the Learn page of this map."
+  },
+  "name": "United States",
+  "blurb": "Find the 50 states, D.C. and 5 territories",
+  "credit": "Boundaries: U.S. Census Bureau (public domain). Alaska, Hawaii, and the territories are moved closer and resized, and Washington D.C. is enlarged.",
+  "regions": {
+    "Alabama": {
+      "name": "Alabama",
+      "capital": "Montgomery"
+    },
+    "Alaska": {
+      "name": "Alaska",
+      "capital": "Juneau"
+    },
+    "American Samoa": {
+      "name": "American Samoa",
+      "capital": "Pago Pago"
+    },
+    "Arizona": {
+      "name": "Arizona",
+      "capital": "Phoenix"
+    },
+    "Arkansas": {
+      "name": "Arkansas",
+      "capital": "Little Rock"
+    },
+    "California": {
+      "name": "California",
+      "capital": "Sacramento"
+    },
+    "Colorado": {
+      "name": "Colorado",
+      "capital": "Denver"
+    },
+    "Connecticut": {
+      "name": "Connecticut",
+      "capital": "Hartford"
+    },
+    "Delaware": {
+      "name": "Delaware",
+      "capital": "Dover"
+    },
+    "District of Columbia": {
+      "name": "District of Columbia",
+      "capital": "Washington, D.C."
+    },
+    "Florida": {
+      "name": "Florida",
+      "capital": "Tallahassee"
+    },
+    "Georgia": {
+      "name": "Georgia",
+      "capital": "Atlanta"
+    },
+    "Guam": {
+      "capital": "Hagåtña"
+    },
+    "Hawaii": {
+      "name": "Hawaii",
+      "capital": "Honolulu"
+    },
+    "Idaho": {
+      "name": "Idaho",
+      "capital": "Boise"
+    },
+    "Illinois": {
+      "name": "Illinois",
+      "capital": "Springfield"
+    },
+    "Indiana": {
+      "name": "Indiana",
+      "capital": "Indianapolis"
+    },
+    "Iowa": {
+      "name": "Iowa",
+      "capital": "Des Moines"
+    },
+    "Kansas": {
+      "name": "Kansas",
+      "capital": "Topeka"
+    },
+    "Kentucky": {
+      "name": "Kentucky",
+      "capital": "Frankfort"
+    },
+    "Louisiana": {
+      "name": "Louisiana",
+      "capital": "Baton Rouge"
+    },
+    "Maine": {
+      "name": "Maine",
+      "capital": "Augusta"
+    },
+    "Maryland": {
+      "name": "Maryland",
+      "capital": "Annapolis"
+    },
+    "Massachusetts": {
+      "name": "Massachusetts",
+      "capital": "Boston"
+    },
+    "Michigan": {
+      "name": "Michigan",
+      "capital": "Lansing"
+    },
+    "Minnesota": {
+      "name": "Minnesota",
+      "capital": "Saint Paul"
+    },
+    "Mississippi": {
+      "name": "Mississippi",
+      "capital": "Jackson"
+    },
+    "Missouri": {
+      "name": "Missouri",
+      "capital": "Jefferson City"
+    },
+    "Montana": {
+      "name": "Montana",
+      "capital": "Helena"
+    },
+    "Nebraska": {
+      "name": "Nebraska",
+      "capital": "Lincoln"
+    },
+    "Nevada": {
+      "name": "Nevada",
+      "capital": "Carson City"
+    },
+    "New Hampshire": {
+      "name": "New Hampshire",
+      "capital": "Concord"
+    },
+    "New Jersey": {
+      "name": "New Jersey",
+      "capital": "Trenton"
+    },
+    "New Mexico": {
+      "name": "New Mexico",
+      "capital": "Santa Fe"
+    },
+    "New York": {
+      "name": "New York",
+      "capital": "Albany"
+    },
+    "North Carolina": {
+      "name": "North Carolina",
+      "capital": "Raleigh"
+    },
+    "North Dakota": {
+      "name": "North Dakota",
+      "capital": "Bismarck"
+    },
+    "Northern Mariana Islands": {
+      "name": "Northern Mariana Islands",
+      "capital": "Saipan"
+    },
+    "Ohio": {
+      "name": "Ohio",
+      "capital": "Columbus"
+    },
+    "Oklahoma": {
+      "name": "Oklahoma",
+      "capital": "Oklahoma City"
+    },
+    "Oregon": {
+      "name": "Oregon",
+      "capital": "Salem"
+    },
+    "Pennsylvania": {
+      "name": "Pennsylvania",
+      "capital": "Harrisburg"
+    },
+    "Puerto Rico": {
+      "name": "Puerto Rico",
+      "capital": "San Juan"
+    },
+    "Rhode Island": {
+      "name": "Rhode Island",
+      "capital": "Providence"
+    },
+    "South Carolina": {
+      "name": "South Carolina",
+      "capital": "Columbia"
+    },
+    "South Dakota": {
+      "name": "South Dakota",
+      "capital": "Pierre"
+    },
+    "Tennessee": {
+      "name": "Tennessee",
+      "capital": "Nashville"
+    },
+    "Texas": {
+      "name": "Texas",
+      "capital": "Austin"
+    },
+    "U.S. Virgin Islands": {
+      "name": "U.S. Virgin Islands",
+      "capital": "Charlotte Amalie"
+    },
+    "Utah": {
+      "name": "Utah",
+      "capital": "Salt Lake City"
+    },
+    "Vermont": {
+      "name": "Vermont",
+      "capital": "Montpelier"
+    },
+    "Virginia": {
+      "name": "Virginia",
+      "capital": "Richmond"
+    },
+    "Washington": {
+      "name": "Washington",
+      "capital": "Olympia"
+    },
+    "West Virginia": {
+      "name": "West Virginia",
+      "capital": "Charleston"
+    },
+    "Wisconsin": {
+      "name": "Wisconsin",
+      "capital": "Madison"
+    },
+    "Wyoming": {
+      "name": "Wyoming",
+      "capital": "Cheyenne"
+    }
+  }
+}

@@ -35,8 +35,10 @@ permissions:
 jobs:
   kit:
     name: Kit
-    uses: togetherings-org/edugame-kit/.github/workflows/game.yml@v0.10.0
+    uses: togetherings-org/edugame-kit/.github/workflows/game.yml@v0.11.1
     with:
+      # The spreadsheets for translators are up to date (docs/LANGUAGES.md)
+      tests: python tools/english_words.py --check && edugame review . --check
       browser-tests: python -m tests.e2e_browser --screenshots screenshots
       kolibri-packages: all
       kolibri-jobs: 4                      # 14 sets of maps: about a quarter of the time

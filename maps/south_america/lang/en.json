@@ -1,0 +1,63 @@
+{
+  "_about": "Made by tools/english_words.py for translators: change the English in settings.js or places.js.",
+  "_notes": {
+    "regions": "A blank name or capital is the same as in English: fill it in only if your language writes it another way. A blank note shows in English in the game.",
+    "models": "On the menu, for one of the games on this map.",
+    "credit": "Where the map's data comes from. Names of organizations stay as they are.",
+    "learn": "On the Learn page of this map."
+  },
+  "name": "South America",
+  "blurb": "Find the countries of South America",
+  "credit": "Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth's de facto lines. Small countries and islands are marked with circles.",
+  "variants": {
+    "south_america_coastal": {
+      "name": "Coastal Caribbean",
+      "blurb": "Find the 5 countries of the Caribbean coast of South America, and parts of France and the Netherlands"
+    },
+    "south_america_amazonia": {
+      "name": "Amazonia",
+      "blurb": "Find the 4 countries of Amazonia",
+      "credit": "Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth's de facto lines. Small countries and islands are marked with circles. The Galápagos Islands are shown in a box."
+    },
+    "south_america_southern_cone": {
+      "name": "Southern Cone",
+      "blurb": "Find the 4 countries of the Southern Cone"
+    },
+    "south_america": {
+      "name": "South America: UN countries",
+      "blurb": "Find the 13 countries of South America, and parts of France and the Netherlands",
+      "credit": "Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth's de facto lines. Small countries and islands are marked with circles. The Galápagos Islands are shown in a box."
+    },
+    "south_america_all": {
+      "name": "South America: all countries and territories",
+      "blurb": "Find every country and territory of South America",
+      "credit": "Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth's de facto lines. Small countries and islands are marked with circles. The Galápagos Islands are shown in a box."
+    }
+  },
+  "regions": {
+    "Aruba": {
+      "info": "A country within the Kingdom of the Netherlands, off the coast of Venezuela, one of the Lesser Antilles; it is on the North America maps too."
+    },
+    "Bonaire": {
+      "info": "A Dutch special municipality off the coast of Venezuela, one of the Lesser Antilles; it is on the North America maps too."
+    },
+    "Chile": {
+      "info": "Easter Island/Rapa Nui and its part of Tierra del Fuego (together with Argentina's) are separate places on the maps of all countries and territories."
+    },
+    "Curaçao": {
+      "info": "A country within the Kingdom of the Netherlands, off the coast of Venezuela, one of the Lesser Antilles; it is on the North America maps too."
+    },
+    "Ecuador": {
+      "info": "The Galápagos Islands are a separate place on the maps of all countries and territories. The Galápagos Islands, far out in the Pacific, are shown in a box on these maps."
+    },
+    "Galápagos Islands": {
+      "info": "Islands far out in the Pacific, a province of Ecuador. They are shown in a box, moved east from their real place."
+    },
+    "San Andrés and Providencia": {
+      "info": "Islands in the Caribbean Sea, off the coast of Nicaragua: a department of Colombia. Geographically in Central America, off Nicaragua, they are on the North America maps too."
+    },
+    "Trinidad and Tobago": {
+      "info": "It is one of the Lesser Antilles, so it is on the North America maps too."
+    }
+  }
+}

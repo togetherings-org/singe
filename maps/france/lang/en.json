@@ -1,0 +1,90 @@
+{
+  "_about": "Made by tools/english_words.py for translators: change the English in settings.js or places.js.",
+  "_notes": {
+    "regions": "A blank name or capital is the same as in English: fill it in only if your language writes it another way. A blank note shows in English in the game.",
+    "models": "On the menu, for one of the games on this map.",
+    "credit": "Where the map's data comes from. Names of organizations stay as they are.",
+    "learn": "On the Learn page of this map."
+  },
+  "name": "France",
+  "blurb": "Find the 18 regions of France, overseas regions included",
+  "credit": "Boundaries: Natural Earth 5.1.2 (public domain, naturalearthdata.com), its departments merged into regions. The overseas regions are moved closer and resized.",
+  "regions": {
+    "Auvergne-Rhône-Alpes": {
+      "name": "Auvergne-Rhône-Alpes",
+      "capital": "Lyon"
+    },
+    "Bourgogne-Franche-Comté": {
+      "name": "Bourgogne-Franche-Comté",
+      "capital": "Dijon"
+    },
+    "Brittany": {
+      "name": "Brittany",
+      "capital": "Rennes"
+    },
+    "Centre-Val de Loire": {
+      "name": "Centre-Val de Loire",
+      "capital": "Orléans"
+    },
+    "Corsica": {
+      "name": "Corsica",
+      "capital": "Ajaccio",
+      "info": "An island in the Mediterranean, with more self-government than the other regions (a \"territorial collectivity\")."
+    },
+    "French Guiana": {
+      "name": "French Guiana",
+      "capital": "Cayenne",
+      "info": "An overseas region in South America, between Suriname and Brazil."
+    },
+    "Grand Est": {
+      "name": "Grand Est",
+      "capital": "Strasbourg"
+    },
+    "Guadeloupe": {
+      "name": "Guadeloupe",
+      "capital": "Basse-Terre",
+      "info": "An overseas region in the Caribbean. Its capital, Basse-Terre, is smaller than Pointe-à-Pitre."
+    },
+    "Hauts-de-France": {
+      "name": "Hauts-de-France",
+      "capital": "Lille"
+    },
+    "Martinique": {
+      "name": "Martinique",
+      "capital": "Fort-de-France",
+      "info": "An overseas region in the Caribbean."
+    },
+    "Mayotte": {
+      "name": "Mayotte",
+      "info": "An overseas region in the Indian Ocean, between Madagascar and Africa: the newest region of France (2011)."
+    },
+    "Normandy": {
+      "name": "Normandy",
+      "capital": "Rouen"
+    },
+    "Nouvelle-Aquitaine": {
+      "name": "Nouvelle-Aquitaine",
+      "capital": "Bordeaux"
+    },
+    "Occitania": {
+      "name": "Occitania",
+      "capital": "Toulouse"
+    },
+    "Pays de la Loire": {
+      "name": "Pays de la Loire",
+      "capital": "Nantes"
+    },
+    "Provence-Alpes-Côte d'Azur": {
+      "name": "Provence-Alpes-Côte d'Azur",
+      "capital": "Marseille"
+    },
+    "Réunion": {
+      "name": "Réunion",
+      "info": "An overseas region in the Indian Ocean, east of Madagascar."
+    },
+    "Île-de-France": {
+      "name": "Île-de-France",
+      "capital": "Paris"
+    }
+  }
+}

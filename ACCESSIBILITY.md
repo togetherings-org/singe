@@ -22,7 +22,7 @@ we'd like to fix it.
 - **Dark colours of its own:** the sea, land, borders, panels, rivers, lakes, and every map's places have their own
   dark colours, not inverted light ones.
 - **Colour:** the highlight is a thick two-colour outline that shows on any colour; places found and not found differ by more than colour; on the menu a goal that's reached has a badge with a check and says so in words; and the colours that must be told apart were chosen for colour blindness (biomes are striped until found).
-- **Text size:** text is sized in `rem`. Small text is in the device's own font; only titles, questions, and big buttons are in the game's lettering.
+- **Text size:** text is sized in `rem`. Text is in Atkinson Hyperlegible Next, made for people with low vision; only titles, questions, and big buttons are in the game's lettering.
 - **Motion:** flashes and movement stop when the device asks for less motion.
 - **Touch:** labels open on the other side of the finger near an edge, and small places have a bigger ring to tap. Circles that would touch are moved apart, not made smaller.
 - **Time:** there's no time limit. The time taken is counted (a clock counts up) and is part of the score.
