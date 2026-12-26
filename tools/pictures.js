@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /* Draws Singe Maps' pictures from the game's own maps, the name (art/singe-name.svg), and the monkey (art/monkey/):
-     icon.svg             the square icon: Europe, Asia, and Africa close up, with the monkey
-     art/wide.svg         the wide picture (16:9) for the whole game: the name and the monkey on the same map
+     icon.svg             the square icon: the monkey on a folded map
+     art/wide.svg         the wide picture (16:9) for the whole game: the name and the monkey on a folded map of the world
+     art/alternative/     other designs for those two, kept to choose from: nothing uses them
      art/wide/<set>.svg   a wide picture for each set of maps: its places on a folded map, a few in the answer colours
      pics/<set>.svg       the same picture with plainer coasts, small enough for the game's zip: at the top of its menu
      maps/<map>/small.js  the small map on each menu card of the continents' maps
@@ -61,15 +62,23 @@ const SETS = {
   "guianas": { map: "guianas", view: [-68.4, -1.9, -49.2, 10.8], colours: { "Guyana": GREEN, "Suriname": YELLOW,
     "Amapá (Brazil)": ORANGE } }
 };
-// The faint world map: scale, the longitude in the middle, and how far down the map starts.
+// The folded maps on the icon and the whole game's picture. The green is only a map's green, not the game's. band: how much
+// darker every other fold is, on sea and land alike (a little more than on the sets' pictures, to show when small).
+const FOLDED = { land: "#93c47d", coast: "#5b8a4c", band: 0.11,
+  square: { scale: 0.0725, middle: [-28, 12] },      // the longitude and latitude in the middle: the Atlantic
+  wide: { scale: 0.0425, middle: 11, top: 13 } };    // the whole world
+// The alternative designs' faint world map: scale, the longitude in the middle, and how far down the map starts.
 const WORLD = {
   wide: { scale: 0.0475, middle: 12, top: 14, opacity: 0.3, colours: { "Argentina": GREEN, "Sweden": YELLOW,
     "Kazakhstan": GREEN, "South Africa": ORANGE, "Germany": ORANGE, "Australia": YELLOW,
-    "Democratic Republic of the Congo": GREEN } }
+    "Democratic Republic of the Congo": GREEN } },
+  square: { scale: 0.0625, middle: 10, top: 22, opacity: 0.32, colours: { "Argentina": GREEN, "Sweden": YELLOW,
+    "Germany": ORANGE, "South Africa": YELLOW, "Angola": GREEN, "Mongolia": GREEN, "Paraguay": ORANGE,
+    "Madagascar": ORANGE, "Finland": GREEN } }
 };
-// The square icon's map: scale, the longitude and latitude in the middle (just far enough west to leave Australia out), and
+// An alternative icon's map: scale, the longitude and latitude in the middle (just far enough west to leave Australia out), and
 // a few big, clear countries in colour, spread over the three continents. Small ones stay pale: they'd be specks.
-const ICON = { scale: 0.1025, middle: [53.6, 18.5], edge: "#4a8ac0", colours: { "Russia": GREEN, "Kazakhstan": YELLOW,
+const CLOSE_UP = { scale: 0.1025, middle: [53.6, 18.5], edge: "#4a8ac0", colours: { "Russia": GREEN, "Kazakhstan": YELLOW,
   "China": ORANGE, "India": GREEN, "Thailand": YELLOW, "Indonesia": GREEN, "Iran": YELLOW, "Saudi Arabia": ORANGE,
   "Türkiye": ORANGE, "France": GREEN, "Sweden": YELLOW, "Algeria": ORANGE, "Egypt": GREEN, "Nigeria": YELLOW,
   "Ethiopia": YELLOW, "Democratic Republic of the Congo": GREEN, "South Africa": ORANGE, "Madagascar": YELLOW } };
@@ -78,7 +87,8 @@ const ICON = { scale: 0.1025, middle: [53.6, 18.5], edge: "#4a8ac0", colours: { 
 const FINE = 6;             // whole numbers in the files are sixths of a unit: fine enough at 1920 pixels wide
 const DETAIL = { coast: 0.09, small: 0.4 };       // how far a simplified coast may move, and the smallest island kept, in
                                                   // units (the picture is 320 wide)
-const ICON_DETAIL = { coast: 0.35, small: 3.2 };   // the icon is in every download, and mostly seen small
+const ICON_DETAIL = { coast: 0.28, small: 1.6 };  // the icon is in every download, and mostly seen small
+const CLOSE_DETAIL = { coast: 0.35, small: 3.2 };   // the alternative icon, close up
 const MENU_DETAIL = { coast: 0.3, small: 0.9 };   // on the game's own menu: at most 300 pixels wide
 let detailNow = DETAIL;
 
@@ -446,11 +456,12 @@ ${lit ? `<path d="${flame}" transform="${at}" ${edge} stroke-width="4.07"/>`
 <path d="${wick}" stroke="#5a3416" stroke-width="3.8" stroke-linecap="round"/>
 ${lit ? `<g transform="${at}"><path d="${flame}" fill="url(#singe-5)"/><path d="${heart}" fill="url(#singe-6)"/></g>` : ""}</svg>`);
 }
-function faintWorld(w) {
-  const at = p => [p[0] * w.scale + 160 - (w.middle + 180) * 20 * w.scale, p[1] * w.scale + w.top];
-  const plain = [], bright = [], found = new Set();
+function faintWorld(w, wide) {
+  const at = p => [p[0] * w.scale + (wide ? 160 : 128) - (w.middle + 180) * 20 * w.scale, p[1] * w.scale + w.top];
+  const frame = wide ? FRAME : [-4, -4, 260, 260], plain = [], bright = [], found = new Set();
   for (const dx of [0, 7200, -7200]) for (const r of shapes.world.regions) {
-    const country = r.part_of || settings.world.merge[r.name] || r.name, d = pathOf(rings(r.d), p => at([p[0] + dx, p[1]]));
+    const country = r.part_of || settings.world.merge[r.name] || r.name, d = pathOf(rings(r.d), p => at([p[0] + dx, p[1]]), frame,
+      wide ? DETAIL : ICON_DETAIL);
     if (w.colours[country]) { found.add(country); if (d) bright.push([w.colours[country], d]); } else if (d) plain.push(d);
   }
   const missing = Object.keys(w.colours).filter(n => !found.has(n));
@@ -460,22 +471,22 @@ function faintWorld(w) {
     `<g opacity=".95">${together(bright)}</g></g>`;
 }
 
-// The square icon: the map close up, with a dark coast, an edge that shows on light and dark pages (the land runs into it),
+// An alternative icon: the map close up, with a dark coast, an edge that shows on light and dark pages (the land runs into it),
 // and the monkey in the Indian Ocean.
-function icon() {
-  const middle = onMap("world", ...ICON.middle), at = p => p.map((v, i) => (v - middle[i]) * ICON.scale + 128);
+function closeUp() {
+  const middle = onMap("world", ...CLOSE_UP.middle), at = p => p.map((v, i) => (v - middle[i]) * CLOSE_UP.scale + 128);
   const all = [], plain = [], bright = [], found = new Set();
   for (const dx of [0, 7200, -7200]) for (const r of shapes.world.regions) {
-    const country = r.part_of || settings.world.merge[r.name] || r.name, colour = ICON.colours[country];
-    const d = pathOf(rings(r.d), p => at([p[0] + dx, p[1]]), [-6, -6, 262, 262], ICON_DETAIL);
+    const country = r.part_of || settings.world.merge[r.name] || r.name, colour = CLOSE_UP.colours[country];
+    const d = pathOf(rings(r.d), p => at([p[0] + dx, p[1]]), [-6, -6, 262, 262], CLOSE_DETAIL);
     if (colour) found.add(country);
     if (!d) continue;
     all.push(d);
     if (colour) bright.push([colour, d]); else plain.push(d);
   }
-  const missing = Object.keys(ICON.colours).filter(n => !found.has(n));
+  const missing = Object.keys(CLOSE_UP.colours).filter(n => !found.has(n));
   if (missing.length) throw new Error("Not on the world map: " + missing.join(", "));
-  return svg("256 256", "Singe Maps", `<rect x="3" y="3" width="250" height="250" rx="53" fill="${BLUE}" stroke="${ICON.edge}" stroke-width="6"/>
+  return svg("256 256", "Singe Maps", `<rect x="3" y="3" width="250" height="250" rx="53" fill="${BLUE}" stroke="${CLOSE_UP.edge}" stroke-width="6"/>
 <clipPath id="square"><rect x="6" y="6" width="244" height="244" rx="50"/></clipPath>
 <g clip-path="url(#square)"><g transform="scale(${+(1 / FINE).toFixed(6)})" stroke-linejoin="round">` +
     `<path fill="${DARK}" stroke="${DARK}" stroke-width="${+(5.4 * FINE).toFixed(2)}" d="${all.join("")}"/>` +
@@ -483,11 +494,46 @@ function icon() {
 ${monkey(179, 191, 112, true)}`);
 }
 
+// A folded map: the sea, the land, and every other fold darker. at: from the World map's numbers to the picture's.
+function foldedMap(paper, folds, at, frame, detail, coast) {
+  const land = [];
+  for (const dx of [0, 7200, -7200]) for (const r of shapes.world.regions)
+    land.push(pathOf(rings(r.d), p => at([p[0] + dx, p[1]]), frame, detail));
+  const path = (c, w) => `<path fill="${c}" stroke="${c}" stroke-width="${+(w * FINE).toFixed(2)}" d="${land.join("")}"/>`;
+  return `<clipPath id="paper"><path d="${paper}"/></clipPath>
+<g clip-path="url(#paper)"><rect width="${frame[2]}" height="${frame[3]}" fill="${SEA}"/>
+<g transform="scale(${+(1 / FINE).toFixed(6)})" stroke-linejoin="round">${path(FOLDED.coast, coast)}${path(FOLDED.land, 0.45)}</g>
+<path d="${folds}" fill="#0b1d2e" opacity="${FOLDED.band}"/></g>`;
+}
+const ICON_PAPER = "M20 30L74 24 128 31 182 24 236 30V232L182 226 128 232 74 226 20 232z";
+function icon() {
+  const w = FOLDED.square, middle = onMap("world", ...w.middle), at = p => p.map((v, i) => (v - middle[i]) * w.scale + 128);
+  return svg("256 256", "Singe Maps", `<rect width="256" height="256" rx="56" fill="${BLUE}"/>
+<path d="${ICON_PAPER}" transform="translate(3 5)" opacity=".28"/>
+${foldedMap(ICON_PAPER, "M74 0h54v256H74zM182 0h54v256h-54z", at, [0, 0, 256, 256], CLOSE_DETAIL, 2.6)}
+${monkey(128, 131, 158)}`);
+}
+function wide() {
+  const w = FOLDED.wide, at = p => [p[0] * w.scale + 160 - (w.middle + 180) * 20 * w.scale, p[1] * w.scale + w.top];
+  return svg("320 180", "Singe Maps", `<rect width="320" height="180" fill="${BLUE}"/>
+<path d="${PAPER}" transform="translate(2.5 4)" opacity=".28"/>
+${foldedMap(PAPER, "M84 0h76v180H84zM236 0h84v180h-84z", at, [0, 0, 320, 180], { coast: 0.2, small: 1.1 }, 1.7)}
+${name(13, 52, 180)}
+${monkey(256, 90, 101)}`);
+}
+
 function make() {
   const out = {};
   out["icon.svg"] = icon();
-  out["art/wide.svg"] = svg("320 180", "Singe Maps", `<rect width="320" height="180" fill="${BLUE}"/>
-${faintWorld(WORLD.wide)}
+  out["art/wide.svg"] = wide();
+  // The alternative designs
+  out["art/alternative/icon-three-continents.svg"] = closeUp();
+  out["art/alternative/icon-name.svg"] = svg("256 256", "Singe Maps", `<rect width="256" height="256" rx="56" fill="${BLUE}"/>
+<clipPath id="square"><rect width="256" height="256" rx="56"/></clipPath>
+<g clip-path="url(#square)">${faintWorld(WORLD.square, false)}</g>
+${name(18, 81.1, 220)}`);
+  out["art/alternative/wide-faint-map.svg"] = svg("320 180", "Singe Maps", `<rect width="320" height="180" fill="${BLUE}"/>
+${faintWorld(WORLD.wide, true)}
 ${name(13, 52, 180)}
 ${monkey(259, 90, 103, true)}`);
   for (const { id } of PACKAGES) {
@@ -539,8 +585,8 @@ if (require.main === module) {
     fs.writeFileSync(file, out[f]);
     console.log(f + "  " + Math.round(Buffer.byteLength(out[f]) / 1024) + " KB");
   }
-  for (const folder of ["art/wide", "pics"]) for (const f of fs.readdirSync(path.join(ROOT, folder)))
-    if (!out[folder + "/" + f]) problems.push(`${folder}/${f} belongs to no set of maps in edugame.json.`);
+  for (const folder of ["art/wide", "pics", "art/alternative"]) for (const f of fs.readdirSync(path.join(ROOT, folder)))
+    if (!out[folder + "/" + f]) problems.push(`${folder}/${f} belongs to no set of maps in edugame.json${folder === "art/alternative" ? ", and isn't an alternative design" : ""}.`);
   if (old.length) problems.push("Not up to date: " + old.join(", ") + ".");
   if (!check) {
     if (names !== read("edugame.json")) { fs.writeFileSync(path.join(ROOT, "edugame.json"), names); console.log("edugame.json  names the new pictures"); }

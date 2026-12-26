@@ -7,8 +7,9 @@ picture is at the top of its menu, and the monkey, the candle, and the badge are
 
 | File | What it is |
 |---|---|
-| `icon.svg` | the square icon: Europe, Asia, and Africa close up, with the monkey in the Indian Ocean |
-| `art/wide.svg` | the wide picture for the whole game (a folder or channel in Kolibri): the name and the monkey on the same map |
+| `icon.svg` | the square icon: the monkey on a folded map |
+| `art/wide.svg` | the wide picture for the whole game (a folder or channel in Kolibri): the name and the monkey on a folded map of the world |
+| `art/alternative/` | other designs for those two ("The alternative designs", below) |
 | `art/wide/<set>.svg` | the wide picture for each set of maps |
 | `art/singe-name.svg` | the name, with its dark edge and a clear background |
 | `art/monkey/` | the monkey's face, smiling, surprised, excited, confused, and winking |
@@ -18,7 +19,7 @@ picture is at the top of its menu, and the monkey, the candle, and the badge are
 
 `node tools/pictures.js` draws all of them but the name and the monkey, which it uses, from the game's own maps. **Run it
 again when a map's shapes or places change** (GitHub's checks say when they're out of date), and never edit those files by
-hand. What each picture shows is in `SETS`, `WORLD`, and `ICON` at the top of the script. `art/` is left out of the game's zips: the kit puts
+hand. What each picture shows is in `SETS`, `FOLDED`, `WORLD`, and `CLOSE_UP` at the top of the script. `art/` is left out of the game's zips: the kit puts
 the monkey's faces and the candle in `edugame.js`, from `"look"` in `edugame.json` (each part they share once). The badge is
 Edugame Kit's, which began as Singe Maps'.
 
@@ -27,22 +28,36 @@ Edugame Kit's, which began as Singe Maps'.
 - **The name** isn't translated, so one set of pictures works in every language. Never put other words on them.
 - **The i is a candle,** with the flame from the Togetherings logo, shaded. The letters are like wax, a little uneven, and
   singed at the bottom.
-- **The monkey is a brown capuchin** ("singe" is French for monkey). It has a cream edge only on the icon and the whole
-  game's picture, where its dark outline wouldn't show on the blue: on a map it doesn't need one, and the edge looks rough when small.
+- **The monkey is a brown capuchin** ("singe" is French for monkey). It has a cream edge only on the alternative
+  designs, where its dark outline wouldn't show on the blue: on a map it doesn't need one, and the edge looks rough when small.
 - **Each set's picture is a folded map** with the set's own places on it, and the places round them in grey. The blue round it
   is room for places that cut a picture's corners round.
 - **Only a few places are coloured,** in the game's three answer colours: green, yellow, and orange. Pick medium-sized
   places that aren't next to one of the same colour or behind the name. The rest stay off-white, so the picture isn't busy.
   Physical world is the exception: it shows the biomes in their own colours.
-- **The icon has no name on it:** it's too small to read there. It shows parts of three continents, so the game doesn't look
-  like it's about one of them, and only big, clear countries are coloured. The land runs off the sides, so it has a blue
-  edge, which shows on light and dark pages.
+- **The icon and the whole game's picture are a pair:** a folded map on the same blue as the sets' pictures, with plain green
+  land. It's a map's green, not the game's, since nothing is answered here. Every other fold is darker, on sea and land alike.
+- **The icon has no name on it:** it's too small to read there. The monkey is large, in the middle of the Atlantic, with land
+  on both sides of him.
 - **The badge** for a goal reached is a gold seal, like the name's letters, with a white check on green: the check says it
   without the colour. The big one, on the results page, has two blue ribbons.
 - **The candle** is the name's i, exactly: lit, or out with its wick showing. One for each practice map, so it suits sets
   with about six at most.
 - **The name is at the bottom left and the monkey at the bottom right,** both all on the paper, with a little space round
   them. They may cover part of a map.
+
+## The alternative designs
+
+`art/alternative/` keeps other designs for the icon and the whole game's picture. Nothing uses them: Kolibri, the website, and
+the releases use `icon.svg` and `art/wide.svg`. The script draws them too, so they keep up with the maps.
+
+| File | What it is |
+|---|---|
+| `icon-three-continents.svg` | an icon: Europe, Asia, and Africa close up, a few countries in the game's colours, and the monkey in the Indian Ocean. It has a blue edge, since the land runs off the sides |
+| `icon-name.svg` | an icon: the name on a faint world map (the icon until 0.7.1) |
+| `wide-faint-map.svg` | the whole game's picture: the name and the monkey on a faint world map (used until 0.7.1) |
+
+To use one, swap it with the main one in `make()`, in `tools/pictures.js`, and run the script.
 
 ## Adding a set of maps
 
