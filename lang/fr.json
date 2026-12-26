@@ -3,6 +3,7 @@
     "name": "Français",
     "dir": "ltr"
   },
+  "_draft": "No fluent speaker has checked this yet.",
   "_names": {"British Isles": "îles Britanniques", "United States": "États-Unis", "Atlantic": "Atlantique", "Pacific": "Pacifique", "Indian": "océan Indien", "Canada": "Canada", "Mexico": "Mexique", "Learn": "Apprendre"},
   "title": "Cartes Singe",
   "description": "Trouvez des régions, des capitales et des drapeaux sur des cartes.",
@@ -364,7 +365,7 @@
   "credits": [
     "Cartes : Natural Earth (domaine public), geoBoundaries, OCHA et le gouvernement de la Sierra Leone, les limites de l'Organisation hydrographique internationale (numérisées par Rainer Sieger), HydroSHEDS, Copernicus, RESOLVE Ecoregions, le National Snow and Ice Data Center et le modèle de plaques de Peter Bird.",
     "Drapeaux : Flagpedia et Wikimedia Commons.",
-    "Polices : Lilita One pour les titres, et Noto Sans CJK pour le japonais, le coréen et le chinois. Le globe : d3-geo.",
+    "Le globe : d3-geo.",
     "Chaque source, avec sa licence, est dans CREDITS.md, dans le code de Cartes Singe."
   ],
   "menu.finish_title": "Pour terminer cette série",

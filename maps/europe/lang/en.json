@@ -1,0 +1,93 @@
+{
+  "_about": "Made by tools/english_words.py for translators: change the English in settings.js or places.js.",
+  "_notes": {
+    "regions": "A blank name or capital is the same as in English: fill it in only if your language writes it another way. A blank note shows in English in the game.",
+    "models": "On the menu, for one of the games on this map.",
+    "credit": "Where the map's data comes from. Names of organizations stay as they are.",
+    "learn": "On the Learn page of this map."
+  },
+  "name": "Europe",
+  "blurb": "Find the countries of Europe",
+  "credit": "Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth's de facto lines. Small countries and islands are marked with circles.",
+  "variants": {
+    "europe_north": {
+      "name": "Northern Europe",
+      "blurb": "Find the 8 countries of Northern Europe: the Nordic and Baltic countries"
+    },
+    "europe_west": {
+      "name": "Western Europe",
+      "blurb": "Find the 6 countries of Western Europe"
+    },
+    "europe_central": {
+      "name": "Central Europe",
+      "blurb": "Find the 8 countries of Central Europe"
+    },
+    "europe_south": {
+      "name": "Southern Europe",
+      "blurb": "Find the 11 countries of Southern Europe"
+    },
+    "europe_southeast": {
+      "name": "Southeast Europe",
+      "blurb": "Find the 8 countries of Southeast Europe: the Balkans"
+    },
+    "europe_east": {
+      "name": "Eastern Europe",
+      "blurb": "Find the 9 countries of Eastern Europe",
+      "credit": "Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth's de facto lines. Small countries and islands are marked with circles. Russia and Kazakhstan are cut off at 59° E."
+    },
+    "europe": {
+      "name": "Europe: UN countries",
+      "blurb": "Find the 50 countries of Europe (49 UN members and Vatican City)",
+      "credit": "Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth's de facto lines. Small countries and islands are marked with circles. Russia and Kazakhstan are cut off at 59° E. Svalbard and the Azores are shown in boxes."
+    },
+    "europe_all": {
+      "name": "Europe: all countries and territories",
+      "blurb": "Find every country and territory of Europe",
+      "credit": "Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth's de facto lines. Small countries and islands are marked with circles. Russia and Kazakhstan are cut off at 59° E. Svalbard and the Azores are shown in boxes."
+    }
+  },
+  "regions": {
+    "Abkhazia": {
+      "info": "On the Black Sea coast, part of Georgia. It broke away after a war in 1992-1993 and governs itself with Russia's support. Russia and a few other countries have recognised it as independent since 2008; most countries count it as part of Georgia. Like Georgia, it is usually counted in Asia, and often in Europe too."
+    },
+    "Azerbaijan": {
+      "info": "Nakhchivan is a separate place on the maps of all countries and territories. Azerbaijan is between Europe and Asia. Most of it lies south of the main ridge of the Caucasus mountains, which is often taken as the line between them, so it is usually counted in Asia; a little of the north lies beyond it. It is a member of the Council of Europe and is often counted in Europe too."
+    },
+    "Azores": {
+      "info": "Islands far out in the Atlantic, an autonomous region of Portugal. They are shown in a box, moved east from their real place."
+    },
+    "Georgia": {
+      "info": "Georgia is between Europe and Asia. Most of it lies south of the main ridge of the Caucasus mountains, which is often taken as the line between them, so it is usually counted in Asia; a little lies north of it. It is a member of the Council of Europe and is often counted in Europe too. On the maps of UN countries, Abkhazia and South Ossetia are part of Georgia; on the maps of all countries and territories they are separate places."
+    },
+    "Kazakhstan": {
+      "info": "Astana has been the capital since 1997 (before that it was Almaty); it was called Nur-Sultan from 2019 to 2022. Kazakhstan is in both Asia and Europe: a small part, west of the Ural River, is counted as Europe. This map is cut off at 59° E."
+    },
+    "Nakhchivan": {
+      "info": "An exclave of Azerbaijan: an autonomous republic, cut off from the rest of the country by Armenia. It has no official flag of its own. Like Azerbaijan, it is usually counted in Asia, and often in Europe too."
+    },
+    "Northern Cyprus": {
+      "info": "The north of the island of Cyprus, which declared itself independent in 1983. Only Türkiye recognises it, and Cyprus claims it. The island of Cyprus is in Asia, south of Türkiye, but it is usually counted in Europe too."
+    },
+    "Norway": {
+      "info": "Svalbard is a separate place on the maps of all countries and territories. Svalbard, far to the north, is shown in a box on these maps."
+    },
+    "Portugal": {
+      "info": "The Azores and Madeira are separate places on the maps of all countries and territories. Madeira, off the coast of Africa, is usually counted in Africa (it is on the Africa maps). The Azores, far out in the Atlantic, are shown in a box on these maps."
+    },
+    "Russia": {
+      "info": "Kaliningrad, and Sakhalin and the Kuril Islands, are separate places on the maps of all countries and territories. Russia is in both Europe and Asia. Most Russians live in its European part, west of the Ural Mountains, where Moscow is; its Asian part, Siberia, is about three-quarters of its land. This map is cut off at 59° E, near the Urals."
+    },
+    "South Ossetia": {
+      "info": "In the Caucasus mountains, part of Georgia. It broke away in 1991-1992 and governs itself with Russia's support. Russia and a few other countries have recognised it as independent since 2008; most countries count it as part of Georgia. Like Georgia, it is usually counted in Asia, and often in Europe too."
+    },
+    "Spain": {
+      "info": "The Balearic Islands, the Canary Islands, Ceuta, and Melilla are separate places on the maps of all countries and territories. Spain is mostly in Europe; the Canary Islands, Ceuta, and Melilla are in Africa (they are on the Africa maps)."
+    },
+    "Svalbard": {
+      "info": "Arctic islands, part of Norway. They are shown in a box, moved south from their real place far north of Norway."
+    },
+    "Türkiye": {
+      "info": "Formerly called Turkey in English: the country asked to be called Türkiye in 2022. Türkiye is in both Asia and Europe. Most of it is Anatolia, in Asia; the small part west of the Bosporus, with part of Istanbul, is in Europe."
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "_about": "Made by tools/english_words.py for translators: change the English in settings.js or places.js.",
+  "_notes": {
+    "regions": "A blank name or capital is the same as in English: fill it in only if your language writes it another way. A blank note shows in English in the game.",
+    "models": "On the menu, for one of the games on this map.",
+    "credit": "Where the map's data comes from. Names of organizations stay as they are.",
+    "learn": "On the Learn page of this map."
+  },
+  "name": "British Isles",
+  "blurb": "Find the nations, islands, and Crown Dependencies of Great Britain and Ireland",
+  "credit": "Boundaries: Natural Earth 5.1.2 (public domain, naturalearthdata.com); Cornwall from its admin-1 border. Flags: Wikipedia (public domain).",
+  "regions": {
+    "England": {
+      "name": "England",
+      "capital": "London"
+    },
+    "Scotland": {
+      "name": "Scotland",
+      "capital": "Edinburgh"
+    },
+    "Wales": {
+      "name": "Wales",
+      "capital": "Cardiff"
+    },
+    "Northern Ireland": {
+      "name": "Northern Ireland",
+      "capital": "Belfast",
+      "info": "The Ulster Banner shown here was the flag of Northern Ireland's government from 1953 to 1972. Since then the Union Flag is Northern Ireland's only official flag."
+    },
+    "Ireland": {
+      "name": "Ireland"
+    },
+    "Isle of Man": {
+      "name": "Isle of Man",
+      "capital": "Douglas",
+      "info": "A Crown Dependency: it governs itself and is not part of the United Kingdom."
+    },
+    "Jersey": {
+      "capital": "St Helier",
+      "info": "A Crown Dependency: it governs itself and is not part of the United Kingdom."
+    },
+    "Guernsey": {
+      "name": "Guernsey",
+      "capital": "St Peter Port",
+      "info": "A Crown Dependency, with Alderney and Sark: it governs itself and is not part of the United Kingdom."
+    },
+    "Cornwall": {
+      "name": "Cornwall",
+      "capital": "Truro",
+      "info": "A county of England, with the Isles of Scilly. The Cornish were recognised as a national minority in 2014, and Cornwall has its own language and flag (Saint Piran's cross)."
+    },
+    "Isle of Wight": {
+      "name": "Isle of Wight",
+      "capital": "Newport",
+      "info": "A ceremonial county of England, and the largest island in England."
+    },
+    "Hebrides": {
+      "name": "Hebrides",
+      "capital": "Stornoway",
+      "info": "Islands off the west coast of Scotland: the Outer Hebrides (Na h-Eileanan Siar) and the Inner Hebrides (Skye, Mull, Islay, and others). The flag is the Western Isles Council's, of the Outer Hebrides."
+    },
+    "Orkney Islands": {
+      "name": "Orkney Islands",
+      "capital": "Kirkwall",
+      "info": "Islands north of mainland Scotland, part of Scotland."
+    },
+    "Shetland Islands": {
+      "name": "Shetland Islands",
+      "capital": "Lerwick",
+      "info": "The most northerly islands of the United Kingdom, part of Scotland."
+    }
+  }
+}

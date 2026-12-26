@@ -1,0 +1,92 @@
+{
+  "_about": "Made by tools/english_words.py for translators: change the English in settings.js or places.js.",
+  "_notes": {
+    "regions": "A blank name or capital is the same as in English: fill it in only if your language writes it another way. A blank note shows in English in the game.",
+    "models": "On the menu, for one of the games on this map.",
+    "credit": "Where the map's data comes from. Names of organizations stay as they are.",
+    "learn": "On the Learn page of this map."
+  },
+  "name": "Sierra Leone: districts",
+  "blurb": "Find the 18 districts",
+  "credit": "Boundaries: Sierra Leone - Subnational Administrative Boundaries (COD-AB), Government of Sierra Leone / OCHA / ITOS, via the Humanitarian Data Exchange (data.humdata.org/dataset/cod-ab-sle). License: CC BY-IGO. UNOFFICIAL, modified by SINGE from the best public data available: Karene, Bombali, Falaba, and Koinadugu districts redrawn for the split of Gbanti Kamaranka and Nieni chiefdoms; new Bandajuma and Kpanguima districts (with the new Jahn Chiefdom) added.",
+  "regions": {
+    "Kailahun": {
+      "name": "Kailahun",
+      "capital": "Kailahun"
+    },
+    "Kenema": {
+      "name": "Kenema",
+      "capital": "Kenema"
+    },
+    "Kono": {
+      "name": "Kono",
+      "capital": "Koidu"
+    },
+    "Kpanguima": {
+      "name": "Kpanguima",
+      "capital": "Panguma",
+      "info": "A new district, established in 2026, also spelled Kpanguma or Panguma. It is made from the Lower Bambara, Malegohun (Kenema), Yawei, Penguia, Kpeje West, Kpeje Bongre (Kailahun) chiefdoms and the new Jahn Chiefdom, which was cut out of Njaluahun Chiefdom. Kpeje Bongre is now two chiefdoms (Kpeje and Bongre), shown here as one. Its boundary here is unofficial and drawn from the best public data available.",
+      "capital_info": "Also spelled Kpanguma."
+    },
+    "Bombali": {
+      "name": "Bombali",
+      "capital": "Makeni"
+    },
+    "Falaba": {
+      "name": "Falaba",
+      "capital": "Bendugu",
+      "info": "Established as a district in 2017."
+    },
+    "Koinadugu": {
+      "name": "Koinadugu",
+      "capital": "Kabala"
+    },
+    "Tonkolili": {
+      "name": "Tonkolili",
+      "capital": "Magburaka"
+    },
+    "Kambia": {
+      "name": "Kambia",
+      "capital": "Kambia"
+    },
+    "Karene": {
+      "name": "Karene",
+      "capital": "Kamakwie",
+      "info": "Established as a district in 2017."
+    },
+    "Port Loko": {
+      "name": "Port Loko",
+      "capital": "Port Loko"
+    },
+    "Bo": {
+      "name": "Bo",
+      "capital": "Bo"
+    },
+    "Bonthe": {
+      "name": "Bonthe",
+      "capital": "Mattru Jong",
+      "info": "Bonthe, on Sherbro Island, is the largest city in the district, and is sometimes mistaken for its capital. The capital is Mattru Jong."
+    },
+    "Moyamba": {
+      "name": "Moyamba",
+      "capital": "Moyamba"
+    },
+    "Pujehun": {
+      "name": "Pujehun",
+      "capital": "Pujehun"
+    },
+    "Bandajuma": {
+      "name": "Bandajuma",
+      "capital": "Bandajuma",
+      "info": "A new district, established in 2026, made from the Wonde (Bo), Sowa, Pejeh (Futa Peje), Barri, Makpele, and Soro Gbema (Pujehun), and Langrama, Niawa, and Tunkia (Kenema) chiefdoms. Its boundary here is unofficial and drawn from the best public data available."
+    },
+    "Western Area Rural": {
+      "name": "Western Area Rural",
+      "capital": "Waterloo"
+    },
+    "Western Area Urban": {
+      "name": "Western Area Urban",
+      "capital": "Freetown"
+    }
+  }
+}

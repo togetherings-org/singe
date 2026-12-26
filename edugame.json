@@ -15,6 +15,7 @@
   "icon": "icon.svg",
   "icon_wide": "art/wide.svg",
   "color": "#2d5d8a",
+  "fonts": { "text": "atkinson", "credits": ["Lilita One (Juan Montoreano)", "Noto Sans CJK (Adobe and Google)"] },
   "look": {
     "style": "bold",
     "title_font": { "file": "fonts/singe-title.woff2", "family": "Singe Title" },
@@ -56,7 +57,7 @@
     "maps"
   ],
   "exclude": [
-    "tools/*",
+    "maps/*/lang/en.json", "tools/*",
     "docs/*",
     "data/*",
     "tests/*", "art/*",

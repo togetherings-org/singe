@@ -1,0 +1,291 @@
+{
+  "_about": "Made by tools/english_words.py for translators: change the English in settings.js or places.js.",
+  "_notes": {
+    "regions": "A blank name or capital is the same as in English: fill it in only if your language writes it another way. A blank note shows in English in the game.",
+    "models": "On the menu, for one of the games on this map.",
+    "credit": "Where the map's data comes from. Names of organizations stay as they are.",
+    "learn": "On the Learn page of this map."
+  },
+  "name": "Deserts, forests, and biomes",
+  "blurb": "The 14 biomes of the land, the great deserts, rainforests, and northern forests, and the ice.",
+  "credit": "Biomes, the Arabian, Patagonian, Mojave, and Arctic deserts, and the forests: RESOLVE Ecoregions 2017, Dinerstein et al. (CC BY 4.0). Other deserts, ice sheets and fields, and land: Natural Earth (public domain). Arctic sea ice: NSIDC Sea Ice Index, version 4 (Fetterer et al.), 1981–2010 median edges. Drawn on a globe with d3-geo.",
+  "regions": {
+    "Tropical rainforest": {
+      "name": "Tropical rainforest",
+      "a": "Near the Equator: the Amazon, Central Africa, and Southeast Asia.",
+      "b": "Hot and wet all year. More kinds of plants and animals live here than in any other biome."
+    },
+    "Tropical dry forest": {
+      "name": "Tropical dry forest",
+      "a": "In the tropics, where there is a long dry season: India, Southeast Asia, Mexico, Bolivia, and Madagascar.",
+      "b": "Many of its trees drop their leaves in the dry season to save water."
+    },
+    "Tropical conifer forest": {
+      "name": "Tropical conifer forest",
+      "a": "In Mexico, Central America, and the Caribbean.",
+      "b": "Pine and oak forests of the warm mountains and islands, where winters are dry."
+    },
+    "Temperate broadleaf and mixed forest": {
+      "name": "Temperate broadleaf and mixed forest",
+      "a": "In Europe, eastern North America, and East Asia.",
+      "b": "Forests of trees like oak, beech, and maple, which lose their leaves in autumn. Much of it has been cut for farms and cities."
+    },
+    "Temperate conifer forest": {
+      "name": "Temperate conifer forest",
+      "a": "In western North America, the mountains of Europe and Asia, and the south-east United States.",
+      "b": "Evergreen forests of pine, fir, and spruce; the tallest trees on Earth, the coast redwoods, grow in one."
+    },
+    "Boreal forest (taiga)": {
+      "name": "Boreal forest (taiga)",
+      "a": "Across the far north: Canada, Alaska, Scandinavia, and Russia.",
+      "b": "The largest land biome: cold forest of conifers, with long, snowy winters."
+    },
+    "Tropical grassland and savanna": {
+      "name": "Tropical grassland and savanna",
+      "a": "In Africa, northern Australia, India, and South America.",
+      "b": "Grass with scattered trees, a long dry season, and herds of grazing animals like zebras and wildebeest."
+    },
+    "Temperate grassland (steppe and prairie)": {
+      "name": "Temperate grassland (steppe and prairie)",
+      "a": "In Central Asia, the middle of North America, and Argentina.",
+      "b": "Grass and almost no trees, with hot summers and cold winters. Many have become farmland."
+    },
+    "Flooded grassland": {
+      "name": "Flooded grassland",
+      "a": "In wetlands like the Pantanal, the Sudd, and the Everglades.",
+      "b": "Grassland that floods for part of the year, home to huge numbers of birds."
+    },
+    "Mountain grassland": {
+      "name": "Mountain grassland",
+      "a": "High in the mountains: Tibet, the Andes, East Africa.",
+      "b": "Grasses and shrubs above where trees grow, in thin, cold air."
+    },
+    "Tundra": {
+      "name": "Tundra",
+      "a": "Across the Arctic, north of the forests.",
+      "b": "Too cold for trees: mosses, lichens, and small plants over frozen ground (permafrost)."
+    },
+    "Mediterranean woodland and scrub": {
+      "name": "Mediterranean woodland and scrub",
+      "a": "Around the Mediterranean, and in California, central Chile, South Africa's Cape, and south-west Australia.",
+      "b": "Hot, dry summers and mild, wet winters. Its plants, like olives and lavender, are made to survive fire and drought."
+    },
+    "Desert and dry shrubland": {
+      "name": "Desert and dry shrubland",
+      "a": "In the Sahara, Arabia, central Asia, Australia, and elsewhere.",
+      "b": "Less than about 250 mm of rain a year. Plants and animals there store water or hide from the heat."
+    },
+    "Mangroves": {
+      "name": "Mangroves",
+      "a": "Along tropical coasts, between land and sea.",
+      "b": "Trees that grow in salt water, on stilt-like roots. They protect coasts from storms and are nurseries for fish."
+    },
+    "Sahara": {
+      "name": "Sahara",
+      "a": "Across North Africa, from the Atlantic to the Red Sea.",
+      "b": "The largest hot desert in the world, about the size of the United States. Only a small part is sand dunes; most is rock and gravel."
+    },
+    "Arabian Desert": {
+      "name": "Arabian Desert",
+      "a": "Over most of the Arabian Peninsula.",
+      "b": "Its heart is the Rubʿ al Khali, \"the Empty Quarter\", the largest sea of sand dunes on Earth."
+    },
+    "Gobi": {
+      "name": "Gobi",
+      "a": "In Mongolia and northern China.",
+      "b": "A cold desert: winters fall far below freezing. Many dinosaur fossils have been found in it."
+    },
+    "Kalahari": {
+      "name": "Kalahari",
+      "a": "In southern Africa: Botswana, Namibia, and South Africa.",
+      "b": "A sandy savanna more than a true desert, home of the San people."
+    },
+    "Namib": {
+      "name": "Namib",
+      "a": "Along the Atlantic coast of Namibia.",
+      "b": "Probably the oldest desert on Earth, with some of the highest dunes. Its plants and beetles drink from the sea fog."
+    },
+    "Atacama": {
+      "name": "Atacama",
+      "a": "In northern Chile, between the Andes and the Pacific.",
+      "b": "The driest non-polar desert: some places have had no rain for years. Its clear skies make it home to great telescopes."
+    },
+    "Patagonian Desert": {
+      "name": "Patagonian Desert",
+      "a": "In southern Argentina, east of the Andes.",
+      "b": "A cold, windy desert: the Andes block the rain from the Pacific. Drawn here as RESOLVE's Patagonian steppe."
+    },
+    "Great Victoria Desert": {
+      "name": "Great Victoria Desert",
+      "a": "In southern Australia.",
+      "b": "The largest desert in Australia, of red sand dunes and salt lakes."
+    },
+    "Great Sandy Desert": {
+      "name": "Great Sandy Desert",
+      "a": "In north-western Australia.",
+      "b": "Red sand dunes in long parallel lines. Few people live there, mostly Aboriginal communities."
+    },
+    "Thar Desert": {
+      "name": "Thar Desert",
+      "a": "In north-west India and Pakistan.",
+      "b": "One of the most crowded deserts in the world. Rajasthan's desert cities are on its edges."
+    },
+    "Taklamakan": {
+      "name": "Taklamakan",
+      "a": "In the Tarim Basin, in western China.",
+      "b": "A sea of shifting sand. Silk Road travellers went around it, from oasis to oasis."
+    },
+    "Syrian Desert": {
+      "name": "Syrian Desert",
+      "a": "Between Syria, Jordan, Iraq, and Saudi Arabia.",
+      "b": "Rock and gravel more than sand; caravans once crossed it between the Mediterranean and Mesopotamia."
+    },
+    "Karakum": {
+      "name": "Karakum",
+      "a": "In Turkmenistan, in Central Asia.",
+      "b": "Its name means \"black sand\". The Darvaza gas crater, \"the door to hell\", has been burning in it since 1971."
+    },
+    "Mojave Desert": {
+      "name": "Mojave Desert",
+      "a": "In the south-west United States, mostly in California and Nevada.",
+      "b": "Death Valley, the hottest place on Earth on record, is in it. Joshua trees grow almost nowhere else."
+    },
+    "Sonoran Desert": {
+      "name": "Sonoran Desert",
+      "a": "In Arizona and California in the United States, and north-west Mexico.",
+      "b": "Home of the saguaro, a giant cactus that can live for 200 years."
+    },
+    "Chihuahuan Desert": {
+      "name": "Chihuahuan Desert",
+      "a": "In northern Mexico and the south of Texas and New Mexico.",
+      "b": "The largest desert in North America."
+    },
+    "Arctic polar desert": {
+      "name": "Arctic polar desert",
+      "a": "On the islands of the high Arctic: northern Canada, the north of Greenland, and the Russian Arctic.",
+      "b": "Not every list counts the polar regions as deserts, but they get very little snow or rain. Drawn here as RESOLVE's Arctic desert and high Arctic tundra."
+    },
+    "Antarctic polar desert": {
+      "name": "Antarctic polar desert",
+      "a": "All of Antarctica.",
+      "b": "The largest desert in the world: very little snow falls on most of it. Not every list counts it as a desert."
+    },
+    "Amazon rainforest": {
+      "name": "Amazon rainforest",
+      "a": "In the Amazon Basin, mostly in Brazil, and in eight other countries.",
+      "b": "The largest rainforest in the world. About one in ten known kinds of animals and plants live in it."
+    },
+    "Congo rainforest": {
+      "name": "Congo rainforest",
+      "a": "In the Congo Basin, in Central Africa.",
+      "b": "The second largest rainforest, home to gorillas, chimpanzees, bonobos, and forest elephants."
+    },
+    "Borneo rainforest": {
+      "name": "Borneo rainforest",
+      "a": "On the island of Borneo.",
+      "b": "One of the oldest rainforests on Earth, about 130 million years old, and home to orangutans."
+    },
+    "New Guinea rainforest": {
+      "name": "New Guinea rainforest",
+      "a": "On the island of New Guinea.",
+      "b": "The largest rainforest in Oceania, full of birds-of-paradise and tree kangaroos."
+    },
+    "Atlantic Forest": {
+      "name": "Atlantic Forest",
+      "a": "Along the Atlantic coast of Brazil, and in Paraguay and Argentina.",
+      "b": "Once as large as a country; now about a tenth is left. It still has more kinds of trees in some places than anywhere else."
+    },
+    "Madagascar rainforest": {
+      "name": "Madagascar rainforest",
+      "a": "Along the east of Madagascar.",
+      "b": "Home of most of Madagascar's lemurs and other animals found nowhere else."
+    },
+    "Valdivian rainforest": {
+      "name": "Valdivian rainforest",
+      "a": "In southern Chile and a little of Argentina.",
+      "b": "A cool, wet temperate rainforest, cut off by the Andes and the sea. Some of its alerce trees are more than 3,000 years old."
+    },
+    "Pacific temperate rainforest": {
+      "name": "Pacific temperate rainforest",
+      "a": "Along the Pacific coast of North America, from Alaska to Oregon.",
+      "b": "The largest temperate rainforest on Earth, with giant trees: Douglas firs, Sitka spruces, and cedars."
+    },
+    "Siberian taiga": {
+      "name": "Siberian taiga",
+      "a": "Across Siberia, in Russia.",
+      "b": "The largest forest on Earth: larch, pine, and spruce over frozen ground, with the coldest winters outside Antarctica."
+    },
+    "Canadian boreal forest": {
+      "name": "Canadian boreal forest",
+      "a": "Across Canada and Alaska.",
+      "b": "A belt of conifer forest, lakes, and bogs, home to moose, wolves, and caribou."
+    },
+    "Antarctic Ice Sheet": {
+      "name": "Antarctic Ice Sheet",
+      "a": "Over almost all of Antarctica.",
+      "b": "The largest mass of ice on Earth, up to about 4.8 km thick. It holds most of the world's fresh water; if it melted, the seas would rise about 58 m."
+    },
+    "Greenland Ice Sheet": {
+      "name": "Greenland Ice Sheet",
+      "a": "Over most of Greenland.",
+      "b": "The second largest ice sheet, up to about 3 km thick. It is melting faster as the climate warms."
+    },
+    "Southern Patagonian Ice Field": {
+      "name": "Southern Patagonian Ice Field",
+      "a": "In the southern Andes, between Chile and Argentina.",
+      "b": "The largest ice field in the Southern Hemisphere outside Antarctica. The Perito Moreno Glacier flows from it."
+    },
+    "Vatnajökull": {
+      "name": "Vatnajökull",
+      "a": "In south-east Iceland.",
+      "b": "The largest ice cap in Europe by volume, with volcanoes underneath it."
+    },
+    "Arctic sea ice": {
+      "name": "Arctic sea ice",
+      "a": "Floating on the Arctic Ocean, around the North Pole.",
+      "b": "Frozen seawater, a few metres thick, not an ice sheet on land. Drawn here at its usual size in September (the 1981–2010 middle), when it is smallest; the dashed line is its usual edge in March, when it is largest, about three times the area. It has been shrinking: the 19 smallest summers since satellites began are the last 19. Antarctica has sea ice too, but most of it melts every summer."
+    },
+    "Antarctic Ice Sheet and polar desert": {
+      "name": "Antarctic Ice Sheet and polar desert",
+      "a": "All of Antarctica.",
+      "b": "The ice sheet that covers almost all of Antarctica is also the largest desert in the world, since so little snow falls on it."
+    }
+  },
+  "learn": {
+    "heading": "Choose the biomes, deserts, forests, and ice",
+    "headings": {
+      "a": "Where it is",
+      "b": "About it"
+    }
+  },
+  "models": {
+    "biomes": {
+      "title": "Biomes",
+      "short": "biomes",
+      "add": "The 14 biomes",
+      "a": "The 14 biomes of the RESOLVE Ecoregions (2017). Click any piece of the biome asked about.",
+      "b": "Rock and ice, like Antarctica and most of Greenland, is not a biome: it is plain grey."
+    },
+    "deserts": {
+      "title": "Deserts",
+      "short": "deserts",
+      "add": "The great deserts",
+      "a": "Sixteen famous deserts, and the two polar deserts.",
+      "b": "A desert is defined by how little rain or snow it gets, not by heat: Antarctica is the largest desert of all."
+    },
+    "forests": {
+      "title": "Forests and ice",
+      "short": "forests and ice",
+      "add": "Forests and ice",
+      "a": "Eight rainforests, the two great northern forests, two ice sheets, two ice fields, and Arctic sea ice.",
+      "b": "The dashed line in the Arctic is where the sea ice usually reaches in March."
+    },
+    "all": {
+      "title": "All deserts, forests, and ice",
+      "short": "all deserts, forests, and ice",
+      "add": "Everything",
+      "a": "The deserts, forests, and ice together (the biomes have their own box).",
+      "b": "Antarctica's ice sheet and polar desert are the same land: here they are one place."
+    }
+  }
+}

@@ -11,8 +11,10 @@
 - **Pictures** (the icon, and a wide one for each set of maps): `docs/PICTURES.md`. `node tools/pictures.js` draws them from
   the maps: run it when a map's shapes change or a set is added (it chooses what a new
   set's picture shows: look at it, and ask the owner), and never edit them by hand. No words on them but the name.
-- Words players see are in `lang/*.json` and each map's `lang/` (English and French; other languages are drafts
-  waiting for review, and none is added without the owner). Sentence case for everything, plain words, active
+- Words players see are in `lang/*.json` and each map's `lang/` (English and French first; every language but
+  English is a draft waiting for review, marked `"_draft"` where players never see it, and none is added without the owner).
+  **After changing any words, run `python3 tools/english_words.py`, then `edugame review .`,** and save `docs/translations/`: GitHub's checks
+  fail otherwise (docs/LANGUAGES.md). Sentence case for everything, plain words, active
   voice, and the Oxford comma in English lists (not inside official names). Names that keep their capitals are in
   `_names` in `lang/en.json`.
 - **The look** is Edugame Kit's bold look (the kit's docs/LOOK.md): the colours, the title font, the monkey, and the candles
