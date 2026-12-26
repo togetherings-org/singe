@@ -18,6 +18,8 @@ SINGE uses `major.minor.patch` version numbers. Builds made before versioning (v
   monkey are all on the paper, and the monkey has no white edge there.
 - **A badge for a goal that's reached:** in place of the map's number on the menu (the number is the key that opens it), and on
   the results page each time. The results page is a folded map, and has the confused monkey below the goal.
+- **A new icon:** Europe, Asia, and Africa close up, a few countries in the game's colours, and the monkey. The name isn't on
+  it any more: it was too small to read. A blue edge shows it on light and dark pages.
 - **The look comes from Edugame Kit now** (its "bold look", new in 0.10.0, which other games can use with their own colours
   and pictures): Singe Maps' colours, title font, monkey, and candles are in `"look"` in `edugame.json`. The game looks the
   same. On the website's menu, Options, How to play, and About now look as they do in the game. Needs Edugame Kit 0.10.0.

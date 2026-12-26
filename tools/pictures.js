@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Draws Singe Maps' pictures from the game's own maps, the name (art/singe-name.svg), and the monkey (art/monkey/):
-     icon.svg             the square icon: the name on a faint world map
+     icon.svg             the square icon: Europe, Asia, and Africa close up, with the monkey
      art/wide.svg         the wide picture (16:9) for the whole game: the name and the monkey on the same map
      art/wide/<set>.svg   a wide picture for each set of maps: its places on a folded map, a few in the answer colours
      pics/<set>.svg       the same picture with plainer coasts, small enough for the game's zip: at the top of its menu
@@ -65,17 +65,20 @@ const SETS = {
 const WORLD = {
   wide: { scale: 0.0475, middle: 12, top: 14, opacity: 0.3, colours: { "Argentina": GREEN, "Sweden": YELLOW,
     "Kazakhstan": GREEN, "South Africa": ORANGE, "Germany": ORANGE, "Australia": YELLOW,
-    "Democratic Republic of the Congo": GREEN } },
-  square: { scale: 0.0625, middle: 10, top: 22, opacity: 0.32, colours: { "Argentina": GREEN, "Sweden": YELLOW,
-    "Germany": ORANGE, "South Africa": YELLOW, "Angola": GREEN, "Mongolia": GREEN, "Paraguay": ORANGE,
-    "Madagascar": ORANGE, "Finland": GREEN } }
+    "Democratic Republic of the Congo": GREEN } }
 };
+// The square icon's map: scale, the longitude and latitude in the middle (just far enough west to leave Australia out), and
+// a few big, clear countries in colour, spread over the three continents. Small ones stay pale: they'd be specks.
+const ICON = { scale: 0.1025, middle: [53.6, 18.5], edge: "#4a8ac0", colours: { "Russia": GREEN, "Kazakhstan": YELLOW,
+  "China": ORANGE, "India": GREEN, "Thailand": YELLOW, "Indonesia": GREEN, "Iran": YELLOW, "Saudi Arabia": ORANGE,
+  "Türkiye": ORANGE, "France": GREEN, "Sweden": YELLOW, "Algeria": ORANGE, "Egypt": GREEN, "Nigeria": YELLOW,
+  "Ethiopia": YELLOW, "Democratic Republic of the Congo": GREEN, "South Africa": ORANGE, "Madagascar": YELLOW } };
 
 // ---------- shapes ----------
 const FINE = 6;             // whole numbers in the files are sixths of a unit: fine enough at 1920 pixels wide
 const DETAIL = { coast: 0.09, small: 0.4 };       // how far a simplified coast may move, and the smallest island kept, in
                                                   // units (the picture is 320 wide)
-const ICON_DETAIL = { coast: 0.28, small: 1.6 };  // the icon is in every download, and mostly seen small
+const ICON_DETAIL = { coast: 0.35, small: 3.2 };   // the icon is in every download, and mostly seen small
 const MENU_DETAIL = { coast: 0.3, small: 0.9 };   // on the game's own menu: at most 300 pixels wide
 let detailNow = DETAIL;
 
@@ -443,12 +446,11 @@ ${lit ? `<path d="${flame}" transform="${at}" ${edge} stroke-width="4.07"/>`
 <path d="${wick}" stroke="#5a3416" stroke-width="3.8" stroke-linecap="round"/>
 ${lit ? `<g transform="${at}"><path d="${flame}" fill="url(#singe-5)"/><path d="${heart}" fill="url(#singe-6)"/></g>` : ""}</svg>`);
 }
-function faintWorld(w, wide) {
-  const at = p => [p[0] * w.scale + (wide ? 160 : 128) - (w.middle + 180) * 20 * w.scale, p[1] * w.scale + w.top];
-  const frame = wide ? FRAME : [-4, -4, 260, 260], plain = [], bright = [], found = new Set();
+function faintWorld(w) {
+  const at = p => [p[0] * w.scale + 160 - (w.middle + 180) * 20 * w.scale, p[1] * w.scale + w.top];
+  const plain = [], bright = [], found = new Set();
   for (const dx of [0, 7200, -7200]) for (const r of shapes.world.regions) {
-    const country = r.part_of || settings.world.merge[r.name] || r.name, d = pathOf(rings(r.d), p => at([p[0] + dx, p[1]]), frame,
-      wide ? DETAIL : ICON_DETAIL);
+    const country = r.part_of || settings.world.merge[r.name] || r.name, d = pathOf(rings(r.d), p => at([p[0] + dx, p[1]]));
     if (w.colours[country]) { found.add(country); if (d) bright.push([w.colours[country], d]); } else if (d) plain.push(d);
   }
   const missing = Object.keys(w.colours).filter(n => !found.has(n));
@@ -458,14 +460,34 @@ function faintWorld(w, wide) {
     `<g opacity=".95">${together(bright)}</g></g>`;
 }
 
+// The square icon: the map close up, with a dark coast, an edge that shows on light and dark pages (the land runs into it),
+// and the monkey in the Indian Ocean.
+function icon() {
+  const middle = onMap("world", ...ICON.middle), at = p => p.map((v, i) => (v - middle[i]) * ICON.scale + 128);
+  const all = [], plain = [], bright = [], found = new Set();
+  for (const dx of [0, 7200, -7200]) for (const r of shapes.world.regions) {
+    const country = r.part_of || settings.world.merge[r.name] || r.name, colour = ICON.colours[country];
+    const d = pathOf(rings(r.d), p => at([p[0] + dx, p[1]]), [-6, -6, 262, 262], ICON_DETAIL);
+    if (colour) found.add(country);
+    if (!d) continue;
+    all.push(d);
+    if (colour) bright.push([colour, d]); else plain.push(d);
+  }
+  const missing = Object.keys(ICON.colours).filter(n => !found.has(n));
+  if (missing.length) throw new Error("Not on the world map: " + missing.join(", "));
+  return svg("256 256", "Singe Maps", `<rect x="3" y="3" width="250" height="250" rx="53" fill="${BLUE}" stroke="${ICON.edge}" stroke-width="6"/>
+<clipPath id="square"><rect x="6" y="6" width="244" height="244" rx="50"/></clipPath>
+<g clip-path="url(#square)"><g transform="scale(${+(1 / FINE).toFixed(6)})" stroke-linejoin="round">` +
+    `<path fill="${DARK}" stroke="${DARK}" stroke-width="${+(5.4 * FINE).toFixed(2)}" d="${all.join("")}"/>` +
+    `<g stroke="${BLUE}" stroke-width="${1.25 * FINE}"><path fill="#cfe0ea" d="${plain.join("")}"/>${together(bright)}</g></g></g>
+${monkey(179, 191, 112, true)}`);
+}
+
 function make() {
   const out = {};
-  out["icon.svg"] = svg("256 256", "Singe Maps", `<rect width="256" height="256" rx="56" fill="${BLUE}"/>
-<clipPath id="square"><rect width="256" height="256" rx="56"/></clipPath>
-<g clip-path="url(#square)">${faintWorld(WORLD.square, false)}</g>
-${name(18, 81.1, 220)}`);
+  out["icon.svg"] = icon();
   out["art/wide.svg"] = svg("320 180", "Singe Maps", `<rect width="320" height="180" fill="${BLUE}"/>
-${faintWorld(WORLD.wide, true)}
+${faintWorld(WORLD.wide)}
 ${name(13, 52, 180)}
 ${monkey(259, 90, 103, true)}`);
   for (const { id } of PACKAGES) {
