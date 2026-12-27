@@ -1,6 +1,6 @@
 {
   "name": "Afrique",
-  "blurb": "Trouvez les pays d'Afrique",
+  "blurb": "Trouve les pays d'Afrique",
   "credit": "Limites et capitales : Natural Earth (domaine public, naturalearthdata.com), comme sur la carte du monde. Les frontières suivent les lignes de fait de Natural Earth. Régions : celles de l'Union africaine. Les petits pays et les îles sont marqués par des cercles.",
   "part_groups": {
     "Autonomous Cities": "villes autonomes"
@@ -8,31 +8,31 @@
   "variants": {
     "africa_north": {
       "name": "Afrique du Nord",
-      "blurb": "Trouvez les 6 pays d'Afrique du Nord, et des parties de l'Espagne et du Portugal"
+      "blurb": "Trouve les 6 pays d'Afrique du Nord, et des parties de l'Espagne et du Portugal"
     },
     "africa_west": {
       "name": "Afrique de l'Ouest",
-      "blurb": "Trouvez les 15 pays d'Afrique de l'Ouest"
+      "blurb": "Trouve les 15 pays d'Afrique de l'Ouest"
     },
     "africa_central": {
       "name": "Afrique centrale",
-      "blurb": "Trouvez les 9 pays d'Afrique centrale"
+      "blurb": "Trouve les 9 pays d'Afrique centrale"
     },
     "africa_east": {
       "name": "Afrique de l'Est",
-      "blurb": "Trouvez les 14 pays d'Afrique de l'Est, et des parties de la France"
+      "blurb": "Trouve les 14 pays d'Afrique de l'Est, et des parties de la France"
     },
     "africa_southern": {
       "name": "Afrique australe",
-      "blurb": "Trouvez les 10 pays d'Afrique australe"
+      "blurb": "Trouve les 10 pays d'Afrique australe"
     },
     "africa": {
       "name": "Afrique : pays de l'ONU",
-      "blurb": "Trouvez les 54 pays d'Afrique, et des parties de l'Espagne, du Portugal et de la France"
+      "blurb": "Trouve les 54 pays d'Afrique, et des parties de l'Espagne, du Portugal et de la France"
     },
     "africa_all": {
       "name": "Afrique : tous les pays et territoires",
-      "blurb": "Trouvez chaque pays et territoire d'Afrique"
+      "blurb": "Trouve chaque pays et territoire d'Afrique"
     }
   },
   "regions": {

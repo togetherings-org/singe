@@ -116,6 +116,12 @@ shows it as done, and the website ticks it on its menu. What finishes a set is i
 - **A map with `required`** (`required: ['regions']`): the set is finished once every required game has reached its
   goal, and by nothing else. In the Countries of the world, that is only the **final review**: Countries on the map of
   the continent's UN countries (or the World's). The other games still keep their results and have their goals.
+- **A globe map with `finish`** (Globe basics): `finish: { any: ['7', '6e', '6o'] }` (Continents: any of these models) or
+  `{ all: ['lines', 'hemispheres', 'latlong'] }` (Lines on the globe: every box). A model counts once a round of it has
+  reached its goal (the ticks on its slider: Singe Maps' own save, `m`). Its menu has no groups, so the package's
+  `"finish"` (a word in `lang/`, and the same with `_done`) says what finishes it in the box at the top.
+- **A package's own Kolibri labels:** Globe basics has `"catalogue": {"kolibri": {"needs": ["for_beginners"], ...}}` in its
+  entry in `edugame.json` (Edugame Kit 0.11.2), for the script that puts the sets on Kolibri Studio.
 - **No map with `required`** (the other sets): any round that counts finishes the set. A round counts, and is kept, when
   its accuracy reaches that game's goal; a goal of 0 means every round counts.
 

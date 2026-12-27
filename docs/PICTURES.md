@@ -70,6 +70,9 @@ Add its package to `edugame.json`, then run `node tools/pictures.js`. For a set 
 **Look at the picture,** large and at about 160 pixels wide. To choose the places or the part of the map yourself, add the set to
 `SETS` at the top of the script and run it again. A set of globes (like Physical world) always needs an entry there.
 
+**Globe basics** (`continents: { AFR: GREEN, ... }` in its `SETS` entry) draws the Continents map's pieces on the World, a few
+in the answer colours, with the Equator, the tropics, and the Prime Meridian dashed over them.
+
 **A physical country map** draws its land map's places, with the rivers and lakes of another map on the same coordinates
 over them (`water: 'sierra_leone_coast'` in its `SETS` entry): Physical Sierra Leone colours the coastal swamps and a few
 mountain ranges, so it doesn't look like the districts' picture.

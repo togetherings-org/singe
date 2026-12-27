@@ -301,7 +301,7 @@
              shapes: shape, models: s.models || [], groups: s.groups || {}, learn: s.learn || {}, rotate: s.rotate,
              default_model: s.default_model, learn_first: s.learn_first !== false, pass_accuracy: s.pass_accuracy,
              skip: s.skip, modes: { practice: true, regions: true, capitals: false, flags: false }, regions: [], known: known,
-             water: !!shape.water, menu_style: s.menu_style || 'slider' };
+             water: !!shape.water, menu_style: s.menu_style || 'slider', finish: s.finish };
   }
 
   // The place catalogue (maps/places/places.js) with a map's own region settings over it: a field the map sets
@@ -512,12 +512,23 @@
 
   // The games that finish this set of maps: [{ map, mode }], from the maps' "required" setting (['regions'] on each
   // continent's map of UN countries). None: any round that counts finishes the set.
+  // A globe map's "finish" ({ any: [model ids] } or { all: [...] }) is one more: its models whose round reached the goal
+  // (Globe basics: Continents at seven continents or either six, Oceans at five, and every box of Lines on the globe).
   function requiredGames() {
     var out = [];
-    MAPS.forEach(function (map) { (map.required || []).forEach(function (mode) { out.push({ map: map, mode: mode }); }); });
+    MAPS.forEach(function (map) {
+      (map.required || []).forEach(function (mode) { out.push({ map: map, mode: mode }); });
+      if (map.finish) out.push({ map: map, mode: 'models' });
+    });
     return out;
   }
-  function gameDone(map, mode) { return completed(saveId(map, mode), goalFor(map, mode)); }
+  function gameDone(map, mode) {
+    if (mode === 'models') {
+      var done = (extra.m[map.id] || {}).done || [], f = map.finish, has = function (id) { return done.indexOf(id) >= 0; };
+      return f.any ? f.any.some(has) : (f.all || []).every(has);
+    }
+    return completed(saveId(map, mode), goalFor(map, mode));
+  }
   function setFinished() {
     var need = requiredGames();
     return need.length > 0 && need.every(function (x) { return gameDone(x.map, x.mode); });
@@ -720,6 +731,7 @@
     }
     loadErrors.forEach(function (src) { list.appendChild(el('p', 'credit', tr('menu.load_error', { file: src }))); });
     if (MAPS.some(function (m) { return m.group; })) { $('menuDone').textContent = ''; buildGroups(list); return; }
+    finishBox();
     // "3 of 40 done": every game mode that has an accuracy goal, done once a round has reached it. (Modes with no goal,
     // like most maps' Capitals and Flags, are not counted.)
     var count = { done: 0, total: 0 };
@@ -784,6 +796,19 @@
      ("regions": Countries) has a big button with its goal; its other games are smaller, under "Optional". A game's
      button opens Learn, for that game, until the game has been played once (whatever the result). After that it opens
      the game, and a small Learn button beside it opens Learn. docs/GUIDE.md, "The menu in groups", explains it. */
+  // "To finish this set" on a menu without groups whose set has required games (Globe basics), in the set's own words
+  // ("finish" in its package's config: a word in lang/, with _done for when it's finished).
+  function finishBox() {
+    var c = EG.config.package && EG.config.package.config;
+    if (!requiredGames().length || !c || !c.finish) return;
+    var done = setFinished(), top = el('div', 'finish' + (done ? ' ok' : '')), words = el('div'), won = look.badge();
+    words.appendChild(el('b', '', tr(done ? 'menu.finished_title' : 'menu.finish_title')));
+    words.appendChild(el('span', '', tr(c.finish + (done ? '_done' : ''))));
+    if (!done) won.classList.add('eg-still');
+    top.appendChild(won);
+    top.appendChild(words);
+    $('menuUnder').appendChild(top);
+  }
   var GROUPS = ['practice', 'review', 'extra'];
   // How "To finish this set" says it: "in the final review" when there's a practice group before it; with no other group,
   // "Reach 80% in Districts." (one map) or "... on each map." (every map needed, in the same game).

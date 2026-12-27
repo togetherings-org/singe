@@ -1,7 +1,7 @@
 {
   "_draft": true,
   "name": "Mistari ya dunia",
-  "blurb": "Ikweta, tropiki, duara za ncha, meridiani kuu, mstari wa tarehe na ncha za dunia.",
+  "blurb": "Ikweta, tropiki, duara za ncha, meridiani ya Greenwich, mstari wa tarehe na ncha za dunia; nusutufe; na mistari ya latitudo na longitudo.",
   "learn": {
     "heading": "Mistari ya dunia",
     "headings": {
@@ -36,6 +36,60 @@
     },
     "South Pole": {
       "name": "Ncha ya Kusini"
+    },
+    "Northern and Eastern Hemispheres": {
+      "name": "Nusutufe za kaskazini na mashariki"
+    },
+    "Northern and Western Hemispheres": {
+      "name": "Nusutufe za kaskazini na magharibi"
+    },
+    "Southern and Eastern Hemispheres": {
+      "name": "Nusutufe za kusini na mashariki"
+    },
+    "Southern and Western Hemispheres": {
+      "name": "Nusutufe za kusini na magharibi"
+    },
+    "30°N": {
+      "name": "30°N"
+    },
+    "30°S": {
+      "name": "30°S"
+    },
+    "60°N": {
+      "name": "60°N"
+    },
+    "60°S": {
+      "name": "60°S"
+    },
+    "30°E": {
+      "name": "30°E"
+    },
+    "30°W": {
+      "name": "30°W"
+    },
+    "60°E": {
+      "name": "60°E"
+    },
+    "60°W": {
+      "name": "60°W"
+    },
+    "90°E": {
+      "name": "90°E"
+    },
+    "90°W": {
+      "name": "90°W"
+    },
+    "120°E": {
+      "name": "120°E"
+    },
+    "120°W": {
+      "name": "120°W"
+    },
+    "150°E": {
+      "name": "150°E"
+    },
+    "150°W": {
+      "name": "150°W"
     }
   },
   "models": {
@@ -43,6 +97,16 @@
       "title": "Mistari na ncha",
       "short": "mistari na ncha",
       "add": "Mistari na ncha"
+    },
+    "hemispheres": {
+      "title": "Nusutufe",
+      "short": "nusutufe",
+      "add": "Nusutufe nne"
+    },
+    "latlong": {
+      "title": "Latitudo na longitudo",
+      "short": "latitudo na longitudo",
+      "add": "Kila nyuzi 30"
     }
   }
 }

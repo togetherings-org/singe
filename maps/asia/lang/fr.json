@@ -1,37 +1,37 @@
 {
   "name": "Asie",
-  "blurb": "Trouvez les pays d'Asie",
+  "blurb": "Trouve les pays d'Asie",
   "credit": "Limites et capitales : Natural Earth (domaine public, naturalearthdata.com), comme sur la carte du monde. Les frontières suivent les lignes de fait de Natural Earth. Régions : l'Asie du Nord et centrale de la CESAP, l'ASEAN, l'ASACR et la classification M49 de l'ONU. Les petits pays et les îles sont marqués par des cercles.",
   "variants": {
     "asia_north_central": {
       "name": "Asie du Nord et centrale",
-      "blurb": "Trouvez les 9 pays d'Asie du Nord et centrale",
+      "blurb": "Trouve les 9 pays d'Asie du Nord et centrale",
       "credit": "Limites et capitales : Natural Earth (domaine public, naturalearthdata.com), comme sur la carte du monde. Les frontières suivent les lignes de fait de Natural Earth. Régions : l'Asie du Nord et centrale de la CESAP, l'ASEAN, l'ASACR et la classification M49 de l'ONU. Les petits pays et les îles sont marqués par des cercles. La Russie est coupée au nord et à l'est."
     },
     "asia_east": {
       "name": "Asie de l'Est",
-      "blurb": "Trouvez les 5 pays d'Asie de l'Est"
+      "blurb": "Trouve les 5 pays d'Asie de l'Est"
     },
     "asia_southeast": {
       "name": "Asie du Sud-Est",
-      "blurb": "Trouvez les 11 pays d'Asie du Sud-Est"
+      "blurb": "Trouve les 11 pays d'Asie du Sud-Est"
     },
     "asia_south": {
       "name": "Asie du Sud",
-      "blurb": "Trouvez les 8 pays d'Asie du Sud"
+      "blurb": "Trouve les 8 pays d'Asie du Sud"
     },
     "asia_west": {
       "name": "Asie de l'Ouest",
-      "blurb": "Trouvez les 17 pays d'Asie de l'Ouest (le Moyen-Orient)"
+      "blurb": "Trouve les 17 pays d'Asie de l'Ouest (le Moyen-Orient)"
     },
     "asia": {
       "name": "Asie : pays de l'ONU",
-      "blurb": "Trouvez les 50 pays d'Asie (49 membres de l'ONU et la Palestine)",
+      "blurb": "Trouve les 50 pays d'Asie (49 membres de l'ONU et la Palestine)",
       "credit": "Limites et capitales : Natural Earth (domaine public, naturalearthdata.com), comme sur la carte du monde. Les frontières suivent les lignes de fait de Natural Earth. Régions : l'Asie du Nord et centrale de la CESAP, l'ASEAN, l'ASACR et la classification M49 de l'ONU. Les petits pays et les îles sont marqués par des cercles. La Russie est coupée au nord et à l'est."
     },
     "asia_all": {
       "name": "Asie : tous les pays et territoires",
-      "blurb": "Trouvez chaque pays et territoire d'Asie",
+      "blurb": "Trouve chaque pays et territoire d'Asie",
       "credit": "Limites et capitales : Natural Earth (domaine public, naturalearthdata.com), comme sur la carte du monde. Les frontières suivent les lignes de fait de Natural Earth. Régions : l'Asie du Nord et centrale de la CESAP, l'ASEAN, l'ASACR et la classification M49 de l'ONU. Les petits pays et les îles sont marqués par des cercles. La Russie est coupée au nord et à l'est."
     }
   },

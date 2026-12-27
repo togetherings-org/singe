@@ -1,29 +1,29 @@
 {
   "name": "Amérique du Sud",
-  "blurb": "Trouvez les pays d'Amérique du Sud",
+  "blurb": "Trouve les pays d'Amérique du Sud",
   "credit": "Limites et capitales : Natural Earth (domaine public, naturalearthdata.com), comme sur la carte du monde. Les frontières suivent les lignes de fait de Natural Earth. Les petits pays et les îles sont marqués par des cercles.",
   "variants": {
     "south_america_coastal": {
       "name": "Côte caraïbe",
-      "blurb": "Trouvez les 5 pays de la côte caraïbe de l'Amérique du Sud, et des parties de la France et des Pays-Bas"
+      "blurb": "Trouve les 5 pays de la côte caraïbe de l'Amérique du Sud, et des parties de la France et des Pays-Bas"
     },
     "south_america_amazonia": {
       "name": "Amazonie",
-      "blurb": "Trouvez les 4 pays d'Amazonie",
+      "blurb": "Trouve les 4 pays d'Amazonie",
       "credit": "Limites et capitales : Natural Earth (domaine public, naturalearthdata.com), comme sur la carte du monde. Les frontières suivent les lignes de fait de Natural Earth. Les petits pays et les îles sont marqués par des cercles. Les îles Galápagos sont montrées dans un cadre."
     },
     "south_america_southern_cone": {
       "name": "Cône Sud",
-      "blurb": "Trouvez les 4 pays du Cône Sud"
+      "blurb": "Trouve les 4 pays du Cône Sud"
     },
     "south_america": {
       "name": "Amérique du Sud : pays de l'ONU",
-      "blurb": "Trouvez les 13 pays d'Amérique du Sud, et des parties de la France et des Pays-Bas",
+      "blurb": "Trouve les 13 pays d'Amérique du Sud, et des parties de la France et des Pays-Bas",
       "credit": "Limites et capitales : Natural Earth (domaine public, naturalearthdata.com), comme sur la carte du monde. Les frontières suivent les lignes de fait de Natural Earth. Les petits pays et les îles sont marqués par des cercles. Les îles Galápagos sont montrées dans un cadre."
     },
     "south_america_all": {
       "name": "Amérique du Sud : tous les pays et territoires",
-      "blurb": "Trouvez chaque pays et territoire d'Amérique du Sud",
+      "blurb": "Trouve chaque pays et territoire d'Amérique du Sud",
       "credit": "Limites et capitales : Natural Earth (domaine public, naturalearthdata.com), comme sur la carte du monde. Les frontières suivent les lignes de fait de Natural Earth. Les petits pays et les îles sont marqués par des cercles. Les îles Galápagos sont montrées dans un cadre."
     }
   },

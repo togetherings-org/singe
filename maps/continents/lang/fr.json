@@ -1,10 +1,10 @@
 {
   "name": "Continents",
-  "blurb": "Sept continents, ou six, ou huit ? Découvrez les façons de les compter, puis trouvez-les sur le globe.",
+  "blurb": "Sept continents, ou six, ou huit ? Découvre les façons de les compter, puis trouve-les sur le globe.",
   "credit": "Terres : Natural Earth (domaine public, naturalearthdata.com), dessinées sur un globe avec d3-geo. Les limites entre les continents sont un choix de Cartes Singe : les monts et le fleuve Oural, la mer Caspienne et le Caucase, le canal de Suez, la frontière entre le Panama et la Colombie, et la ligne de Lydekker entre l'Asie et l'Océanie.",
   "learn": {
-    "heading": "Choisissez les continents",
-    "intro": "Personne n'est d'accord sur une seule liste de continents : chaque pays enseigne son propre nombre. Sept et six sont les plus courants. Choisissez le modèle que vous voulez apprendre et jouer.",
+    "heading": "Choisis les continents",
+    "intro": "Personne n'est d'accord sur une seule liste de continents : chaque pays enseigne son propre nombre. Sept et six sont les plus courants. Choisis le modèle que tu veux apprendre et jouer.",
     "headings": {
       "a": "Les terres",
       "b": "Les habitants",

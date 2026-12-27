@@ -6,13 +6,20 @@ Decisions still open are listed at the end.
 
 ## Sets of maps and the menu
 
-- **Three cards on the site's menu:** the continents' and the World's countries; **Physical geography**
-  (`"menu": {"group": "physical"}`); and **Countries**.
-- **Physical world** (package `physical-world`) holds the globe maps: Continents, Tectonic plates, Oceans,
-  Seas and coasts, Rivers and lakes, Mountains and landforms, Deserts, forests, and biomes, and Lines on the
-  globe. Each continent will get its own physical set in the same card later.
-- **A single country** keeps all its maps in one set, its physical maps too (Sierra Leone), because each set is
-  one lesson.
+- **Five cards on the site's menu:** **Globe and map skills** (first, for beginners); the continents' and the World's
+  countries; **Physical geography** (`"menu": {"group": "physical"}`); **Country maps**; and **Physical country maps**.
+- **Globe basics** (package `globe-basics`, in Globe and map skills) holds the easy globe maps: Continents, Oceans, and Lines
+  on the globe. It's marked for beginners in Kolibri (the package's own `catalogue` in `edugame.json`). It's finished by
+  seven continents or either six-continent model (the models most countries teach), five oceans (what's taught today; it
+  includes the four), and all three boxes of Lines on the globe: each map's `finish` setting. A Map skills set (coordinates,
+  compass directions, time zones) will join it later (singe#60).
+- **Physical world** (package `physical-world`) holds the other globe maps: Tectonic plates, Seas and coasts, Rivers and
+  lakes, Mountains and landforms, and Deserts, forests, and biomes. Each continent will get its own physical set in the
+  same card later.
+- **Lines on the globe isn't physical geography:** only the poles, the Equator, the tropics, and the polar circles come
+  from the Earth itself (its spin and tilt), and schools teach them all as the globe and map skills, so it's in Globe basics.
+- **A single country's physical maps** are a set of their own, under Physical country maps (Physical Sierra Leone), because
+  each set is one lesson.
 
 ## Four map families, the same everywhere
 
@@ -310,9 +317,19 @@ Boxes: **Biomes**, **Deserts**, **Forests and ice**, plus All (the named places 
 
 ## Lines on the globe
 
-A map of its own: the Equator, the Tropics of Cancer and Capricorn, the Arctic and Antarctic Circles, the Prime
-Meridian, the International Date Line (Natural Earth's, which bends around island countries), and the North and
-South Poles.
+A map of its own, in Globe basics, with three boxes:
+
+1. **Lines and poles:** the Equator, the Tropics of Cancer and Capricorn, the Arctic and Antarctic Circles, the Prime
+   Meridian, the International Date Line (Natural Earth's, which bends around island countries), and the North and South
+   Poles.
+2. **Hemispheres:** the four hemispheres overlap (a place is in one of the Northern and Southern, and one of the Eastern
+   and Western), so a click can't belong to just one. The globe is in four quarters instead, between the Equator, the Prime
+   Meridian, and the 180th meridian ("Northern and Eastern Hemispheres"). Two boxes of two halves would be a guess every
+   time. It comes before latitude and longitude because they use its N, S, E, and W.
+3. **Latitude and longitude:** the lines every 30 degrees (30°N, 60°N, 30°S, 60°S; 30°E to 150°E and 30°W to 150°W), with
+   the Equator, the Prime Meridian, and the 180th meridian dashed as guides: what the lines are and how they're counted,
+   not reading coordinates (that's Map skills, singe#60). Every 15 degrees would be 30 lines that look almost the same.
+   French writes west as O (30° O).
 
 ## Notes
 

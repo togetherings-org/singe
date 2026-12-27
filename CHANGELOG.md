@@ -4,6 +4,20 @@ SINGE uses `major.minor.patch` version numbers. Builds made before versioning (v
 
 ## 0.7.1
 
+### Globe basics, for beginners
+- **A new set, Globe basics,** the first on the website's menu under a new heading, Globe and map skills: Continents, Oceans,
+  and Lines on the globe, from Physical world. It's marked for beginners in Kolibri (Edugame Kit 0.11.2's own labels for a
+  package), and it's "Next" for a new player.
+- **Lines on the globe has two new games:** Hemispheres (the globe in four quarters, between the Equator, the Prime Meridian,
+  and the 180th meridian) and Latitude and longitude (the lines every 30 degrees), with the Equator and the meridians dashed
+  as guides.
+- **What finishes Globe basics:** seven continents or either six-continent model, five oceans, and all three games of Lines on
+  the globe, each at its goal. The menu says so at the top.
+- **Physical world** is the tectonic plates, the seas and coasts, the rivers and lakes, the mountains and landforms, and the
+  deserts, forests, and biomes. Results on the three maps that moved aren't kept in Kolibri, which sees a new set.
+- **French says "tu" everywhere,** as the rest of the Edugame games do ("Trouve les 18 districts", "Atteins 80 %").
+- **Edugame Kit 0.11.2** (was 0.11.1).
+
 ### The country maps catch up with the Countries of the world
 - **The same menu as the continents** for France, the British Isles, the United States, the Guianas, Sierra Leone, and Japan,
   Korea, and Taiwan: at the top, what finishes the set; each map's main game as a big button with its number, goal, and

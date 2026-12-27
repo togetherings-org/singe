@@ -53,10 +53,12 @@ PLAY_RIGHT = """async () => {
 FIRST = "#menu .mapCard:has(.modes, .gameBox.main)"      # (.gameBox.main: a menu in groups)
 
 
-# A package of globe maps only (Physical world): its last map's first box (Lines on the globe: nine places), played
-# with the answers from its settings, so the round reaches its goal and counts.
+# A package of globe maps only (Physical world, Globe basics): its last map's first box (Deserts, forests, and biomes:
+# 14 biomes; Lines on the globe: nine places), played with the answers from its settings, so the round reaches its goal.
 PLAY_GLOBE = """async () => {
-  const s = window.GeoMapSettings.find(x => x.id === 'lines'), m = s.models[0].m, order = [];
+  const boxes = document.querySelectorAll('#menu .mapCard .gBox .modeBtn'), id = boxes[boxes.length - 1].dataset.map;
+  const s = window.GeoMapSettings.find(x => x.id === id), order = [];
+  const m = s.models[0].m;
   Object.keys(m).forEach(p => { if (m[p] !== false && order.indexOf(m[p]) < 0) order.push(m[p]); });
   const game = document.getElementById('game');
   let n = 0;
@@ -106,7 +108,8 @@ def first_visit(game):
                    "played the round to the end (%s clicks)" % clicks)
         game.data["result"] = game.text("#resMap")
         game.shot("results")
-        game.expect_complete = True
+        # (a set whose maps have a "finish", Globe basics, needs more than this round: every map's own goal)
+        game.expect_complete = not game.js("() => (window.GeoMapSettings || []).some(s => s.finish)")
         game.page.wait_for_timeout(1000)
         return
     groups, review = grouped(game), review_first(game)

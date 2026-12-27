@@ -1,41 +1,41 @@
 {
   "name": "Europe",
-  "blurb": "Trouvez les pays d'Europe",
+  "blurb": "Trouve les pays d'Europe",
   "credit": "Limites et capitales : Natural Earth (domaine public, naturalearthdata.com), comme sur la carte du monde. Les frontières suivent les lignes de fait de Natural Earth. Les petits pays et les îles sont marqués par des cercles.",
   "variants": {
     "europe_north": {
       "name": "Europe du Nord",
-      "blurb": "Trouvez les 8 pays d'Europe du Nord : les pays nordiques et baltes"
+      "blurb": "Trouve les 8 pays d'Europe du Nord : les pays nordiques et baltes"
     },
     "europe_west": {
       "name": "Europe de l'Ouest",
-      "blurb": "Trouvez les 6 pays d'Europe de l'Ouest"
+      "blurb": "Trouve les 6 pays d'Europe de l'Ouest"
     },
     "europe_central": {
       "name": "Europe centrale",
-      "blurb": "Trouvez les 8 pays d'Europe centrale"
+      "blurb": "Trouve les 8 pays d'Europe centrale"
     },
     "europe_south": {
       "name": "Europe du Sud",
-      "blurb": "Trouvez les 11 pays d'Europe du Sud"
+      "blurb": "Trouve les 11 pays d'Europe du Sud"
     },
     "europe_southeast": {
       "name": "Europe du Sud-Est",
-      "blurb": "Trouvez les 8 pays d'Europe du Sud-Est : les Balkans"
+      "blurb": "Trouve les 8 pays d'Europe du Sud-Est : les Balkans"
     },
     "europe_east": {
       "name": "Europe de l'Est",
-      "blurb": "Trouvez les 9 pays d'Europe de l'Est",
+      "blurb": "Trouve les 9 pays d'Europe de l'Est",
       "credit": "Limites et capitales : Natural Earth (domaine public, naturalearthdata.com), comme sur la carte du monde. Les frontières suivent les lignes de fait de Natural Earth. Les petits pays et les îles sont marqués par des cercles. La Russie et le Kazakhstan sont coupés à 59° E."
     },
     "europe": {
       "name": "Europe : pays de l'ONU",
-      "blurb": "Trouvez les 50 pays d'Europe (49 membres de l'ONU et la Cité du Vatican)",
+      "blurb": "Trouve les 50 pays d'Europe (49 membres de l'ONU et la Cité du Vatican)",
       "credit": "Limites et capitales : Natural Earth (domaine public, naturalearthdata.com), comme sur la carte du monde. Les frontières suivent les lignes de fait de Natural Earth. Les petits pays et les îles sont marqués par des cercles. La Russie et le Kazakhstan sont coupés à 59° E. Le Svalbard et les Açores sont montrés dans des cadres."
     },
     "europe_all": {
       "name": "Europe : tous les pays et territoires",
-      "blurb": "Trouvez chaque pays et territoire d'Europe",
+      "blurb": "Trouve chaque pays et territoire d'Europe",
       "credit": "Limites et capitales : Natural Earth (domaine public, naturalearthdata.com), comme sur la carte du monde. Les frontières suivent les lignes de fait de Natural Earth. Les petits pays et les îles sont marqués par des cercles. La Russie et le Kazakhstan sont coupés à 59° E. Le Svalbard et les Açores sont montrés dans des cadres."
     }
   },

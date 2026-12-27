@@ -94,6 +94,7 @@
     credit: 'Land: Natural Earth (public domain, naturalearthdata.com), drawn on a globe with d3-geo. The lines between the continents are SINGE\'s own choice: the Ural Mountains and River, the Caspian Sea and the Caucasus, the Suez Canal, the border of Panama and Colombia, and the Lydekker line between Asia and Oceania.',
     learn_first: true,
     default_model: '7',
+    finish: { any: ['7', '6e', '6o'] },   // (Globe basics: seven continents, or either six, finishes this map)
     rotate: [-30, -20],
     pass_accuracy: { regions: 100 },
     skip: true,

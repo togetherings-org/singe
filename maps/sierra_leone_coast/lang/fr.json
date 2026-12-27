@@ -1,6 +1,6 @@
 {
   "name": "Sierra Leone : côte, rivières et lacs",
-  "blurb": "Trouvez les estuaires et les baies, les rivages et les péninsules, les îles et les caps, et les rivières et les lacs",
+  "blurb": "Trouve les estuaires et les baies, les rivages et les péninsules, les îles et les caps, et les rivières et les lacs",
   "credit": "Côte et îles : Sierra Leone - Subnational Administrative Boundaries (COD-AB), Gouvernement de la Sierra Leone / OCHA / ITOS, via la Humanitarian Data Exchange. Licence : CC BY-IGO. Rivières : HydroRIVERS (Lehner et Grill, 2013 ; www.hydrosheds.org), simplifié. Lac Mape et lac Mabesi : HydroLAKES (Messager et al., 2016 ; CC BY 4.0). Lac Sonfon et réservoir de Bumbuna : tracés à partir du modèle d'élévation Copernicus GLO-90 (Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved). Modifié par Cartes Singe : les embouchures des estuaires, la péninsule de Turner et l'île de Tiwai sont dessinées à la main et sont approximatives, et le lac Sonfon et le réservoir de Bumbuna sont dessinés plus larges qu'ils ne le sont.",
   "regions": {
     "Sierra Leone River Estuary": {
