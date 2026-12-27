@@ -24,6 +24,7 @@ SINGE uses `major.minor.patch` version numbers. Builds made before versioning (v
 - **The look comes from Edugame Kit now** (its "bold look", new in 0.10.0, which other games can use with their own colours
   and pictures): Singe Maps' colours, title font, monkey, and candles are in `"look"` in `edugame.json`. The game looks the
   same. On the website's menu, Options, How to play, and About now look as they do in the game. Needs Edugame Kit 0.10.0.
+- **Thin black lines between the flags** on the British Isles', the Guianas', and Japan, Korea, and Taiwan's pictures, in place of white ones.
 - The British Isles; Japan, Korea, and Taiwan; and the Guianas end at the edge of their maps: before, a wide window showed sea
   where there is land.
 
