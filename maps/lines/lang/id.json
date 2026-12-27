@@ -1,7 +1,7 @@
 {
   "_draft": true,
   "name": "Garis-garis bumi",
-  "blurb": "Khatulistiwa, garis balik, lingkar kutub, meridian utama, garis tanggal, dan kutub.",
+  "blurb": "Khatulistiwa, garis balik, lingkaran kutub, meridian Greenwich, garis tanggal internasional, dan kutub; belahan bumi; serta garis lintang dan bujur.",
   "learn": {
     "heading": "Garis-garis bumi",
     "headings": {
@@ -36,6 +36,60 @@
     },
     "South Pole": {
       "name": "Kutub Selatan"
+    },
+    "Northern and Eastern Hemispheres": {
+      "name": "Belahan bumi utara dan timur"
+    },
+    "Northern and Western Hemispheres": {
+      "name": "Belahan bumi utara dan barat"
+    },
+    "Southern and Eastern Hemispheres": {
+      "name": "Belahan bumi selatan dan timur"
+    },
+    "Southern and Western Hemispheres": {
+      "name": "Belahan bumi selatan dan barat"
+    },
+    "30°N": {
+      "name": "30° LU"
+    },
+    "30°S": {
+      "name": "30° LS"
+    },
+    "60°N": {
+      "name": "60° LU"
+    },
+    "60°S": {
+      "name": "60° LS"
+    },
+    "30°E": {
+      "name": "30° BT"
+    },
+    "30°W": {
+      "name": "30° BB"
+    },
+    "60°E": {
+      "name": "60° BT"
+    },
+    "60°W": {
+      "name": "60° BB"
+    },
+    "90°E": {
+      "name": "90° BT"
+    },
+    "90°W": {
+      "name": "90° BB"
+    },
+    "120°E": {
+      "name": "120° BT"
+    },
+    "120°W": {
+      "name": "120° BB"
+    },
+    "150°E": {
+      "name": "150° BT"
+    },
+    "150°W": {
+      "name": "150° BB"
     }
   },
   "models": {
@@ -43,6 +97,16 @@
       "title": "Garis dan kutub",
       "short": "garis dan kutub",
       "add": "Garis dan kutub"
+    },
+    "hemispheres": {
+      "title": "Belahan bumi",
+      "short": "belahan bumi",
+      "add": "Empat belahan bumi"
+    },
+    "latlong": {
+      "title": "Lintang dan bujur",
+      "short": "lintang dan bujur",
+      "add": "Setiap 30 derajat"
     }
   }
 }

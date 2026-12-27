@@ -3,8 +3,8 @@
   "blurb": "Les 20 grandes mers océan par océan, les détroits et canaux qui les relient, et les grandes îles, récifs, péninsules et caps.",
   "credit": "Limites des mers et des océans : Organisation hydrographique internationale, Limites des océans et des mers (1953), numérisées par Rainer Sieger, PANGAEA (CC BY 3.0). Terres, détroits, canaux, récifs, îles, péninsules et caps : Natural Earth (domaine public). Dessinés sur un globe avec d3-geo. Certaines mers comprennent les mers plus petites à côté d'elles : la partie « Son océan » de chaque mer dit lesquelles.",
   "learn": {
-    "heading": "Choisissez les mers et les côtes",
-    "intro": "Une mer est une partie d'un océan, souvent en partie fermée par des terres. Apprenez les grandes mers d'un océan à la fois, les détroits et canaux étroits qui relient les mers, les grandes îles et les récifs coralliens, ou les péninsules et les caps. D'autres mers fermées à l'océan, comme la mer Jaune, sont d'un autre bleu : elles ne sont pas dans les jeux.",
+    "heading": "Choisis les mers et les côtes",
+    "intro": "Une mer est une partie d'un océan, souvent en partie fermée par des terres. Apprends les grandes mers d'un océan à la fois, les détroits et canaux étroits qui relient les mers, les grandes îles et les récifs coralliens, ou les péninsules et les caps. D'autres mers fermées à l'océan, comme la mer Jaune, sont d'un autre bleu : elles ne sont pas dans les jeux.",
     "headings": {
       "a": "Où elle se trouve",
       "b": "À savoir",

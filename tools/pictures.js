@@ -37,6 +37,9 @@ const SETS = {
   "world": { map: "world", view: [-168, -55, 190, 76], colours: { "Mexico": GREEN, "Algeria": ORANGE,
     "Kazakhstan": GREEN, "Sweden": YELLOW, "Democratic Republic of the Congo": YELLOW, "Thailand": ORANGE } },
   "physical-world": { map: "world", view: [-168, -55, 190, 76], biomes: true },
+  // the continents in the answer colours, with the Equator, the tropics, and the Prime Meridian over them
+  "globe-basics": { map: "world", view: [-168, -55, 190, 76], continents: { AFR: GREEN, MAD: GREEN, EUR: YELLOW,
+    NAM: ORANGE, CAM: ORANGE, CAR: ORANGE, GRL: ORANGE, SAM: YELLOW, AUS: ORANGE } },
   "europe": { map: "world", places: "europe", view: [-42, 35.5, 60, 70], colours: { "Sweden": GREEN,
     "Poland": YELLOW, "Italy": ORANGE, "France": GREEN, "Romania": YELLOW } },
   "asia": { map: "world", places: "asia", view: [26, -10, 146, 54], colours: { "Mongolia": GREEN,
@@ -243,6 +246,7 @@ const fitSet = set => fit(boxOf(set), set.map === "world" && !set.places ? 26 : 
 function mapOf(id) {
   const set = setOf(id), shape = shapes[set.map], at = fitSet(set);
   if (set.biomes) return biomes(at);
+  if (set.continents) return continents(at, set.continents);
   const { inGame, nameOf, turns } = placesOf(set);
   const found = new Set(), grey = [], mine = [];
   const width = 0.55 * (id === "world" ? 0.55 : ["oceania", "asia"].includes(id) ? 0.82 : 1);
@@ -351,6 +355,31 @@ function together(list) {
   const by = new Map();
   list.forEach(([c, d]) => by.set(c, (by.get(c) || "") + d));
   return [...by].map(([c, d]) => `<path fill="${c}" d="${d}"/>`).join("");
+}
+
+// The continents (maps/continents/shapes.js: pieces of land), the uncoloured ones as plain land, and a few lines.
+function continents(at, colours) {
+  const out = [], line = (w, c) => `stroke="${c}" stroke-width="${+(w * FINE).toFixed(2)}" stroke-linejoin="round"`;
+  const pieces = shapes.continents.pieces, by = new Map();
+  for (const id in pieces) {
+    let d = "";
+    for (const dx of [0, 360, -360]) for (const piece of pieces[id]) {
+      const list = piece.map(r => {
+        const ring = [];
+        for (let i = 0; i < r.length; i += 2) ring.push(onMap("world", r[i] + dx, Math.max(-70, Math.min(83.9, r[i + 1]))));
+        return ring;
+      });
+      d += pathOf(list, at.place);
+    }
+    const c = colours[id] || LAND;
+    by.set(c, (by.get(c) || "") + d);
+  }
+  for (const [c, d] of by) out.push(`<path fill="${c}" ${line(0.45, "#1b1b1b")} d="${d}"/>`);
+  const lat = y => { const a = at.place(onMap("world", -180, y)), b = at.place(onMap("world", 180, y)); return `M${a[0] * FINE} ${a[1] * FINE}H${b[0] * FINE}`; };
+  const top = at.place(onMap("world", 0, 83.9)), bottom = at.place(onMap("world", 0, -70));
+  out.push(`<path fill="none" ${line(0.9, BLUE)} stroke-dasharray="${3 * FINE} ${2 * FINE}" d="${lat(0)}M${top[0] * FINE} ${top[1] * FINE}V${bottom[1] * FINE}"/>`);
+  out.push(`<path fill="none" ${line(0.6, BLUE)} stroke-dasharray="${1.5 * FINE} ${1.5 * FINE}" d="${lat(23.44)}${lat(-23.44)}"/>`);
+  return `<g transform="scale(${+(1 / FINE).toFixed(6)})">${out.join("")}</g>`;
 }
 
 const BIOMES = ["#4EB265", "#90C987", "#CAE0AB", "#5289C7", "#1965B0", "#7BAFDE", "#F6C141", "#F7F056", "#882E72",

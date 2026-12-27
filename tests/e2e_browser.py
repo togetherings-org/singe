@@ -43,8 +43,9 @@ PACKAGES = {
                        "South America: all countries and territories"], ["Côte caraïbe", "Amazonie"]),
     "world": (["World: UN countries", "World: all countries, territories, and islands", "World: territories and other places"],
               ["Monde : pays de l'ONU", "Monde : tous les pays, territoires et îles"]),
-    "physical-world": (["Continents", "Tectonic plates", "Oceans", "Seas and coasts", "Rivers and lakes", "Mountains and landforms",
-                        "Deserts, forests, and biomes", "Lines on the globe"], ["Continents", "Plaques tectoniques"]),
+    "physical-world": (["Tectonic plates", "Seas and coasts", "Rivers and lakes", "Mountains and landforms",
+                        "Deserts, forests, and biomes"], ["Plaques tectoniques", "Plaques tectoniques"]),
+    "globe-basics": (["Continents", "Oceans", "Lines on the globe"], ["Continents", "Lignes du globe"]),
     "sierra-leone": (["Sierra Leone: districts"], ["Sierra Leone : districts", "Sierra Leone : districts"]),
     "sierra-leone-physical": (["Sierra Leone: coast, rivers, and lakes", "Sierra Leone: land and mountains"],
                               ["Sierra Leone : côte, rivières et lacs", "Sierra Leone : relief et montagnes"]),
@@ -58,7 +59,7 @@ PACKAGES = {
 # The title of each package's map menu (its short name), in English and French.
 TITLES = {"europe": ("European countries", "Pays d'Europe"), "asia": ("Asian countries", "Pays d'Asie"), "africa": ("African countries", "Pays d'Afrique"), "oceania": ("Oceanian countries", "Pays d'Océanie"),
           "north-america": ("North American countries", "Pays d'Amérique du Nord"), "south-america": ("South American countries", "Pays d'Amérique du Sud"),
-          "world": ("World countries", "Pays du monde"), "physical-world": ("Physical world", "Monde physique"), "sierra-leone": ("Sierra Leone", "Sierra Leone"), "us": ("United States", "États-Unis"),
+          "world": ("World countries", "Pays du monde"), "physical-world": ("Physical world", "Monde physique"), "globe-basics": ("Globe basics", "Bases du globe"), "sierra-leone": ("Sierra Leone", "Sierra Leone"), "us": ("United States", "États-Unis"),
           "british-isles": ("British Isles", "Îles Britanniques"), "france": ("France", "France"),
           "east-asia": ("Japan, Korea, and Taiwan", "Japon, Corée et Taïwan"), "guianas": ("The Guianas", "Les Guyanes"),
           "sierra-leone-physical": ("Physical Sierra Leone", "Sierra Leone physique")}
@@ -125,17 +126,19 @@ def check(browser, package, shots):
         assert game.locator("#menu h2").inner_text() == TITLES[package][0]
         if package == "physical-world":
             check_globe(game, page, shots)
+        if package == "globe-basics":
+            check_globe_basics(game, page, shots)
         # The kit's Options panel: French, then the map names follow.
         game.locator(".eg-options-button").click()
         game.locator(".eg-card label[lang=fr]").click()
         game.locator(".eg-card .eg-primary").click()
         game.locator("#menu h2", has_text=TITLES[package][1]).wait_for()
         game.locator(".mapCard h3, .mapCard h4", has_text=french[1]).first.wait_for()
-        if package in ("world", "physical-world"):
+        if package in ("world", "physical-world", "globe-basics"):
             assert game.locator(".langNote").count() == 0               # the World maps are translated now (the place catalogue)
         if shots:
             page.screenshot(path=os.path.join(shots, package + "-menu.png"))
-        if package != "physical-world":                                 # (its globe maps are played in check_globe)
+        if package not in ("physical-world", "globe-basics"):           # (their globe maps are played in check_globe...)
             open_game(game, game.locator(".mapCard").first, "regions")
             game.locator("#prompt:not(:empty)").wait_for()
             game.locator("#backBtn:has-text('Retour')").wait_for()            # in French
@@ -519,7 +522,7 @@ def check_guianas(game):
     card = game.locator("#menu .mapCard")
     assert card.count() == 1 and game.locator("#menu .mapGroup h3").count() == 0
     assert game.locator("#menu .optionalLabel").inner_text() == "Plus"
-    assert game.locator(".finish").inner_text().strip().endswith("Atteignez 80 % dans Guyanes.")
+    assert game.locator(".finish").inner_text().strip().endswith("Atteins 80 % dans Guyanes.")
     assert [t.strip() for t in card.locator(".optional .modeBtn b").all_inner_texts()] == ["Capitales", "Drapeaux", "Langues"]
     assert card.locator('.modeBtn[data-mode="languages"] svg').count() == 1          # its speech bubble
     card.locator('.modeBtn[data-mode="languages"]').click()                         # not played yet: its Learn page
@@ -609,9 +612,10 @@ PLAY_GLOBE = """async ([mapId, modelId]) => {
 }"""
 
 
-def check_globe(game, page, shots):
-    """The globe maps (Continents, then Tectonic plates as boxes): Learn first, the Learn page, a round, then the slider
-    on the menu."""
+def check_globe_basics(game, page, shots):
+    """Globe basics: Continents (Learn first, the Learn page, a round, then the slider on the menu), Oceans, and Lines on
+    the globe's three boxes. The set is finished by seven continents (or either six), five oceans, and every box of Lines."""
+    assert "five oceans" in game.locator(".finish").inner_text() and game.locator(".finish.ok").count() == 0
     cont = game.locator(".mapCard").nth(0)
     assert cont.locator(".gBtn").count() == 1 and cont.locator(".gslider").count() == 0     # not played: only Play
     cont.locator(".gBtn").click()                                                            # ... which opens Learn
@@ -648,7 +652,7 @@ def check_globe(game, page, shots):
     assert cont.locator(".gnode").count() == 14 and cont.locator(".gnode.cur").get_attribute("data-model") == "7"
     assert cont.locator(".gnode.ok").count() == 1 and cont.locator(".gnode.ok.cur").count() == 1   # its goal reached (ticked)
     assert "Played 1 time" in cont.locator(".gStatus").inner_text()
-    assert game.locator("#menuDone").inner_text() == "1 of 26 done"                          # 100%: the Continents goal
+    assert game.locator("#menuDone").inner_text() == "1 of 5 done"                           # 100%: the Continents goal
     if shots:
         page.screenshot(path=os.path.join(shots, "world-menu-played.png"))
     cont.locator(".gnode[data-model='5o']").click()                                          # a circle plays that model
@@ -656,8 +660,54 @@ def check_globe(game, page, shots):
     assert game.locator("#total").inner_text() == "5"
     assert game.locator("#mapBox .region.off").count() > 0                                   # Antarctica: grey
     game.locator("#backBtn").click()
+    game.locator("#menu .mapCard").first.wait_for()
+    # Oceans: three oceans reach the board's goal, but only five finish the map
+    oceans = game.locator(".mapCard").nth(1)
+    oceans.locator(".gBtn").click()
+    game.locator("#learnTitle:has-text('Choose the oceans')").wait_for()
+    assert game.locator("#learnSliderBox .gnode").count() == 4
+    assert game.locator("#learnKey .keyItem").count() == 5                                   # five oceans, at first
+    game.locator("#learnSliderBox .gnode[data-model='3']").click()
+    assert game.locator("#learnKey .keyItem").count() == 3
+    game.locator("#learnPlay").click()
+    game.locator("#prompt:not(:empty)").wait_for()
+    assert game.locator("#total").inner_text() == "3"
+    assert page.frames[1].evaluate(PLAY_GLOBE, ["oceans", "3"]) == 3
+    game.locator("#results:not(.hidden)").wait_for()
+    assert game.locator("#resAcc").inner_text() == "100%"
+    game.locator("#menuBtn").click()
+    # Lines on the globe: three boxes, each played to the end
+    for box, model, total in [(0, "lines", 9), (1, "hemispheres", 4), (2, "latlong", 14)]:
+        b = game.locator(".mapCard").nth(2).locator(".gBox").nth(box)
+        b.locator(".modeBtn").click()                                                        # not played: opens Learn
+        game.locator("#learnPlay").click()
+        game.locator("#prompt:not(:empty)").wait_for()
+        assert game.locator("#total").inner_text() == str(total), (model, game.locator("#total").inner_text())
+        if model == "hemispheres":
+            assert game.locator("#mapBox .region.quarter").count() == 4
+        if model != "lines":
+            assert game.locator("#mapBox .region.off.gline.gridline").count() >= 3          # the guides: dashed, not asked
+            assert game.locator("#mapBox .region.gpoint").count() == 0                     # (the poles are the first box's)
+        if shots:
+            page.screenshot(path=os.path.join(shots, "globe-lines-%s.png" % model))
+        assert page.frames[1].evaluate(PLAY_GLOBE, ["lines", model]) == total
+        game.locator("#results:not(.hidden)").wait_for()
+        game.locator("#menuBtn").click()
+        game.locator("#menu .mapCard").first.wait_for()
+    assert game.locator(".finish.ok").count() == 0                                           # not yet: three oceans only
+    game.locator(".mapCard").nth(1).locator(".gnode[data-model='5']").click()                # five oceans
+    game.locator("#prompt:not(:empty)").wait_for()
+    assert page.frames[1].evaluate(PLAY_GLOBE, ["oceans", "5"]) == 5
+    game.locator("#results:not(.hidden)").wait_for()
+    game.locator("#menuBtn").click()
+    game.locator(".finish.ok").wait_for()                                                     # the set is finished
+    assert game.locator("#menuDone").inner_text() == "5 of 5 done"
+
+
+def check_globe(game, page, shots):
+    """Physical world's globe maps: Tectonic plates as boxes, each with its own board."""
     # Tectonic plates: two boxes, each with its own board
-    plates = game.locator(".mapCard").nth(1)
+    plates = game.locator(".mapCard").nth(0)
     assert plates.locator(".gBox").count() == 2 and plates.locator(".gslider").count() == 0
     assert plates.locator(".gBox").nth(0).locator("b").inner_text() == "Major plates"
     plates.locator(".gBox").nth(1).locator(".modeBtn").click()                               # not played: opens Learn
@@ -676,24 +726,8 @@ def check_globe(game, page, shots):
 
 
 def check_oceans_seas(game, page, shots):
-    """The Oceans map (a slider: 1, 3, 4, 5) and the Seas map (four boxes, each with its own goal, and a Learn button
-    once played)."""
-    oceans = game.locator(".mapCard").nth(2)
-    assert oceans.locator(".gBtn").count() == 1
-    oceans.locator(".gBtn").click()
-    game.locator("#learnTitle:has-text('Choose the oceans')").wait_for()
-    assert game.locator("#learnSliderBox .gnode").count() == 4
-    assert game.locator("#learnKey .keyItem").count() == 5                                   # five oceans, at first
-    game.locator("#learnSliderBox .gnode[data-model='3']").click()
-    assert game.locator("#learnKey .keyItem").count() == 3
-    game.locator("#learnPlay").click()
-    game.locator("#prompt:not(:empty)").wait_for()
-    assert game.locator("#total").inner_text() == "3"
-    assert page.frames[1].evaluate(PLAY_GLOBE, ["oceans", "3"]) == 3
-    game.locator("#results:not(.hidden)").wait_for()
-    assert game.locator("#resAcc").inner_text() == "100%"
-    game.locator("#menuBtn").click()
-    seas = game.locator(".mapCard").nth(3)
+    """The Seas map (boxes, each with its own goal, and a Learn button once played)."""
+    seas = game.locator(".mapCard").nth(1)
     assert seas.locator(".gBox").count() == 8 and seas.locator(".gBoxLearn").count() == 0    # not played: no Learn buttons
     assert "Goal: 100%" in seas.locator(".gBox").nth(2).inner_text()                         # the Indian seas: 4 places
     seas.locator(".gBox").nth(2).locator(".modeBtn").click()                                 # not played: opens Learn
@@ -714,11 +748,11 @@ def check_oceans_seas(game, page, shots):
     assert page.frames[1].evaluate(PLAY_GLOBE, ["seas", "indian"]) == 4
     game.locator("#results:not(.hidden)").wait_for()
     game.locator("#menuBtn").click()
-    seas = game.locator(".mapCard").nth(3)
+    seas = game.locator(".mapCard").nth(1)
     box = seas.locator(".gBox").nth(2)
     assert box.locator(".gBoxLearn").count() == 1 and "met" in box.locator(".modeBtn").get_attribute("class")
     assert seas.locator(".gBoxLearn").count() == 1                                           # only the box that was played
-    assert game.locator("#menuDone").inner_text() == "3 of 26 done"
+    assert game.locator("#menuDone").inner_text() == "1 of 23 done"
     if shots:
         page.screenshot(path=os.path.join(shots, "world-seas-menu.png"))
     box.locator(".gBoxLearn").click()                                                        # its Learn button
@@ -729,9 +763,9 @@ def check_oceans_seas(game, page, shots):
 
 
 # The physical maps (tools/physical.py): map card, box, the places it asks about, and what it draws.
-PHYSICAL = [(3, 4, "seas", "straits", 12), (3, 5, "seas", "islands", 28), (3, 6, "seas", "peninsulas", 13),
-            (4, 0, "rivers", "rivers", 27), (4, 3, "rivers", "all", 62), (5, 0, "mountains", "ranges", 25),
-            (5, 3, "mountains", "rifts", 15), (6, 0, "biomes", "biomes", 14), (6, 3, "biomes", "all", 32), (7, 0, "lines", "lines", 9)]
+PHYSICAL = [(1, 4, "seas", "straits", 12), (1, 5, "seas", "islands", 28), (1, 6, "seas", "peninsulas", 13),
+            (2, 0, "rivers", "rivers", 27), (2, 3, "rivers", "all", 62), (3, 0, "mountains", "ranges", 25),
+            (3, 3, "mountains", "rifts", 15), (4, 0, "biomes", "biomes", 14), (4, 3, "biomes", "all", 32)]
 
 
 def check_physical(game, page, shots):
@@ -764,7 +798,7 @@ def check_physical(game, page, shots):
         else:
             game.locator("#backBtn").click()
         game.locator("#menu .mapCard").first.wait_for()
-    assert game.locator("#menuDone").inner_text() == "4 of 26 done"
+    assert game.locator("#menuDone").inner_text() == "1 of 23 done"
 
 
 def check_coast(game, page, shots):
@@ -988,7 +1022,7 @@ def check_keyboard(browser, errors, shots):
 
 
 # The site menu's cards (the kit's menu/menu.js makes them in #egMenuCards, in pages.menu.groups' order)
-MENU_WORLD, MENU_PHYSICAL, MENU_COUNTRIES = ("#egMenuCards > .eg-menu-card:nth-child(%d)" % n for n in (1, 2, 3))
+MENU_GLOBE, MENU_WORLD, MENU_PHYSICAL, MENU_COUNTRIES = ("#egMenuCards > .eg-menu-card:nth-child(%d)" % n for n in (1, 2, 3, 4))
 
 def check_site(browser, shots):
     """The website, as GitHub Pages gets it: the kit's menu page and a page for each set of maps."""
@@ -1008,15 +1042,19 @@ def check_site(browser, shots):
         page.goto(base + "en/")
         page.locator(".eg-menu-item").first.wait_for()
         names = [t.strip() for t in page.locator(".eg-menu-name").all_inner_texts()]
-        assert names[0].startswith("European countries") and "Next" in names[0], names          # (the short names: no "Singe Maps:")
-        assert names[1:] == ["Asian countries", "African countries", "Oceanian countries", "North American countries",
+        assert names[0].startswith("Globe basics") and "Next" in names[0], names                # (the short names: no "Singe Maps:")
+        assert names[1:] == ["European countries", "Asian countries", "African countries", "Oceanian countries", "North American countries",
                              "South American countries", "World countries",
                              "Physical world", "British Isles", "France", "Japan, Korea, and Taiwan", "Sierra Leone",
                              "United States", "The Guianas", "Sierra Leone"], names    # (the country maps by continent; then physical)
-        # The kit's menu (menu/menu.js): four cards, from pages.menu.groups in edugame.json
+        # The kit's menu (menu/menu.js): five cards, from pages.menu.groups in edugame.json
         world_card, physical, countries = page.locator(MENU_WORLD), page.locator(MENU_PHYSICAL), page.locator(MENU_COUNTRIES)
-        assert page.locator("#egMenuCards > .eg-menu-card").count() == 4
-        physical_countries = page.locator("#egMenuCards > .eg-menu-card").nth(3)               # Physical country maps
+        assert page.locator("#egMenuCards > .eg-menu-card").count() == 5
+        globe = page.locator(MENU_GLOBE)                                                          # Globe and map skills, first
+        assert globe.locator("h2").inner_text() == "Globe and map skills"
+        assert [t.strip() for t in globe.locator(".eg-menu-name").all_inner_texts()][0].startswith("Globe basics")
+        assert globe.locator(".eg-menu-mark").inner_text() == "1" and globe.locator("li.wide").count() == 1
+        physical_countries = page.locator("#egMenuCards > .eg-menu-card").nth(4)               # Physical country maps
         assert physical_countries.locator("h2").inner_text() == "Physical country maps"
         assert [t.strip() for t in physical_countries.locator(".eg-menu-heading").all_inner_texts()] == ["Africa"]
         assert physical_countries.locator(".eg-menu-picture img").count() == 1 and physical_countries.locator(".eg-menu-done").count() == 0
@@ -1034,7 +1072,7 @@ def check_site(browser, shots):
         assert wide == ["Japan, Korea, and Taiwan", "Sierra Leone", "United States", "The Guianas"], wide   # alone on its continent
         page.wait_for_function("[...document.querySelectorAll('%s .eg-menu-picture img')].every(i => i.naturalWidth > 0)" % MENU_COUNTRIES)
         assert [t.strip() for t in physical.locator(".eg-menu-name").all_inner_texts()] == ["Physical world"]
-        assert physical.locator(".eg-menu-mark").inner_text() == "8"        # numbers run on from the first card
+        assert physical.locator(".eg-menu-mark").inner_text() == "9"        # numbers run on from the first card
         world = world_card.locator("li.wide")                             # the World takes both columns
         assert world.count() == 1 and "World countries" in world.inner_text()
         assert page.locator(".eg-menu-get").is_visible()                 # "Use it in your school"
@@ -1045,7 +1083,7 @@ def check_site(browser, shots):
         page.keyboard.press("ArrowDown")                                  # from nowhere: "Next"
         assert "next" in page.evaluate("document.activeElement.className")
         rows = testing.check_keys_list(page)                              # the kit's list of keys: ? and /
-        assert ("1–8", "Open the set of maps with that number") in rows, rows
+        assert ("1–9", "Open the set of maps with that number") in rows, rows
         assert any(r[1] == "The first or last set of maps" for r in rows), rows      # Singe Maps' words for the kit's rows
         assert "next" in page.evaluate("document.activeElement.className")   # the keyboard went back
 
@@ -1064,7 +1102,7 @@ def check_site(browser, shots):
         countries.locator(".eg-menu-item.done").wait_for()
         assert world_card.locator(".eg-menu-done").inner_text() == "0 of 7 done"
         assert "done" in sierra_leone.get_attribute("class")
-        assert "next" in page.locator(".eg-menu-item").first.get_attribute("class")
+        assert "next" in page.locator(".eg-menu-item").first.get_attribute("class")      # (Globe basics: the first set for beginners)
         if shots:
             page.screenshot(path=os.path.join(shots, "site-menu-done.png"), full_page=True)
 

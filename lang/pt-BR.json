@@ -58,7 +58,7 @@
   "package.oceania": "Mapas Singe: Oceania",
   "package.oceania_name": "Países da Oceania",
   "package.oceania_about": "Os países da Oceania por região (Austrália e Melanésia, Micronésia e Polinésia), todo o continente e cada país e território.",
-  "package.physical_world_about": "Os continentes, as placas tectônicas, os oceanos, os mares e as costas, os rios e os lagos, as montanhas e o relevo, os desertos, florestas e biomas, e as linhas do globo, em um globo que gira.",
+  "package.physical_world_about": "As placas tectônicas, os mares e as costas, os rios e os lagos, as montanhas e o relevo, e os desertos, florestas e biomas, em um globo que gira.",
   "package.south_america_about": "Os países da América do Sul por região (a costa do Caribe, a Amazônia e o Cone Sul), todo o continente e cada país e território.",
   "package.france_about": "As 18 regiões da França, incluindo as ultramarinas.",
   "kit.get_download": "Baixe as coleções de mapas da {link}. Cada coleção é um zip próprio, e o mesmo zip funciona em:",
@@ -75,5 +75,8 @@
   "menu.finish_how_each": "Chegue a {pct}% em {mode} em cada mapa.",
   "menu.finished_how_each": "Você chegou a {pct}% em {mode} em cada mapa.",
   "menu.group_east_asia_practice_about": "Os seis países e suas bandeiras, para você se preparar para as regiões.",
-  "prompt.practice_languages": "Aprender: a principal língua oficial de cada lugar. Muitas outras línguas também são faladas."
+  "prompt.practice_languages": "Aprender: a principal língua oficial de cada lugar. Muitas outras línguas também são faladas.",
+  "package.globe_basics_about": "Os continentes, os oceanos e as linhas do globo: o equador, os polos, os hemisférios, e a latitude e a longitude, em um globo que gira.",
+  "menu.finish_globe_basics": "Atinja a meta com sete ou seis continentes, cinco oceanos e cada jogo de Linhas do globo.",
+  "menu.finish_globe_basics_done": "Você atingiu a meta nos continentes, nos oceanos e em cada jogo de Linhas do globo."
 }

@@ -141,6 +141,8 @@
         "biomes_forests": "board.biomes_forests",
         "biomes_all": "board.biomes_all",
         "lines": "board.lines",
+        "lines_hemispheres": "board.lines_hemispheres",
+        "lines_latlong": "board.lines_latlong",
         "africa_north": "board.africa_north",
         "africa_north_capitals": "board.africa_north_capitals",
         "africa_north_flags": "board.africa_north_flags",
@@ -284,6 +286,33 @@
     "pics/*"
   ],
   "packages": [
+    {
+      "id": "globe-basics",
+      "icon_wide": "art/wide/globe-basics.svg",
+      "title": "package.globe_basics",
+      "description": "package.globe_basics_about",
+      "catalogue": {"kolibri": {"needs": ["for_beginners"], "levels": ["lower_primary", "upper_primary"]}},
+      "files": [
+        "pics/globe-basics.svg",
+        "maps/continents/*",
+        "maps/oceans/*",
+        "maps/lines/*"
+      ],
+      "config": {
+        "name": "package.globe_basics_name",
+        "finish": "menu.finish_globe_basics",
+        "maps": [
+          "continents",
+          "oceans",
+          "lines"
+        ],
+        "menu": {
+          "group": "globe_skills",
+          "wide": true,
+          "name": "package.globe_basics_name"
+        }
+      }
+    },
     {
       "id": "europe",
       "icon_wide": "art/wide/europe.svg",
@@ -975,26 +1004,20 @@
       "description": "package.physical_world_about",
       "files": [
         "pics/physical-world.svg",
-        "maps/continents/*",
         "maps/plates/*",
-        "maps/oceans/*",
         "maps/seas/*",
         "maps/rivers/*",
         "maps/mountains/*",
-        "maps/biomes/*",
-        "maps/lines/*"
+        "maps/biomes/*"
       ],
       "config": {
         "name": "package.physical_world_name",
         "maps": [
-          "continents",
           "plates",
-          "oceans",
           "seas",
           "rivers",
           "mountains",
-          "biomes",
-          "lines"
+          "biomes"
         ],
         "menu": {
           "group": "physical",
@@ -1209,6 +1232,9 @@
         "menu/*"
       ],
       "groups": [
+        {
+          "id": "globe_skills"
+        },
         {
           "id": "world"
         },

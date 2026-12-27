@@ -7,7 +7,7 @@
     "learn": "On the Learn page of this map."
   },
   "name": "Lines on the globe",
-  "blurb": "The Equator, the tropics, the polar circles, the Prime Meridian, the Date Line, and the poles.",
+  "blurb": "The Equator, the tropics, the polar circles, the Prime Meridian, the Date Line, and the poles; the hemispheres; and lines of latitude and longitude.",
   "credit": "The International Date Line and the land: Natural Earth (public domain). Drawn on a globe with d3-geo.",
   "regions": {
     "Equator": {
@@ -54,6 +54,96 @@
       "name": "South Pole",
       "a": "The southernmost point of the Earth, in the middle of Antarctica.",
       "b": "It lies on about 2,700 m of ice. A research station has stood there since 1956."
+    },
+    "Northern and Eastern Hemispheres": {
+      "name": "Northern and Eastern Hemispheres",
+      "a": "North of the Equator and east of the Prime Meridian: most of Europe and Asia, and part of Africa.",
+      "b": "Each place is in two hemispheres at once: one of the Northern and Southern, and one of the Eastern and Western."
+    },
+    "Northern and Western Hemispheres": {
+      "name": "Northern and Western Hemispheres",
+      "a": "North of the Equator and west of the Prime Meridian: North America, Central America, and part of South America and Africa.",
+      "b": "The Western Hemisphere reaches from the Prime Meridian west to the 180th meridian, in the middle of the Pacific."
+    },
+    "Southern and Eastern Hemispheres": {
+      "name": "Southern and Eastern Hemispheres",
+      "a": "South of the Equator and east of the Prime Meridian: Australia, most of Southern Africa, and much of the Indian Ocean.",
+      "b": "The Southern Hemisphere has much more sea than land."
+    },
+    "Southern and Western Hemispheres": {
+      "name": "Southern and Western Hemispheres",
+      "a": "South of the Equator and west of the Prime Meridian: most of South America, and much of the Pacific and Atlantic.",
+      "b": "The Equator divides the Northern and Southern Hemispheres; the Prime Meridian and the 180th meridian divide the Eastern and Western."
+    },
+    "30°N": {
+      "name": "30°N",
+      "a": "A line of latitude, 30° north of the Equator.",
+      "b": "Lines of latitude run east and west, all the way around the globe, and get shorter towards the poles."
+    },
+    "60°N": {
+      "name": "60°N",
+      "a": "A line of latitude, 60° north of the Equator.",
+      "b": "Lines of latitude run east and west, all the way around the globe, and get shorter towards the poles."
+    },
+    "30°S": {
+      "name": "30°S",
+      "a": "A line of latitude, 30° south of the Equator.",
+      "b": "Lines of latitude run east and west, all the way around the globe, and get shorter towards the poles."
+    },
+    "60°S": {
+      "name": "60°S",
+      "a": "A line of latitude, 60° south of the Equator.",
+      "b": "Lines of latitude run east and west, all the way around the globe, and get shorter towards the poles."
+    },
+    "30°E": {
+      "name": "30°E",
+      "a": "A line of longitude (a meridian), 30° east of the Prime Meridian.",
+      "b": "Lines of longitude run from the North Pole to the South Pole. They all meet at the poles."
+    },
+    "60°E": {
+      "name": "60°E",
+      "a": "A line of longitude (a meridian), 60° east of the Prime Meridian.",
+      "b": "Lines of longitude run from the North Pole to the South Pole. They all meet at the poles."
+    },
+    "90°E": {
+      "name": "90°E",
+      "a": "A line of longitude (a meridian), 90° east of the Prime Meridian.",
+      "b": "Lines of longitude run from the North Pole to the South Pole. They all meet at the poles."
+    },
+    "120°E": {
+      "name": "120°E",
+      "a": "A line of longitude (a meridian), 120° east of the Prime Meridian.",
+      "b": "Lines of longitude run from the North Pole to the South Pole. They all meet at the poles."
+    },
+    "150°E": {
+      "name": "150°E",
+      "a": "A line of longitude (a meridian), 150° east of the Prime Meridian.",
+      "b": "Lines of longitude run from the North Pole to the South Pole. They all meet at the poles."
+    },
+    "30°W": {
+      "name": "30°W",
+      "a": "A line of longitude (a meridian), 30° west of the Prime Meridian.",
+      "b": "Lines of longitude run from the North Pole to the South Pole. They all meet at the poles."
+    },
+    "60°W": {
+      "name": "60°W",
+      "a": "A line of longitude (a meridian), 60° west of the Prime Meridian.",
+      "b": "Lines of longitude run from the North Pole to the South Pole. They all meet at the poles."
+    },
+    "90°W": {
+      "name": "90°W",
+      "a": "A line of longitude (a meridian), 90° west of the Prime Meridian.",
+      "b": "Lines of longitude run from the North Pole to the South Pole. They all meet at the poles."
+    },
+    "120°W": {
+      "name": "120°W",
+      "a": "A line of longitude (a meridian), 120° west of the Prime Meridian.",
+      "b": "Lines of longitude run from the North Pole to the South Pole. They all meet at the poles."
+    },
+    "150°W": {
+      "name": "150°W",
+      "a": "A line of longitude (a meridian), 150° west of the Prime Meridian.",
+      "b": "Lines of longitude run from the North Pole to the South Pole. They all meet at the poles."
     }
   },
   "learn": {
@@ -70,6 +160,20 @@
       "add": "Lines and poles",
       "a": "Five lines of latitude, two of longitude, and the two poles.",
       "b": "The tropics and the polar circles move very slowly, as the Earth's tilt changes: they are drawn here where they are today."
+    },
+    "hemispheres": {
+      "title": "Hemispheres",
+      "short": "hemispheres",
+      "add": "The four hemispheres",
+      "a": "The Equator divides the Earth into the Northern and Southern Hemispheres. The Prime Meridian and the 180th meridian divide it into the Eastern and Western.",
+      "b": "Every place is in one of each pair, so the globe is in four quarters: find the quarter with both hemispheres named."
+    },
+    "latlong": {
+      "title": "Latitude and longitude",
+      "short": "latitude and longitude",
+      "add": "Every 30 degrees",
+      "a": "Lines of latitude are counted north and south from the Equator (0°) up to the poles (90°). Lines of longitude are counted east and west from the Prime Meridian (0°) to the 180th meridian.",
+      "b": "N, S, E, and W say which side: 30°N is 30 degrees north of the Equator, 90°W is 90 degrees west of the Prime Meridian."
     }
   }
 }

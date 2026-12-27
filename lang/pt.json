@@ -199,6 +199,8 @@
   "board.biomes_forests": "Mundo: florestas e gelo",
   "board.biomes_all": "Mundo: todos os desertos, florestas e gelo",
   "board.lines": "Linhas do globo",
+  "board.lines_hemispheres": "Linhas do globo: hemisférios",
+  "board.lines_latlong": "Linhas do globo: latitude e longitude",
   "board.north_america_north": "América do Norte: Canadá, Estados Unidos e México",
   "board.north_america_north_capitals": "América do Norte: Canadá, Estados Unidos e México: capitais",
   "board.north_america_north_flags": "América do Norte: Canadá, Estados Unidos e México: bandeiras",
@@ -264,7 +266,7 @@
   "package.world_about": "Os países do mundo, cada território e ilha, e os lugares que não são países da ONU.",
   "package.physical_world": "Mapas Singe: Mundo físico",
   "package.physical_world_name": "Mundo físico",
-  "package.physical_world_about": "Os continentes, as placas tectónicas, os oceanos, os mares e as costas, os rios e os lagos, as montanhas e o relevo, os desertos, florestas e biomas, e as linhas do globo, num globo que gira.",
+  "package.physical_world_about": "As placas tectónicas, os mares e as costas, os rios e os lagos, as montanhas e o relevo, e os desertos, florestas e biomas, num globo que gira.",
   "package.north_america": "Mapas Singe: América do Norte",
   "package.north_america_name": "Países da América do Norte",
   "package.north_america_about": "Os países da América do Norte por região (América do Norte, América Central, as Grandes Antilhas e o arquipélago das Lucaias, e as Pequenas Antilhas), todo o continente e cada país e território.",
@@ -386,5 +388,11 @@
   "menu.group_east_asia_practice_about": "Os seis países e as suas bandeiras, para te preparares para as regiões.",
   "menu.group_east_asia_review": "Revisão final",
   "menu.group_east_asia_review_about": "As 26 regiões e as suas maiores cidades.",
-  "prompt.practice_languages": "Aprender: a principal língua oficial de cada lugar. Também se falam muitas outras línguas."
+  "prompt.practice_languages": "Aprender: a principal língua oficial de cada lugar. Também se falam muitas outras línguas.",
+  "package.globe_basics": "Mapas Singe: Noções do globo",
+  "package.globe_basics_name": "Noções do globo",
+  "package.globe_basics_about": "Os continentes, os oceanos e as linhas do globo: o equador, os polos, os hemisférios, e a latitude e a longitude, num globo que gira.",
+  "menu.globe_skills_heading": "O globo e os mapas",
+  "menu.finish_globe_basics": "Atinge a meta com sete ou seis continentes, cinco oceanos e cada jogo de Linhas do globo.",
+  "menu.finish_globe_basics_done": "Atingiste a meta nos continentes, nos oceanos e em cada jogo de Linhas do globo."
 }

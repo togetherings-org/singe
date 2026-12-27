@@ -194,6 +194,8 @@
   "board.biomes_forests": "Dunia: hutan dan es",
   "board.biomes_all": "Dunia: semua gurun, hutan, dan es",
   "board.lines": "Garis-garis bumi",
+  "board.lines_hemispheres": "Garis-garis bola dunia: belahan bumi",
+  "board.lines_latlong": "Garis-garis bola dunia: lintang dan bujur",
   "board.north_america_north": "Amerika Utara: Kanada, Meksiko, dan Amerika Serikat",
   "board.north_america_north_capitals": "Amerika Utara: Kanada, Meksiko, dan Amerika Serikat: ibu kota",
   "board.north_america_north_flags": "Amerika Utara: Kanada, Meksiko, dan Amerika Serikat: bendera",
@@ -259,7 +261,7 @@
   "package.world_about": "Negara-negara di dunia, setiap wilayah dan pulau, dan tempat yang bukan negara PBB.",
   "package.physical_world": "Peta Singe: Dunia fisik",
   "package.physical_world_name": "Dunia fisik",
-  "package.physical_world_about": "Benua, lempeng tektonik, samudra, laut dan pantai, sungai dan danau, pegunungan dan bentang alam, gurun, hutan, dan bioma, serta garis-garis bumi, di bola dunia yang berputar.",
+  "package.physical_world_about": "Lempeng tektonik, laut dan pantai, sungai dan danau, pegunungan dan bentang alam, serta gurun, hutan, dan bioma, di bola dunia yang berputar.",
   "package.north_america": "Peta Singe: Amerika Utara",
   "package.north_america_name": "Negara-negara Amerika Utara",
   "package.north_america_about": "Negara-negara Amerika Utara per kawasan (Amerika Utara, Amerika Tengah, Antillen Besar dan Kepulauan Lucaya, dan Antillen Kecil), seluruh benua, dan setiap negara dan wilayah.",
@@ -412,5 +414,11 @@
   "menu.group_east_asia_practice_about": "Enam negara dan benderanya, untuk bersiap menghadapi wilayah.",
   "menu.group_east_asia_review": "Ulasan akhir",
   "menu.group_east_asia_review_about": "26 wilayah dan kota terbesarnya.",
-  "prompt.practice_languages": "Belajar: bahasa resmi utama setiap tempat. Banyak bahasa lain juga digunakan."
+  "prompt.practice_languages": "Belajar: bahasa resmi utama setiap tempat. Banyak bahasa lain juga digunakan.",
+  "package.globe_basics": "Peta Singe: Dasar-dasar bola dunia",
+  "package.globe_basics_name": "Dasar-dasar bola dunia",
+  "package.globe_basics_about": "Benua, samudra, dan garis-garis bola dunia: khatulistiwa, kutub, belahan bumi, serta lintang dan bujur, di bola dunia yang berputar.",
+  "menu.globe_skills_heading": "Bola dunia dan keterampilan peta",
+  "menu.finish_globe_basics": "Capai target dengan tujuh atau enam benua, lima samudra, dan setiap permainan Garis-garis bola dunia.",
+  "menu.finish_globe_basics_done": "Kamu mencapai target untuk benua, samudra, dan setiap permainan Garis-garis bola dunia."
 }

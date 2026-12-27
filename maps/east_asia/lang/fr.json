@@ -1,15 +1,15 @@
 {
   "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
   "name": "Japon, Corée et Taïwan",
-  "blurb": "Trouvez les pays du Japon, de la péninsule coréenne et de Taïwan et leurs voisins, puis leurs régions et leurs plus grandes villes",
+  "blurb": "Trouve les pays du Japon, de la péninsule coréenne et de Taïwan et leurs voisins, puis leurs régions et leurs plus grandes villes",
   "variants": {
     "east_asia": {
       "name": "Japon, Corée et Taïwan : pays",
-      "blurb": "Trouvez le Japon, les deux Corées, Taïwan et leurs voisins"
+      "blurb": "Trouve le Japon, les deux Corées, Taïwan et leurs voisins"
     },
     "east_asia_regions": {
       "name": "Japon, Corée et Taïwan : régions",
-      "blurb": "Trouvez les 26 régions, puis la plus grande ville de chacune"
+      "blurb": "Trouve les 26 régions, puis la plus grande ville de chacune"
     }
   },
   "regions": {

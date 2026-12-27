@@ -1,6 +1,6 @@
 {
   "name": "États-Unis",
-  "blurb": "Trouvez les 50 états, D.C. et 5 territoires",
+  "blurb": "Trouve les 50 états, D.C. et 5 territoires",
   "credit": "Limites : U.S. Census Bureau (domaine public). L'Alaska, Hawaï et les territoires sont rapprochés et redimensionnés, et Washington D.C. est agrandi.",
   "regions": {
     "American Samoa": {

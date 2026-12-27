@@ -1,10 +1,10 @@
 {
   "name": "Plaques tectoniques",
-  "blurb": "Découvrez les plaques en lesquelles se brise l'enveloppe de la Terre, puis trouvez-les sur le globe.",
+  "blurb": "Découvre les plaques en lesquelles se brise l'enveloppe de la Terre, puis trouve-les sur le globe.",
   "credit": "Plaques : le modèle PB2002 (Peter Bird, 2003), par Hugo Ahlenius, Nordpil (Open Data Commons Attribution License, github.com/fraxen/tectonicplates) ; chaque petite plaque est réunie à la plaque avec laquelle on la compte d'habitude. Terres : Natural Earth (domaine public). Dessiné sur un globe avec d3-geo.",
   "learn": {
-    "heading": "Choisissez les plaques",
-    "intro": "L'enveloppe de la Terre est brisée en morceaux appelés plaques tectoniques, qui bougent très lentement. Les listes ne sont pas d'accord : certaines ne comptent que les grandes, d'autres des dizaines. Choisissez les plaques majeures, ou les plaques majeures et mineures ensemble.",
+    "heading": "Choisis les plaques",
+    "intro": "L'enveloppe de la Terre est brisée en morceaux appelés plaques tectoniques, qui bougent très lentement. Les listes ne sont pas d'accord : certaines ne comptent que les grandes, d'autres des dizaines. Choisis les plaques majeures, ou les plaques majeures et mineures ensemble.",
     "headings": {
       "a": "Ce qu’elle porte",
       "b": "Comment elle bouge",

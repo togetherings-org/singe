@@ -692,13 +692,25 @@ def lines_map():
     lines = [('LN_EQU', parallel(0)), ('LN_TCN', parallel(23.436)), ('LN_TCP', parallel(-23.436)),
              ('LN_ARC', parallel(66.563)), ('LN_ANT', parallel(-66.563)),
              ('LN_PRM', LineString([(0, y) for y in range(-90, 91)])), ('LN_IDL', unwrap(idl))]
+    # The Hemispheres box: the globe in four quarters, split by the Equator, the Prime Meridian, and the 180th meridian
+    # (drawn under the lines, so a line is clicked before the quarter it lies on)
+    for pid, b in [('HE_NE', (0, 0, 180, 90)), ('HE_NW', (-180, 0, 0, 90)), ('HE_SE', (0, -90, 180, 0)), ('HE_SW', (-180, -90, 0, 0))]:
+        m.area(pid, box(*b), 'quarter', tol=0.0, min_area=0.0, densify=2.0)
+    meridian = lambda lon: LineString([(lon, y) for y in range(-90, 91)])
     for pid, g in lines:
         m.line(pid, g, 'gridline', tol=0.0, min_len=0.0)
+    m.line('LN_180', meridian(180), 'gridline', tol=0.0, min_len=0.0)
+    # The Latitude and longitude box: every 30 degrees (the Equator and the Prime Meridian are the first box's)
+    for lat in (30, 60, -30, -60):
+        m.line('LA_%d%s' % (abs(lat), 'N' if lat > 0 else 'S'), parallel(lat), 'gridline grid30', tol=0.0, min_len=0.0)
+    for lon in (30, 60, 90, 120, 150, -30, -60, -90, -120, -150):
+        m.line('LO_%d%s' % (abs(lon), 'E' if lon > 0 else 'W'), meridian(lon), 'gridline grid30', tol=0.0, min_len=0.0)
     m.point('PO_N', Point(0, 90), 'pole', 1.5)
     m.point('PO_S', Point(0, -90), 'pole', 1.5)
     write('lines', 'Lines on the globe',
-          'Sources: the International Date Line and the land: Natural Earth 5.1.2 (public domain); the parallels and the\n'
-          '   Prime Meridian are drawn from their latitudes and longitudes (the tropics and polar circles for 2025).', d)
+          'Sources: the International Date Line and the land: Natural Earth 5.1.2 (public domain); the parallels, the\n'
+          '   meridians, and the four quarters (the hemispheres) are drawn from their latitudes and longitudes (the tropics and\n'
+          '   polar circles for 2025).', d)
 
 
 if __name__ == '__main__':

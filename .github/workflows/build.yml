@@ -35,7 +35,7 @@ permissions:
 jobs:
   kit:
     name: Kit
-    uses: togetherings-org/edugame-kit/.github/workflows/game.yml@v0.11.1
+    uses: togetherings-org/edugame-kit/.github/workflows/game.yml@v0.11.2
     with:
       # The spreadsheets for translators are up to date (docs/LANGUAGES.md)
       tests: python tools/english_words.py --check && edugame review . --check

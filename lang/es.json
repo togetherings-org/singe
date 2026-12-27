@@ -199,6 +199,8 @@
   "board.biomes_forests": "Mundo: bosques y hielo",
   "board.biomes_all": "Mundo: todos los desiertos, bosques y hielo",
   "board.lines": "Líneas del globo",
+  "board.lines_hemispheres": "Líneas del globo: hemisferios",
+  "board.lines_latlong": "Líneas del globo: latitud y longitud",
   "board.north_america_north": "América del Norte: Canadá, Estados Unidos y México",
   "board.north_america_north_capitals": "América del Norte: Canadá, Estados Unidos y México: capitales",
   "board.north_america_north_flags": "América del Norte: Canadá, Estados Unidos y México: banderas",
@@ -264,7 +266,7 @@
   "package.world_about": "Los países del mundo, cada territorio e isla, y los lugares que no son países de la ONU.",
   "package.physical_world": "Mapas Singe: Mundo físico",
   "package.physical_world_name": "Mundo físico",
-  "package.physical_world_about": "Los continentes, las placas tectónicas, los océanos, los mares y las costas, los ríos y los lagos, las montañas y el relieve, los desiertos, bosques y biomas, y las líneas del globo, en un globo que gira.",
+  "package.physical_world_about": "Las placas tectónicas, los mares y las costas, los ríos y los lagos, las montañas y el relieve, y los desiertos, bosques y biomas, en un globo que gira.",
   "package.north_america": "Mapas Singe: América del Norte",
   "package.north_america_name": "Países de América del Norte",
   "package.north_america_about": "Los países de América del Norte por región (América del Norte, América Central, las Antillas Mayores y el archipiélago de las Lucayas, y las Antillas Menores), todo el continente y cada país y territorio.",
@@ -391,5 +393,11 @@
   "menu.group_east_asia_practice_about": "Los seis países y sus banderas, para prepararte para las regiones.",
   "menu.group_east_asia_review": "Repaso final",
   "menu.group_east_asia_review_about": "Las 26 regiones y sus ciudades más grandes.",
-  "prompt.practice_languages": "Aprender: la principal lengua oficial de cada lugar. También se hablan muchas otras lenguas."
+  "prompt.practice_languages": "Aprender: la principal lengua oficial de cada lugar. También se hablan muchas otras lenguas.",
+  "package.globe_basics": "Mapas Singe: Lo básico del globo",
+  "package.globe_basics_name": "Lo básico del globo",
+  "package.globe_basics_about": "Los continentes, los océanos y las líneas del globo: el ecuador, los polos, los hemisferios, y la latitud y la longitud, en un globo que gira.",
+  "menu.globe_skills_heading": "El globo y los mapas",
+  "menu.finish_globe_basics": "Alcanza la meta con siete o seis continentes, cinco océanos y cada juego de Líneas del globo.",
+  "menu.finish_globe_basics_done": "Has alcanzado la meta en los continentes, los océanos y cada juego de Líneas del globo."
 }

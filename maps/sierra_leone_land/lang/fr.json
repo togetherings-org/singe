@@ -1,6 +1,6 @@
 {
   "name": "Sierra Leone : relief et montagnes",
-  "blurb": "Trouvez les régions naturelles, les chaînes de montagnes et les plus hauts sommets",
+  "blurb": "Trouve les régions naturelles, les chaînes de montagnes et les plus hauts sommets",
   "credit": "Altitudes : Copernicus GLO-90 (Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved). Chaînes de montagnes vérifiées avec l'inventaire des montagnes GMBA v2 (Snethlage et al., 2022 ; CC BY 4.0). Côte : Sierra Leone - Subnational Administrative Boundaries (COD-AB), Gouvernement de la Sierra Leone / OCHA / ITOS, via la Humanitarian Data Exchange. Licence : CC BY-IGO. Tracé par Cartes Singe à partir des altitudes : les limites des régions sont lissées et approximatives.",
   "regions": {
     "Coastal swamps": {

@@ -40,6 +40,7 @@
     credit: 'Limits of the seas and oceans: International Hydrographic Organization, Limits of Oceans and Seas (1953), digitized by Rainer Sieger, PANGAEA (CC BY 3.0). Land: Natural Earth (public domain). Drawn on a globe with d3-geo. The Southern Ocean is the water south of 60° S. Where the Southern Ocean is not counted, its water goes to the ocean north of it, divided at Cape Horn, Cape Agulhas, and Tasmania.',
     learn_first: true,
     default_model: '5',
+    finish: { any: ['5'] },   // (Globe basics: five oceans finishes this map)
     rotate: [-20, -10],
     pass_accuracy: { regions: 100 },
     skip: true,

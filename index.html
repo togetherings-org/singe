@@ -318,6 +318,13 @@
   svg.globe .region.off.gline.river { stroke: var(--river-off); stroke-width: 1.6; }
   svg.globe .region.off.lakeplace { fill: var(--river-off); stroke: none; }
   svg.globe .region.off.range { fill: var(--range-q); fill-opacity: .5; stroke: none; }
+  /* the guides in Lines on the globe's Hemispheres and Latitude and longitude boxes (the Equator, the Prime Meridian, and
+     the 180th meridian): dashed, so they don't look like the lines asked about */
+  svg.globe .region.off.gline.gridline { stroke: var(--grid-q); stroke-width: 1.6; stroke-dasharray: 6 4; }
+  /* the four quarters of the Hemispheres box: see-through, so the land shows under them */
+  svg.globe .region.quarter { fill-opacity: .4; stroke-width: 1; }
+  svg.globe .region.quarter:not(.done):not(.wrong):not(.hint) { fill: var(--water-q); }
+  svg.globe .region.quarter.hover:not(.done):not(.wrong):not(.hint), svg.globe .region.quarter.kbd:not(.done):not(.wrong):not(.hint) { fill: var(--land-hover); fill-opacity: .6; }
   svg.globe .region.biome.rockice { fill: var(--off); }
   svg.globe .region.bio-1:not(.done):not(.wrong):not(.hint) { fill: url(#bio1); }
   svg.globe .region.bio-2:not(.done):not(.wrong):not(.hint) { fill: url(#bio2); }

@@ -1,7 +1,7 @@
 {
   "_draft": true,
   "name": "Linhas do globo",
-  "blurb": "O equador, os trópicos, os círculos polares, o meridiano de Greenwich, a linha de data e os polos.",
+  "blurb": "O equador, os trópicos, os círculos polares, o meridiano de Greenwich, a linha internacional de data e os polos; os hemisférios; e as linhas de latitude e longitude.",
   "learn": {
     "heading": "Linhas do globo",
     "headings": {
@@ -36,6 +36,60 @@
     },
     "South Pole": {
       "name": "Polo Sul"
+    },
+    "Northern and Eastern Hemispheres": {
+      "name": "Hemisférios norte e leste"
+    },
+    "Northern and Western Hemispheres": {
+      "name": "Hemisférios norte e oeste"
+    },
+    "Southern and Eastern Hemispheres": {
+      "name": "Hemisférios sul e leste"
+    },
+    "Southern and Western Hemispheres": {
+      "name": "Hemisférios sul e oeste"
+    },
+    "30°N": {
+      "name": "30° N"
+    },
+    "30°S": {
+      "name": "30° S"
+    },
+    "60°N": {
+      "name": "60° N"
+    },
+    "60°S": {
+      "name": "60° S"
+    },
+    "30°E": {
+      "name": "30° L"
+    },
+    "30°W": {
+      "name": "30° O"
+    },
+    "60°E": {
+      "name": "60° L"
+    },
+    "60°W": {
+      "name": "60° O"
+    },
+    "90°E": {
+      "name": "90° L"
+    },
+    "90°W": {
+      "name": "90° O"
+    },
+    "120°E": {
+      "name": "120° L"
+    },
+    "120°W": {
+      "name": "120° O"
+    },
+    "150°E": {
+      "name": "150° L"
+    },
+    "150°W": {
+      "name": "150° O"
     }
   },
   "models": {
@@ -43,6 +97,16 @@
       "title": "Linhas e polos",
       "short": "linhas e polos",
       "add": "Linhas e polos"
+    },
+    "hemispheres": {
+      "title": "Hemisférios",
+      "short": "hemisférios",
+      "add": "Os quatro hemisférios"
+    },
+    "latlong": {
+      "title": "Latitude e longitude",
+      "short": "latitude e longitude",
+      "add": "A cada 30 graus"
     }
   }
 }

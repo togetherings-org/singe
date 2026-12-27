@@ -197,6 +197,8 @@
   "board.biomes_forests": "Dunia: misitu na barafu",
   "board.biomes_all": "Dunia: majangwa, misitu na barafu yote",
   "board.lines": "Mistari ya dunia",
+  "board.lines_hemispheres": "Mistari ya tufe: nusutufe",
+  "board.lines_latlong": "Mistari ya tufe: latitudo na longitudo",
   "board.north_america_north": "Amerika Kaskazini: Kanada, Marekani na Meksiko",
   "board.north_america_north_capitals": "Amerika Kaskazini: Kanada, Marekani na Meksiko: miji mikuu",
   "board.north_america_north_flags": "Amerika Kaskazini: Kanada, Marekani na Meksiko: bendera",
@@ -262,7 +264,7 @@
   "package.world_about": "Nchi za dunia, kila eneo na kisiwa, na mahali ambapo si nchi za Umoja wa Mataifa.",
   "package.physical_world": "Ramani za Singe: Dunia ya asili",
   "package.physical_world_name": "Dunia ya asili",
-  "package.physical_world_about": "Mabara, mabamba ya dunia, bahari kuu, bahari na pwani, mito na maziwa, milima na maumbo ya ardhi, majangwa, misitu na biomu, na mistari ya dunia, kwenye tufe linalozunguka.",
+  "package.physical_world_about": "Mabamba ya dunia, bahari na pwani, mito na maziwa, milima na maumbo ya ardhi, na majangwa, misitu na biomu, kwenye tufe linalozunguka.",
   "package.north_america": "Ramani za Singe: Amerika Kaskazini",
   "package.north_america_name": "Nchi za Amerika Kaskazini",
   "package.north_america_about": "Nchi za Amerika Kaskazini kwa kanda (Amerika Kaskazini, Amerika ya Kati, Antili Kubwa na Funguvisiwa la Lucaya, na Antili Ndogo), bara zima, na kila nchi na eneo.",
@@ -415,5 +417,11 @@
   "menu.group_east_asia_practice_about": "Nchi sita na bendera zao, ili kujiandaa kwa mikoa.",
   "menu.group_east_asia_review": "Marudio ya mwisho",
   "menu.group_east_asia_review_about": "Mikoa 26 na miji yake mikubwa zaidi.",
-  "prompt.practice_languages": "Jifunze: lugha kuu rasmi ya kila mahali. Lugha nyingine nyingi huzungumzwa pia."
+  "prompt.practice_languages": "Jifunze: lugha kuu rasmi ya kila mahali. Lugha nyingine nyingi huzungumzwa pia.",
+  "package.globe_basics": "Ramani za Singe: Misingi ya tufe",
+  "package.globe_basics_name": "Misingi ya tufe",
+  "package.globe_basics_about": "Mabara, bahari kuu na mistari ya tufe: ikweta, ncha za dunia, nusutufe, na latitudo na longitudo, kwenye tufe linalozunguka.",
+  "menu.globe_skills_heading": "Tufe na ujuzi wa ramani",
+  "menu.finish_globe_basics": "Fikia lengo kwa mabara saba au sita, bahari kuu tano na kila mchezo wa Mistari ya tufe.",
+  "menu.finish_globe_basics_done": "Umefikia lengo kwa mabara, bahari kuu na kila mchezo wa Mistari ya tufe."
 }

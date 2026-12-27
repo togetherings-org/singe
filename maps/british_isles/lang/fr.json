@@ -1,6 +1,6 @@
 {
   "name": "Îles Britanniques",
-  "blurb": "Trouvez les nations, les îles et les dépendances de la Couronne de Grande-Bretagne et d'Irlande",
+  "blurb": "Trouve les nations, les îles et les dépendances de la Couronne de Grande-Bretagne et d'Irlande",
   "credit": "Limites : Natural Earth 5.1.2 (domaine public, naturalearthdata.com) ; la Cornouailles d'après sa limite de niveau 1. Drapeaux : Wikipédia (domaine public).",
   "regions": {
     "England": {

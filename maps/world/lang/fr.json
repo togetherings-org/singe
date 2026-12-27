@@ -1,19 +1,19 @@
 {
   "name": "Monde",
-  "blurb": "Trouvez les pays du monde",
+  "blurb": "Trouve les pays du monde",
   "credit": "Limites et capitales : Natural Earth (domaine public, naturalearthdata.com). Les frontières suivent les lignes de fait de Natural Earth. Les petits pays sont marqués par des cercles, et les Caraïbes et les îles du Pacifique sont montrées agrandies dans les cadres sous la carte.",
   "variants": {
     "world": {
       "name": "Monde : pays de l'ONU",
-      "blurb": "Trouvez les 193 pays membres de l'ONU, plus la Cité du Vatican et la Palestine"
+      "blurb": "Trouve les 193 pays membres de l'ONU, plus la Cité du Vatican et la Palestine"
     },
     "world_all": {
       "name": "Monde : tous les pays, territoires et îles",
-      "blurb": "Trouvez chaque pays, territoire et île du monde"
+      "blurb": "Trouve chaque pays, territoire et île du monde"
     },
     "world_other": {
       "name": "Monde : territoires et autres lieux",
-      "blurb": "Trouvez les lieux de la carte de tous les pays et territoires qui ne sont pas des pays de l'ONU"
+      "blurb": "Trouve les lieux de la carte de tous les pays et territoires qui ne sont pas des pays de l'ONU"
     }
   },
   "insets": {

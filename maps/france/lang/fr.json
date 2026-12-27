@@ -1,6 +1,6 @@
 {
   "name": "France",
-  "blurb": "Trouvez les 18 régions de France, outre-mer compris",
+  "blurb": "Trouve les 18 régions de France, outre-mer compris",
   "credit": "Limites : Natural Earth 5.1.2 (domaine public, naturalearthdata.com), ses départements regroupés en régions. Les régions d'outre-mer sont rapprochées et redimensionnées.",
   "regions": {
     "Brittany": {
