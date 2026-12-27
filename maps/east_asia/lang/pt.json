@@ -4,10 +4,12 @@
   "blurb": "Encontre os países do Japão, da península da Coreia e de Taiwan e seus vizinhos, e depois suas regiões e maiores cidades",
   "variants": {
     "east_asia": {
-      "name": "Japão, Coreia e Taiwan"
+      "name": "Japão, Coreia e Taiwan: países",
+      "blurb": "Encontra o Japão, as duas Coreias, Taiwan e os seus vizinhos"
     },
     "east_asia_regions": {
-      "name": "Japão, Coreia e Taiwan: regiões"
+      "name": "Japão, Coreia e Taiwan: regiões",
+      "blurb": "Encontra as 26 regiões e depois a maior cidade de cada uma"
     }
   },
   "regions": {

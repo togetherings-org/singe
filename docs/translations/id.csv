@@ -262,7 +262,10 @@ lang/id.json,package.south_america_name,South American countries,Negara-negara A
 lang/id.json,package.south_america_about,"South America's countries by region (the Caribbean coast, Amazonia, and the Southern Cone), the whole continent, and every country and territory.","Negara-negara Amerika Selatan per kawasan (pantai Karibia, Amazonia, dan Kerucut Selatan), seluruh benua, dan setiap negara dan wilayah.",,
 lang/id.json,package.sierra_leone,Singe Maps: Sierra Leone,Peta Singe: Sierra Leone,,
 lang/id.json,package.sierra_leone_name,Sierra Leone,Sierra Leone,,
-lang/id.json,package.sierra_leone_about,"Sierra Leone's 18 districts, its coast, rivers, and lakes, and its land and mountains.","18 distrik Sierra Leone, pantai, sungai, dan danaunya, serta daratan dan pegunungannya.",,
+lang/id.json,package.sierra_leone_about,Sierra Leone's 18 districts and their capitals.,18 distrik Sierra Leone dan ibu kotanya.,,
+lang/id.json,package.sierra_leone_physical,Singe Maps: Physical Sierra Leone,Peta Singe: Sierra Leone fisik,,
+lang/id.json,package.sierra_leone_physical_name,Physical Sierra Leone,Sierra Leone fisik,,
+lang/id.json,package.sierra_leone_physical_about,"Sierra Leone's coast, rivers, and lakes, and its land and mountains.","Pantai, sungai, dan danau Sierra Leone, serta daratan dan pegunungannya.",,
 lang/id.json,package.us,Singe Maps: United States,Peta Singe: Amerika Serikat,,
 lang/id.json,package.us_name,United States,Amerika Serikat,,
 lang/id.json,package.us_about,"The 50 states, D.C. and 5 territories.","50 negara bagian, D.C., dan 5 wilayah.",,
@@ -274,6 +277,7 @@ lang/id.json,package.france_name,France,Prancis,,
 lang/id.json,package.france_about,"The 18 regions of France, overseas regions included.","18 region Prancis, termasuk region seberang laut.",,
 lang/id.json,menu.world_heading,Countries of the world,Negara-negara dunia,,"On the website only: the heading of the first card of the menu, which lists the sets of the continents' and the World's countries."
 lang/id.json,menu.countries_heading,Country maps,Peta negara,,"On the website only: the heading of the third card of the menu, which lists the maps of single countries (each card has its own ""x of y done"")."
+lang/id.json,menu.physical_countries_heading,Physical country maps,Peta fisik negara,,"On the website only: the heading of the fourth card of the menu, which lists the physical maps of single countries (rivers, coasts, land, and mountains)."
 lang/id.json,menu.physical_heading,Physical geography,Geografi fisik,,"On the website only: the heading of the second card of the menu, which lists the physical maps (the globe maps of the land and the water)."
 lang/id.json,kit.menu,Sets of maps,Kumpulan peta,,"On the website only: the link at the start of the header back to the page listing the sets of maps (the kit's word, ""Menu"" by default). Not the game's own map menu."
 lang/id.json,kit.get_code_link,Singe Maps' code,Kode {game},,
@@ -365,12 +369,21 @@ lang/id.json,menu.group_review_about,All the parts together.,Semua bagian bersam
 lang/id.json,menu.group_extra,Extra,Tambahan,,
 lang/id.json,menu.group_extra_about,More to explore after the final review.,Lebih banyak untuk dijelajahi setelah ulasan akhir.,,
 lang/id.json,menu.needed,Needed to finish,Diperlukan untuk selesai,,On the final review's main button: this game finishes the set.
-lang/id.json,menu.optional,Optional,Opsional,,Beside the Capitals and Flags buttons: they don't count towards finishing.
+lang/id.json,menu.optional,More,Lainnya,,"Beside the Capitals and Flags buttons (more games on the same map): they don't count towards finishing. Short, and not ""Extra"", which is a group of maps."
 lang/id.json,menu.sources,Where these maps come from,Asal peta-peta ini,,At the bottom of the menu: opens the list of the maps' sources.
 lang/id.json,keys.k_views,"1, 2, 3","1, 2, 3",,
 lang/id.json,keys.t_views,In Learn: show another of its pages,Di Belajar: tampilkan halaman lainnya,,"Learn has a page for each game: Countries, Capitals, and Flags."
 lang/id.json,keys.k_play,P,P,,
 lang/id.json,keys.t_play,In Learn: play the game,Di Belajar: main,,
+lang/id.json,menu.finish_how_one,Reach {pct}% in {mode}.,Capai {pct}% pada {mode}.,,"In ""To finish this set"", for a set of one map (a country's): no final review to name. _each: a set where every map is needed, in the same game (Sierra Leone: physical)."
+lang/id.json,menu.finished_how_one,You reached {pct}% in {mode}.,Kamu mencapai {pct}% pada {mode}.,,
+lang/id.json,menu.finish_how_each,Reach {pct}% in {mode} on each map.,Capai {pct}% pada {mode} di setiap peta.,,
+lang/id.json,menu.finished_how_each,You reached {pct}% in {mode} on each map.,Kamu mencapai {pct}% pada {mode} di setiap peta.,,
+lang/id.json,menu.group_east_asia_practice,Practice,Latihan,,"Japan, Korea, and Taiwan's menu: its two groups (headings, and a line under each), in place of the continents' words."
+lang/id.json,menu.group_east_asia_practice_about,"The six countries and their flags, to get ready for the regions.","Enam negara dan benderanya, untuk bersiap menghadapi wilayah.",,
+lang/id.json,menu.group_east_asia_review,Final review,Ulasan akhir,,
+lang/id.json,menu.group_east_asia_review_about,The 26 regions and their biggest cities.,26 wilayah dan kota terbesarnya.,,
+lang/id.json,prompt.practice_languages,Learn: each place's main official language. Many other languages are spoken too.,Belajar: bahasa resmi utama setiap tempat. Banyak bahasa lain juga digunakan.,,"Learn's Languages page (the Guianas), where each place's language is written on it."
 lang/id.json,_names [Singe],Singe,,,"Agreed name (Game): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/id.json,_names [Studies in Geography],Studies in Geography,,,"Agreed name (Game): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/id.json,_names [Sierra Leone],Sierra Leone,,,"Agreed name (Places): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
@@ -895,8 +908,10 @@ maps/continents/lang/id.json,models [15] [add],New: Madagascar,Baru: Madagaskar,
 maps/east_asia/lang/id.json,name,"Japan, Korea, and Taiwan","Jepang, Korea, dan Taiwan",,
 maps/east_asia/lang/id.json,blurb,"Find the countries of Japan, the Korean Peninsula, and Taiwan, and their neighbours, then their regions and biggest cities","Temukan negara Jepang, Semenanjung Korea, dan Taiwan beserta tetangganya, lalu wilayah dan kota terbesarnya",,
 maps/east_asia/lang/id.json,credit,"Boundaries: Natural Earth 5.1.2 (public domain, naturalearthdata.com); Yanbian and Changbai from geoBoundaries (PDDL), Kaesong from geoBoundaries (CC BY 3.0 IGO, WFP and OCHA), both at geoboundaries.org. Flags: Wikipedia (public domain).",,,Where the map's data comes from. Names of organizations stay as they are.
-maps/east_asia/lang/id.json,variants [east_asia] [name],"Japan, Korea, and Taiwan","Jepang, Korea, dan Taiwan",,
+maps/east_asia/lang/id.json,variants [east_asia] [name],"Japan, Korea, and Taiwan: countries","Jepang, Korea, dan Taiwan: negara",,
+maps/east_asia/lang/id.json,variants [east_asia] [blurb],"Find Japan, the two Koreas, Taiwan, and their neighbours","Temukan Jepang, kedua Korea, Taiwan, dan tetangganya",,
 maps/east_asia/lang/id.json,variants [east_asia_regions] [name],"Japan, Korea, and Taiwan: regions","Jepang, Korea, dan Taiwan: wilayah",,
+maps/east_asia/lang/id.json,variants [east_asia_regions] [blurb],"Find the 26 regions, then the biggest city of each","Temukan 26 wilayah, lalu kota terbesar masing-masing",,
 maps/east_asia/lang/id.json,regions [Japan] [name],Japan,Jepang,,A blank name or capital is the same as in English: fill it in only if your language writes it another way. A blank note shows in English in the game.
 maps/east_asia/lang/id.json,regions [Japan] [info],"An island country of four main islands (Honshu, Hokkaido, Kyushu, and Shikoku) and thousands of smaller ones. Its capital is Tokyo. Japan claims the southern Kuril Islands, which it calls the Northern Territories and which Russia has held since 1945, and the Liancourt Rocks (Takeshima), held by South Korea.",,,A blank name or capital is the same as in English: fill it in only if your language writes it another way. A blank note shows in English in the game.
 maps/east_asia/lang/id.json,regions [South Korea] [name],South Korea,Korea Selatan,,A blank name or capital is the same as in English: fill it in only if your language writes it another way. A blank note shows in English in the game.

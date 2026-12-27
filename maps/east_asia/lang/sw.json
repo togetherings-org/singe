@@ -4,10 +4,12 @@
   "blurb": "Tafuta nchi za Japani, rasi ya Korea na Taiwan na majirani zao, kisha maeneo na miji mikubwa",
   "variants": {
     "east_asia": {
-      "name": "Japani, Korea na Taiwan"
+      "name": "Japani, Korea na Taiwan: nchi",
+      "blurb": "Tafuta Japani, Korea mbili, Taiwan na majirani zao"
     },
     "east_asia_regions": {
-      "name": "Japani, Korea na Taiwan: maeneo"
+      "name": "Japani, Korea na Taiwan: maeneo",
+      "blurb": "Tafuta mikoa 26, kisha mji mkubwa zaidi wa kila mmoja"
     }
   },
   "regions": {

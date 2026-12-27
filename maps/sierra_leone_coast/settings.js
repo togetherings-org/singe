@@ -20,6 +20,8 @@
   marker_px: 16,
   pass_accuracy: { regions: 80 },
   skip: true,
+  image: 'maps/sierra_leone/flag.svg',   // (on its menu card: the set's flag)
+  group: 'review', required: ['regions'],   // (each of the set's two maps is needed to finish it)
   modes: { practice: true, regions: true, capitals: false, flags: false },
   mode_labels: { regions: 'mode.places' },
   regions: {

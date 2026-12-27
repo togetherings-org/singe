@@ -127,13 +127,23 @@ another round stays finished in Kolibri and on the website; its menu shows what 
 ## The menu in groups
 Maps with a `group` ('practice', 'review', or 'extra') give their set a menu in groups: at the top, what finishes the set;
 then **Practice** (a part of the continent each), **Final review**, and **Extra** (with territories too). The World has no
-Practice. On each map's card:
+Practice. Every set has this menu now, the country maps too:
 
-- a small map shows which part of the continent it is (`maps/<map>/small.js`; tiny places are dots);
+- **A country's set** (France, the British Isles, the United States, the Guianas, Sierra Leone) is one map, `group:
+  'review', required: ['regions']`: one card and no group heading (a set whose maps are all in the final review has none),
+  and the box at the top says "Reach 80% in States." Physical Sierra Leone has two such maps, both needed: "... on each map."
+- **Japan, Korea, and Taiwan** has Practice (its countries) and Final review (its regions, which alone finish the set), with
+  its own words under each heading: a package's `"groups": {"practice": "menu.group_east_asia_practice", ...}` in
+  `edugame.json` names the words for a heading (the same key with `_about` is the line under it).
+
+On each map's card:
+
+- a small map shows which part of the continent it is (`maps/<map>/small.js`; tiny places are dots), or, on a country's map,
+  its `image` (the set's flag, the picture its set has on the website's menu);
 - its main game (Countries) has a big button: its number in a circle (the key that opens it), or the badge once its goal is
   reached, its goal, its best result, and how many times it
   was played. "Next", in gold, is on the first map of Practice, then Final review, whose goal isn't reached;
-- its other games are smaller, after "Optional", with only their best result.
+- its other games are smaller, after "More" (short, and not "Extra", which is a group of maps), with only their best result.
 
 `group` is where a map is shown; `required` is what finishes the set; `pass_accuracy` is a game's goal. They're
 separate: a practice map has a goal, and isn't needed to finish.
@@ -145,9 +155,13 @@ the small Learn button beside it opens Learn. Learn has a page for each game, wi
 - Countries: the places, with circles round the small ones, and no capitals;
 - Capitals: the capitals' circles, and none for small places. Pointing at one says the capital's name;
 - Flags: every place's flag, all of them showing at once, none on top of another ("Circles and flags", below). Pointing at a
-  flag lights up its place, and a click opens the place's box, like a click on the place.
+  flag lights up its place, and a click opens the place's box, like a click on the place;
+- Languages (the Guianas): each place's main official language written on it (`placeLangs`), and Learn's line says that
+  many other languages are spoken too;
+- Major cities (Japan, Korea, and Taiwan) is the Capitals page under its own name. A map with one game has one page, with
+  no buttons to change page.
 
-A place's box is the same on all three: its name, capital, flag, and notes (`placeInfo`). Keys: 1, 2, and 3 change page,
+A place's box is the same on all three: its name, capital, flag, and notes (`placeInfo`). Keys: 1, 2, 3 (and 4) change page,
 P (or J) plays.
 
 ## Circles and flags

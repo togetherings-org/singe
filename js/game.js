@@ -604,6 +604,8 @@
     regions: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M4 7l5-3 6 2 5-2-1 7 1 6-6 3-5-2-6 1 2-6z"/><path d="M10 4.5l1 6-6 2.5M11 10.500l8 .5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
     capitals: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#fffdf8" stroke="#0f2942" stroke-width="2"/><path fill="#0f2942" d="M12 5.500l1.700 4.200 4.500.3-3.500 2.900 1.100 4.400L12 14.900l-3.800 2.400 1.100-4.400L5.800 10l4.500-.3z"/></svg>',
     flags: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2v21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M6 3.500c4-2 7 2 14 0v10c-7 2-10-2-14 0z" fill="#d55e00" stroke="#0f2942" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+    // a speech bubble: the Languages game (the Guianas)
+    languages: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fffdf8" stroke="#0f2942" stroke-width="2" stroke-linejoin="round" d="M4 3.500h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-5 4.500v-4.500H4a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2z"/><path d="M6.500 8.500h11M6.500 12.500h7" stroke="#0f2942" stroke-width="2" stroke-linecap="round"/></svg>',
     flame: '<svg viewBox="0 0 20 28" aria-hidden="true"><path fill="#f59420" d="M10 0c1 5 7 8 8 15 1 8-4 12-8 12S1 23 2 15c.4-3 2-4 3-6 1 1 1 3 2 3 3-3 1-8 3-12z"/><path fill="#fff0a8" d="M10 13c1 3 4 4 3.500 8-.3 3-2 4-3.500 4s-3.500-1-3.500-4c0-3 3-4 3.500-8z"/></svg>'
   };
   function addIcon(node, name) { if (ICONS[name]) node.insertAdjacentHTML('afterbegin', ICONS[name]); }
@@ -783,13 +785,20 @@
      button opens Learn, for that game, until the game has been played once (whatever the result). After that it opens
      the game, and a small Learn button beside it opens Learn. docs/GUIDE.md, "The menu in groups", explains it. */
   var GROUPS = ['practice', 'review', 'extra'];
+  // How "To finish this set" says it: "in the final review" when there's a practice group before it; with no other group,
+  // "Reach 80% in Districts." (one map) or "... on each map." (every map needed, in the same game).
+  function finishWords(need) {
+    if (MAPS.some(function (m) { return m.group && m.group !== 'review'; })) return '';
+    var same = need.every(function (x) { return x.mode === need[0].mode && goalFor(x.map, x.mode) === goalFor(need[0].map, need[0].mode); });
+    return need.length === 1 ? '_one' : same && need.length === MAPS.length ? '_each' : '';
+  }
   function buildGroups(list) {
     var need = requiredGames(), done = setFinished(), hasPractice = MAPS.some(function (m) { return m.group === 'practice'; });
     list.className = 'groups';
     if (need.length) {
       var top = el('div', 'finish' + (done ? ' ok' : '')), words = el('div');   // (its badge is grey until it's won)
       words.appendChild(el('b', '', tr(done ? 'menu.finished_title' : 'menu.finish_title')));
-      words.appendChild(el('span', '', tr(done ? 'menu.finished_how' : 'menu.finish_how',
+      words.appendChild(el('span', '', tr((done ? 'menu.finished_how' : 'menu.finish_how') + finishWords(need),
         { pct: goalFor(need[0].map, need[0].mode), mode: modeLabel(need[0].mode, need[0].map) })));
       var won = look.badge();
       if (!done) won.classList.add('eg-still');         // (still to be won)
@@ -805,16 +814,28 @@
       var maps = MAPS.filter(function (m) { return (m.group || 'practice') === group; });
       if (!maps.length) return;
       var sec = el('section', 'mapGroup'), head = el('div', 'groupTop');
-      head.appendChild(el('h3', '', tr('menu.group_' + group)));
+      // a set whose maps are all in one group, the final review (a country's map), has no heading: there's nothing to tell apart
+      if (group === 'review' && MAPS.every(function (m) { return m.group === 'review'; })) {
+        maps.forEach(function (m) { sec.appendChild(groupCard(m, m === next, ++number)); });
+        list.appendChild(sec);
+        return;
+      }
+      head.appendChild(el('h3', '', tr(groupWord(group))));
       if (group === 'practice') {
         head.appendChild(look.progress(maps.filter(function (m) { return gameDone(m, 'regions'); }).length, maps.length));
         head.appendChild(el('span', 'groupDone', tr('menu.done', { n: maps.filter(function (m) { return gameDone(m, 'regions'); }).length, total: maps.length })));
       }
       sec.appendChild(head);
-      if (group !== 'review' || hasPractice) sec.appendChild(el('p', 'groupAbout', tr('menu.group_' + group + '_about')));
+      if (group !== 'review' || hasPractice) sec.appendChild(el('p', 'groupAbout', tr(groupWord(group) + '_about')));
       maps.forEach(function (m) { sec.appendChild(groupCard(m, m === next, ++number)); });
       list.appendChild(sec);
     });
+  }
+  // A group's heading: the set's own words if it has them ("groups" in its package's config: { practice: 'menu.group_x' }),
+  // otherwise the usual ones. Its line under it is the same key with "_about".
+  function groupWord(group) {
+    var own = EG.config.package && EG.config.package.config && EG.config.package.config.groups;
+    return (own && own[group]) || 'menu.group_' + group;
   }
   // The small map on a card (maps/<map>/small.js, drawn by tools/pictures.js): the continent, this map's places coloured.
   function smallMap(map) {
@@ -848,6 +869,12 @@
     card.setAttribute('role', 'group'); card.setAttribute('aria-labelledby', id);   // (which map a "Countries" button is for)
     var small = smallMap(map);
     if (small) card.appendChild(small);
+    else if (map.image) {                              // a country's map: its flag (the picture its set has on the website's menu)
+      var flag = el('img', 'cardFlag');
+      flag.src = map.image; flag.alt = '';
+      flag.onerror = function () { flag.parentNode.removeChild(flag); };
+      card.appendChild(flag);
+    }
     card.appendChild(name);
     card.appendChild(el('div', 'blurb', mapStr(map, 'blurb') || ''));
     langNote(card, map);
@@ -1483,6 +1510,7 @@
     function add(parent, ins) {
       placeCircles(parent, (marksShown() ? markerList(map, ins) : []).concat(capsShown() ? capList(map, ins) : []), ins);
       if (g.learn === 'flags') placeFlags(parent, map, ins);
+      if (g.learn === 'languages' && !ins) placeLangs(parent, map);
     }
     if (!g.wrap) { add(svg, null); return; }          // a flat map: capitals, and the circles of its tiny places (if any)
     add(g.tile, null);
@@ -1668,6 +1696,32 @@
       parent.appendChild(e);
       loadShape(map.regions[f.i].flag);
     });
+  }
+  // Learn's Languages page: each place's language on it, in a label in the middle of its biggest piece (sizeLangs keeps the
+  // labels the same size on screen as the map is zoomed).
+  function placeLangs(parent, map) {
+    map.regions.forEach(function (r, i) {
+      if (r.inactive || !r.language) return;
+      var spot = r.d ? flagSpot(r.d, g.view) : null;
+      if (!spot && r.mk) spot = { x: r.mk[0], y: r.mk[1] };
+      if (!spot) return;
+      var e = svgEl('g', { 'class': 'llang', 'data-i': i }), t = svgEl('text', { 'data-i': i, x: spot.x, y: spot.y });
+      t.textContent = regionStr(map, r, 'language');
+      e.appendChild(svgEl('rect', { 'data-i': i }));
+      e.appendChild(t);
+      parent.appendChild(e);
+    });
+  }
+  function sizeLangs(svg, px) {
+    var els = svg.querySelectorAll('.llang');
+    for (var k = 0; k < els.length; k++) {
+      var t = els[k].lastChild, rect = els[k].firstChild, f = 15 / px;
+      t.setAttribute('font-size', f);
+      var b = t.getBBox(), pad = f * 0.55;
+      rect.setAttribute('x', b.x - pad); rect.setAttribute('y', b.y - pad * 0.35);
+      rect.setAttribute('width', b.width + 2 * pad); rect.setAttribute('height', b.height + pad * 0.7);
+      rect.setAttribute('rx', (b.height + pad * 0.7) / 2);
+    }
   }
   function loadShape(src) {
     if (flagShape[src]) return;
@@ -1883,6 +1937,7 @@
     svg._px = px + '|' + R;
     g.circles.forEach(function (group) { if (!!group.ins === strip) layCircles(group, px); });
     if (g.learn === 'flags') sizeFlags(svg, px, strip);
+    if (g.learn === 'languages' && !strip) sizeLangs(svg, px);
     if (!g.circles.length) return;
     var els = svg.querySelectorAll('.lead, .leadDot, .mk, .cap');
     for (var k = 0; k < els.length; k++) {
@@ -2142,7 +2197,7 @@
   function drawViews() {
     var box = $('views'), games = g.learn ? learnGames(g.map) : [];
     box.innerHTML = '';
-    box.classList.toggle('hidden', !games.length);
+    box.classList.toggle('hidden', games.length < 2);       // (one game: its page needs no button of its own)
     box.setAttribute('aria-label', modeLabel('practice'));
     games.forEach(function (mode) {
       var b = el('button', mode === g.learn ? 'cur' : ''), label = modeLabel(mode, g.map);
@@ -2345,10 +2400,10 @@
   // Learn's hint. Beside the monkey in a wide window; over the map on a small screen, until the map is first touched.
   function learnHint(on) {
     if (!g.map || g.mode !== 'practice') return;
-    setFeedback(on && document.body.classList.contains('eg-small') ? tr('prompt.practice') : '', 'hintline');
+    setFeedback(on && document.body.classList.contains('eg-small') ? tr(g.learn === 'languages' ? 'prompt.practice_languages' : 'prompt.practice') : '', 'hintline');
   }
   function showPrompt() {
-    if (g.mode === 'practice') $('prompt').textContent = tr('prompt.practice');
+    if (g.mode === 'practice') $('prompt').textContent = tr(g.learn === 'languages' ? 'prompt.practice_languages' : 'prompt.practice');
     else if (g.mode === 'flags') $('prompt').textContent = tr('prompt.flag');
     else if (g.target !== undefined) {
       var tr0 = g.map.regions[g.target], isCap = g.mode === 'capitals';

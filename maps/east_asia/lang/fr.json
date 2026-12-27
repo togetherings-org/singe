@@ -4,10 +4,12 @@
   "blurb": "Trouvez les pays du Japon, de la péninsule coréenne et de Taïwan et leurs voisins, puis leurs régions et leurs plus grandes villes",
   "variants": {
     "east_asia": {
-      "name": "Japon, Corée et Taïwan"
+      "name": "Japon, Corée et Taïwan : pays",
+      "blurb": "Trouvez le Japon, les deux Corées, Taïwan et leurs voisins"
     },
     "east_asia_regions": {
-      "name": "Japon, Corée et Taïwan : régions"
+      "name": "Japon, Corée et Taïwan : régions",
+      "blurb": "Trouvez les 26 régions, puis la plus grande ville de chacune"
     }
   },
   "regions": {

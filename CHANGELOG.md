@@ -4,6 +4,23 @@ SINGE uses `major.minor.patch` version numbers. Builds made before versioning (v
 
 ## 0.7.1
 
+### The country maps catch up with the Countries of the world
+- **The same menu as the continents** for France, the British Isles, the United States, the Guianas, Sierra Leone, and Japan,
+  Korea, and Taiwan: at the top, what finishes the set; each map's main game as a big button with its number, goal, and
+  "Next", and its other games smaller beside it. A set of one map has no group heading, and says "Reach 80% in States."
+- **Each set finishes with its main game,** at 80%, as the continents do: States, Nations and islands, Guianas, Regions,
+  Districts. Before, any round that counted finished it, even one of Capitals. In Japan, Korea, and Taiwan only Regions
+  does: its countries are a practice map before it, on a card of their own (the two were one card).
+- **Learn for each game,** as on the continents: a game's button opens its own Learn page until it has been played, with a
+  page for each game and a Play button. The Guianas' Languages page writes each place's language on it, and says that many
+  other languages are spoken too; Japan, Korea, and Taiwan's countries have a Learn page now.
+- **The set's flag on each map's card,** the same picture as on the website's menu.
+- **"More", not "Optional",** beside the smaller games, on every map: shorter, and not "Extra", which is a group of maps.
+  Languages has an icon of its own, a speech bubble.
+- **Physical Sierra Leone is a set of its own** (`sierra-leone-physical`), the first under a new heading on the website's menu,
+  Physical country maps: the coast, rivers, and lakes, and the land and mountains, each needed to finish it, with a picture of
+  its own (its rivers on the land). Sierra Leone is its districts now. Results on those two maps from before aren't kept.
+
 ### A new look
 - **Singe Maps looks like its pictures:** one blue behind the page and its header, the map on paper, titles in the lettering of
   the name, and buttons and cards with gradients (gold for what comes next, green for a goal that's reached), in light and

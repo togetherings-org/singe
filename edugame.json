@@ -1010,16 +1010,12 @@
       "description": "package.sierra_leone_about",
       "files": [
         "pics/sierra-leone.svg",
-        "maps/sierra_leone/*",
-        "maps/sierra_leone_coast/*",
-        "maps/sierra_leone_land/*"
+        "maps/sierra_leone/*"
       ],
       "config": {
         "name": "package.sierra_leone_name",
         "maps": [
-          "sierra_leone",
-          "sierra_leone_coast",
-          "sierra_leone_land"
+          "sierra_leone"
         ],
         "menu": {
           "group": "countries",
@@ -1134,6 +1130,7 @@
       ],
       "config": {
         "name": "package.east_asia_name",
+        "groups": {"practice": "menu.group_east_asia_practice", "review": "menu.group_east_asia_review"},
         "maps": [
           {
             "id": "east_asia",
@@ -1143,8 +1140,7 @@
           {
             "id": "east_asia_regions",
             "file": "east_asia",
-            "scope": "all",
-            "card": "east_asia"
+            "scope": "all"
           }
         ],
         "menu": {
@@ -1179,6 +1175,31 @@
           "name": "package.guianas_name"
         }
       }
+    },
+    {
+      "id": "sierra-leone-physical",
+      "icon_wide": "art/wide/sierra-leone-physical.svg",
+      "title": "package.sierra_leone_physical",
+      "description": "package.sierra_leone_physical_about",
+      "files": [
+        "pics/sierra-leone-physical.svg",
+        "maps/sierra_leone/flag.svg",
+        "maps/sierra_leone_coast/*",
+        "maps/sierra_leone_land/*"
+      ],
+      "config": {
+        "name": "package.sierra_leone_physical_name",
+        "maps": [
+          "sierra_leone_coast",
+          "sierra_leone_land"
+        ],
+        "menu": {
+          "group": "physical_countries",
+          "heading": "menu.continent_africa",
+          "picture": "maps/sierra_leone/flag.svg",
+          "name": "package.sierra_leone_name"
+        }
+      }
     }
   ],
   "pages": {
@@ -1196,6 +1217,10 @@
         },
         {
           "id": "countries",
+          "count": false
+        },
+        {
+          "id": "physical_countries",
           "count": false
         }
       ],

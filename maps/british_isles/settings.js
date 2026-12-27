@@ -24,6 +24,7 @@
   zoom_levels: 4,
   pass_accuracy: { regions: 80, capitals: 0, flags: 0 },
   skip: true,
+  group: 'review', required: ['regions'],   // (its one map: Learn for each game, and its main game finishes the set; docs/GUIDE.md)
   modes: { practice: true, regions: true, capitals: true, flags: true },
   mode_labels: { regions: 'mode.nations_islands' },
   in_game: [

@@ -16,6 +16,7 @@
   zoom_levels: 5,
   pass_accuracy: { regions: 80, capitals: 0, flags: 0 },
   skip: true,
+  group: 'review', required: ['regions'],   // (its one map: Learn for each game, and its main game finishes the set; docs/GUIDE.md)
   modes: { practice: true, regions: true, capitals: true, flags: false },
   regions: {
     'Auvergne-Rhône-Alpes': {
