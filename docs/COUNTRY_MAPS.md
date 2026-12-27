@@ -10,9 +10,9 @@ map shows them together with the neighbours that shape their region: North Korea
 every game: from Taiwan and the Ryukyu Islands in the south-west to the four South Kuril Islands in the north-east, with
 the Ogasawara Islands in their real place (no boxes).
 
-One menu card, five buttons: **Learn, Countries, Flags, Regions, Major cities**. Two maps make it (one shapes file,
-`maps/east_asia/`): the countries map (`east_asia`) and the regions map (`east_asia_regions`, joined to its card by
-`"card"`).
+Two maps from one shapes file (`maps/east_asia/`), each with its own card: **Practice**, the countries map (`east_asia`:
+Countries, and Flags under "More"), and **Final review**, the regions map (`east_asia_regions`: Regions, and Major cities
+under "More"). Only Regions finishes the set: 80% in it.
 
 ### Countries
 Japan, South Korea, North Korea, Taiwan, China, and Russia, with Flags for all six. The four South Kuril Islands are

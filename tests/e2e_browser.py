@@ -45,12 +45,14 @@ PACKAGES = {
               ["Monde : pays de l'ONU", "Monde : tous les pays, territoires et îles"]),
     "physical-world": (["Continents", "Tectonic plates", "Oceans", "Seas and coasts", "Rivers and lakes", "Mountains and landforms",
                         "Deserts, forests, and biomes", "Lines on the globe"], ["Continents", "Plaques tectoniques"]),
-    "sierra-leone": (["Sierra Leone: districts", "Sierra Leone: coast, rivers, and lakes", "Sierra Leone: land and mountains"],
-                     ["Sierra Leone : districts", "Sierra Leone : côte, rivières et lacs"]),
+    "sierra-leone": (["Sierra Leone: districts"], ["Sierra Leone : districts", "Sierra Leone : districts"]),
+    "sierra-leone-physical": (["Sierra Leone: coast, rivers, and lakes", "Sierra Leone: land and mountains"],
+                              ["Sierra Leone : côte, rivières et lacs", "Sierra Leone : relief et montagnes"]),
     "us": (["United States"], ["États-Unis", "États-Unis"]),
     "british-isles": (["British Isles"], ["Îles Britanniques", "Îles Britanniques"]),
     "france": (["France"], ["France", "France"]),
-    "east-asia": (["Japan, Korea, and Taiwan"], ["Japon, Corée et Taïwan", "Japon, Corée et Taïwan"]),
+    "east-asia": (["Japan, Korea, and Taiwan: countries", "Japan, Korea, and Taiwan: regions"],
+                  ["Japon, Corée et Taïwan : pays", "Japon, Corée et Taïwan : régions"]),
     "guianas": (["The Guianas"], ["Les Guyanes", "Les Guyanes"]),
 }
 # The title of each package's map menu (its short name), in English and French.
@@ -58,7 +60,8 @@ TITLES = {"europe": ("European countries", "Pays d'Europe"), "asia": ("Asian cou
           "north-america": ("North American countries", "Pays d'Amérique du Nord"), "south-america": ("South American countries", "Pays d'Amérique du Sud"),
           "world": ("World countries", "Pays du monde"), "physical-world": ("Physical world", "Monde physique"), "sierra-leone": ("Sierra Leone", "Sierra Leone"), "us": ("United States", "États-Unis"),
           "british-isles": ("British Isles", "Îles Britanniques"), "france": ("France", "France"),
-          "east-asia": ("Japan, Korea, and Taiwan", "Japon, Corée et Taïwan"), "guianas": ("The Guianas", "Les Guyanes")}
+          "east-asia": ("Japan, Korea, and Taiwan", "Japon, Corée et Taïwan"), "guianas": ("The Guianas", "Les Guyanes"),
+          "sierra-leone-physical": ("Physical Sierra Leone", "Sierra Leone physique")}
 # The Europe maps: how many places each asks about, the box set by hand (if any), and the cut-out boxes it has.
 EUROPE_MAPS = [(8, [-25, 53.5, 32.5, 71.5], ["svalbard"]), (6, [-11, 41.2, 10, 61], []), (8, None, []),
                (11, [-20.5, 34, 45, 47.5], ["azores"]), (8, None, []), (9, [19, 38, 59, 70.5], []),
@@ -152,7 +155,7 @@ def check(browser, package, shots):
             check_oceania(game)
         if package == "south-america":
             check_claimed(game)
-        if package == "sierra-leone":
+        if package == "sierra-leone-physical":
             check_coast(game, page, shots)
         if package == "world":
             check_world_other(game, page, shots)
@@ -466,22 +469,24 @@ def skip_to(game, name, tries=80):
 
 
 def check_east_asia(game):
-    """Japan, Korea, and Taiwan: one card holds both maps' buttons. Countries: six, the South Kurils part of Russia.
-    Regions: a region of Honshu clicked for Honshu is not a mistake, but Honshu's outline clicked for one of its
-    regions is. Major cities: the four national capitals have a star."""
-    card = game.locator("#menu .mapCard")
-    assert card.count() == 1
-    labels = [t.strip() for t in card.locator(".modeBtn b").all_inner_texts()]
-    assert labels == ["Apprendre", "Pays", "Drapeaux", "Régions", "Grandes villes"], labels     # (in French by now)
-    card.locator(".modeBtn").nth(1).click()                                           # Countries
+    """Japan, Korea, and Taiwan: two cards, Countries (practice) and Regions (the final review, which finishes the set).
+    Countries: six, the South Kurils part of Russia. Regions: a region of Honshu clicked for Honshu is not a mistake, but
+    Honshu's outline clicked for one of its regions is. Major cities: the four national capitals have a star."""
+    cards = game.locator("#menu .mapCard")
+    assert cards.count() == 2
+    assert game.locator("#menu .mapGroup h3").all_inner_texts() == ["Entraînement", "Révision finale"]   # (in French by now)
+    assert game.locator("#menu .cardFlag").count() == 2                                 # the set's flag on each card
+    assert [t.strip() for t in cards.nth(1).locator(".optional .modeBtn b").all_inner_texts()] == ["Grandes villes"]
+    assert cards.nth(1).locator(".need").count() == 1 and cards.nth(0).locator(".need").count() == 0   # only Regions finishes it
+    open_game(game, cards.nth(0), "regions")                                        # Countries
     game.locator("#prompt:not(:empty)").wait_for()
     assert game.locator("#total").inner_text() == "6"
     assert game.locator('#mapBox .region[data-name="Northern Territories/South Kurils"]').count() == 0   # merged into Russia
     assert game.locator("#prompt .native").count() == 1                               # every country has its own name too
     game.locator("#backBtn").click()
-    card.first.wait_for()
+    cards.first.wait_for()
 
-    card.locator(".modeBtn").nth(3).click()                                           # Regions
+    open_game(game, cards.nth(1), "regions")                                        # Regions
     game.locator("#prompt:not(:empty)").wait_for()
     assert game.locator("#total").inner_text() == "26"
     assert game.locator('#mapBox .chainhit[data-name="Honshu"]').count() >= 1
@@ -497,23 +502,32 @@ def check_east_asia(game):
     assert game.locator("#found").inner_text() == "1"
     assert game.locator('#mapBox .region.wrong, #mapBox .chain.wrong').count() >= 1
     game.locator("#backBtn").click()
-    card.first.wait_for()
+    cards.first.wait_for()
 
-    card.locator(".modeBtn").nth(4).click()                                           # Major cities
+    open_game(game, cards.nth(1), "capitals")                                       # Major cities
     game.locator("#prompt:not(:empty)").wait_for()
     assert game.locator("#total").inner_text() == "25"
     assert game.locator("#mapBox .cap.national").count() == 4
     assert game.locator("#mapBox .cap.national .star").count() == 4
     game.locator("#backBtn").click()
-    card.first.wait_for()
+    cards.first.wait_for()
 
 
 def check_guianas(game):
-    """The Guianas: five places, and a Languages mode that asks for a language."""
+    """The Guianas: one card with no group heading, its flag, Guianas (which finishes the set) and "More": Capitals,
+    Flags, and Languages. Learn's Languages page writes each place's language on it; the game asks for a language."""
     card = game.locator("#menu .mapCard")
-    labels = [t.strip() for t in card.locator(".modeBtn b").all_inner_texts()]
-    assert labels == ["Apprendre", "Guyanes", "Capitales", "Drapeaux", "Langues"], labels
-    card.locator(".modeBtn").nth(4).click()                                           # Languages
+    assert card.count() == 1 and game.locator("#menu .mapGroup h3").count() == 0
+    assert game.locator("#menu .optionalLabel").inner_text() == "Plus"
+    assert game.locator(".finish").inner_text().strip().endswith("Atteignez 80 % dans Guyanes.")
+    assert [t.strip() for t in card.locator(".optional .modeBtn b").all_inner_texts()] == ["Capitales", "Drapeaux", "Langues"]
+    assert card.locator('.modeBtn[data-mode="languages"] svg').count() == 1          # its speech bubble
+    card.locator('.modeBtn[data-mode="languages"]').click()                         # not played yet: its Learn page
+    game.locator('#views [data-learn="languages"][aria-pressed="true"]').wait_for()
+    labels = game.locator("#mapBox .llang text").evaluate_all("ts => ts.map(t => t.textContent)")
+    assert sorted(labels) == ["anglais", "espagnol", "français", "néerlandais", "portugais"], labels
+    assert "Beaucoup d'autres langues" in game.locator("#prompt").inner_text()
+    game.locator("#playBtn").click()
     game.locator("#prompt:not(:empty)").wait_for()
     assert game.locator("#total").inner_text() == "5"
     text = game.locator("#prompt").inner_text()
@@ -757,10 +771,13 @@ def check_coast(game, page, shots):
     """Sierra Leone's coast, rivers, and lakes: estuaries and a bay, rivers, and lakes (water), shores, islands, and capes
     (circles); and its land and mountains: regions, ranges, and peaks (circles)."""
     cards = game.locator(".mapCard")
-    assert [cards.nth(i).locator("img").count() > 0 for i in range(3)] == [True, False, False]   # only the districts have the flag
-    card = game.locator(".mapCard").nth(1)
-    card.locator(".modeBtn").nth(0).click()                                                  # Learn
+    assert cards.locator(".cardFlag").count() == 2                                           # Sierra Leone's flag on both
+    assert cards.locator(".need").count() == 2                                               # both maps finish the set
+    assert game.locator(".finish").inner_text().strip().endswith("sur chaque carte.")        # (in French by now)
+    card = game.locator(".mapCard").nth(0)
+    open_game(game, card, "practice")                                                        # Learn
     game.locator("#mapBox svg").wait_for()
+    assert game.locator("#views").is_hidden()                                               # (one game: no page buttons)
     assert game.locator("#mapBox .region.water:not(.inactive)").count() == 18              # 4 estuaries, 10 rivers, 4 lakes
     assert game.locator("#mapBox .region.river:not(.inactive)").count() == 10
     assert game.locator("#mapBox .region.river[data-name='Meli River']").count() == 1     # the border rivers
@@ -775,15 +792,14 @@ def check_coast(game, page, shots):
     game.locator("#infoClose").click()
     if shots:
         page.screenshot(path=os.path.join(shots, "sierra-leone-coast.png"))
-    game.locator("#backBtn").click()
-    card.locator(".modeBtn").nth(1).click()                                                  # Regions
+    game.locator("#playBtn").click()                                                         # Places
     game.locator("#prompt:not(:empty)").wait_for()
     assert game.locator("#total").inner_text() == "32"
     game.locator("#backBtn").click()
     game.locator("#menu .mapCard").first.wait_for()
     # the land and mountains map: 4 regions, 9 ranges, 3 peaks (circles)
-    card = game.locator(".mapCard").nth(2)
-    card.locator(".modeBtn").nth(0).click()                                                  # Learn
+    card = game.locator(".mapCard").nth(1)
+    open_game(game, card, "practice")                                                        # Learn
     game.locator("#mapBox svg").wait_for()
     assert game.locator("#mapBox .mk").count() == 3
     for name, tone in [("Coastal swamps", "coast"), ("Interior plateau", "plateau"), ("Loma Mountains", "mountains"),
@@ -798,8 +814,7 @@ def check_coast(game, page, shots):
     game.locator("#infoClose").click()
     if shots:
         page.screenshot(path=os.path.join(shots, "sierra-leone-land.png"))
-    game.locator("#backBtn").click()
-    card.locator(".modeBtn").nth(1).click()                                                  # Regions
+    game.locator("#playBtn").click()                                                         # Places
     game.locator("#prompt:not(:empty)").wait_for()
     assert game.locator("#total").inner_text() == "16"
     game.locator("#backBtn").click()
@@ -821,11 +836,11 @@ def check_drafts(context):
             game.locator(".eg-options-button").click()
             game.locator(".eg-card label[lang=%s]" % code).click()
             game.locator(".eg-card .eg-primary").click()
-            game.locator(".mapCard h3", has_text=first).wait_for()
+            game.locator(".mapCard h4", has_text=first).wait_for()
             if code.startswith("pt"):       # pt-BR: only what Brazil writes differently ("Encontre"), the rest from pt
                 # (the same map name in both: wait for the words that differ, as the page before was in pt)
                 game.locator(".mapCard", has_text="Encontre os 18" if code == "pt-BR" else "Encontra os 18").first.wait_for()
-            game.locator(".mapCard:has(.modes) .modeBtn").nth(1).click()
+            game.locator('.mapCard .modeBtn[data-mode="regions"]').first.click()          # (its Learn page, not played yet)
             game.locator("#backBtn:has-text('%s')" % back).wait_for()
             page.close()
     finally:
@@ -843,8 +858,10 @@ def check_tries_and_label(browser, errors):
         page = phone.new_page()
         testing.watch(page, errors)
         game = open_local(page, base)
-        game.locator(".mapCard").first.locator(".modeBtn").nth(1).evaluate("b => b.click()")   # Sierra Leone, Regions
-        game.locator("#prompt:not(:empty)").wait_for()
+        game.locator('.mapCard .modeBtn[data-mode="regions"]').first.evaluate("b => b.click()")   # Sierra Leone, Districts:
+        game.locator("#playBtn").evaluate("b => b.click()")                                     # its Learn page, then Play
+        game.locator("#row1:not(.learning)").wait_for(state="attached")
+        game.locator("#prompt:not(:empty)").wait_for(state="attached")
         frame = page.frames[1]
         asked = lambda: frame.locator("#prompt").inner_text()
         def click(name, x=None):
@@ -892,7 +909,7 @@ def check_keyboard(browser, errors, shots):
         page = context.new_page()
         testing.watch(page, errors)
         game = open_local(page, base)
-        game.locator(".mapCard").first.locator(".modeBtn").nth(1).click()          # Sierra Leone, Regions
+        open_game(game, game.locator(".mapCard").first, "regions")                 # Sierra Leone, Districts
         game.locator("#prompt:not(:empty)").wait_for()
         frame = page.frames[1]
         assert frame.evaluate("document.activeElement.id") == "mapBox"
@@ -954,15 +971,17 @@ def check_keyboard(browser, errors, shots):
         focused = lambda: frame.evaluate("(document.activeElement.getAttribute('data-map') || '') + ':' + (document.activeElement.getAttribute('data-mode') || '')")
         here = focused()
         assert here.endswith(":regions"), here
-        page.keyboard.press("ArrowRight")
+        page.keyboard.press("ArrowDown")                                           # Districts' big button, then Capitals under it
         assert focused() == here.split(":")[0] + ":capitals", focused()
-        page.keyboard.press("ArrowLeft")                                           # (Sierra Leone is the set's only map)
+        page.keyboard.press("ArrowUp")                                             # (Sierra Leone is the set's only map)
         assert focused() == here, focused()
+        page.keyboard.press("End")
+        assert focused().endswith(":capitals"), focused()
         page.keyboard.press("Home")
-        assert focused().endswith(":practice"), focused()
+        assert focused() == here, focused()
         rows = testing.check_keys_list(page, where=frame, keys=("?",))             # on the menu: its keys, then the map's
         assert rows[0] == ("On the menu", None) and ("On a map", None) in rows, rows
-        assert focused().endswith(":practice"), focused()
+        assert focused() == here, focused()
         context.close()
     finally:
         server.shutdown()
@@ -993,10 +1012,14 @@ def check_site(browser, shots):
         assert names[1:] == ["Asian countries", "African countries", "Oceanian countries", "North American countries",
                              "South American countries", "World countries",
                              "Physical world", "British Isles", "France", "Japan, Korea, and Taiwan", "Sierra Leone",
-                             "United States", "The Guianas"], names                    # (the country maps by continent)
-        # The kit's menu (menu/menu.js): three cards, from pages.menu.groups in edugame.json
+                             "United States", "The Guianas", "Sierra Leone"], names    # (the country maps by continent; then physical)
+        # The kit's menu (menu/menu.js): four cards, from pages.menu.groups in edugame.json
         world_card, physical, countries = page.locator(MENU_WORLD), page.locator(MENU_PHYSICAL), page.locator(MENU_COUNTRIES)
-        assert page.locator("#egMenuCards > .eg-menu-card").count() == 3
+        assert page.locator("#egMenuCards > .eg-menu-card").count() == 4
+        physical_countries = page.locator("#egMenuCards > .eg-menu-card").nth(3)               # Physical country maps
+        assert physical_countries.locator("h2").inner_text() == "Physical country maps"
+        assert [t.strip() for t in physical_countries.locator(".eg-menu-heading").all_inner_texts()] == ["Africa"]
+        assert physical_countries.locator(".eg-menu-picture img").count() == 1 and physical_countries.locator(".eg-menu-done").count() == 0
         assert world_card.locator("h2").inner_text() == "Countries of the world"
         assert countries.locator("h2").inner_text() == "Country maps"
         assert physical.locator("h2").inner_text() == "Physical geography"
@@ -1030,9 +1053,10 @@ def check_site(browser, shots):
         sierra_leone.click()                                              # Sierra Leone: Singe Maps' own map menu
         page.locator("#menu .mapCard").first.wait_for()
         assert page.locator(".eg-menu-link").inner_text().endswith("Sets of maps")
-        page.locator("#menu .mapCard").first.locator(".modeBtn").nth(2).click()   # Capitals: every round counts
-        page.wait_for_function("document.querySelectorAll('#game [data-c]').length > 0")
-        assert page.evaluate(PLAY_ROUND) > 0, "the round didn't finish"
+        page.locator('#menu .mapCard .modeBtn[data-mode="regions"]').first.click()   # Districts, which finishes the set:
+        page.locator("#playBtn").click()                                  # its Learn page, then the game
+        page.locator("#row1:not(.learning)").wait_for(state="attached")
+        page.evaluate(PLAY_RIGHT)                                         # every answer right
         page.locator("#results:not(.hidden)").wait_for()
         page.wait_for_timeout(500)                                        # the save is written
 

@@ -4,10 +4,12 @@
   "blurb": "Temukan negara Jepang, Semenanjung Korea, dan Taiwan beserta tetangganya, lalu wilayah dan kota terbesarnya",
   "variants": {
     "east_asia": {
-      "name": "Jepang, Korea, dan Taiwan"
+      "name": "Jepang, Korea, dan Taiwan: negara",
+      "blurb": "Temukan Jepang, kedua Korea, Taiwan, dan tetangganya"
     },
     "east_asia_regions": {
-      "name": "Jepang, Korea, dan Taiwan: wilayah"
+      "name": "Jepang, Korea, dan Taiwan: wilayah",
+      "blurb": "Temukan 26 wilayah, lalu kota terbesar masing-masing"
     }
   },
   "regions": {

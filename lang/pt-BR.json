@@ -69,5 +69,11 @@
   "feedback.within": "{place} faz parte de {group}. Clique no contorno tracejado em volta de todo {group}.",
   "menu.continent_oceania": "Oceania",
   "menu.finish_how": "Chegue a {pct}% em {mode} na revisão final.",
-  "menu.finished_how": "Você chegou a {pct}% em {mode} na revisão final."
+  "menu.finished_how": "Você chegou a {pct}% em {mode} na revisão final.",
+  "menu.finish_how_one": "Chegue a {pct}% em {mode}.",
+  "menu.finished_how_one": "Você chegou a {pct}% em {mode}.",
+  "menu.finish_how_each": "Chegue a {pct}% em {mode} em cada mapa.",
+  "menu.finished_how_each": "Você chegou a {pct}% em {mode} em cada mapa.",
+  "menu.group_east_asia_practice_about": "Os seis países e suas bandeiras, para você se preparar para as regiões.",
+  "prompt.practice_languages": "Aprender: a principal língua oficial de cada lugar. Muitas outras línguas também são faladas."
 }

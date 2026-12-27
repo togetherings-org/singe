@@ -51,6 +51,9 @@ const SETS = {
     "Bolivia": YELLOW, "Paraguay": ORANGE, "Venezuela": YELLOW, "Uruguay": GREEN } },
   "sierra-leone": { map: "sierra_leone", colours: { "Kailahun": GREEN, "Koinadugu": YELLOW, "Bo": ORANGE,
     "Port Loko": GREEN } },
+  // water: another map with the same coordinates whose rivers and lakes are drawn over the places (a physical map's)
+  "sierra-leone-physical": { map: "sierra_leone_land", water: "sierra_leone_coast", colours: { "Coastal swamps": YELLOW,
+    "Loma Mountains": GREEN, "Sierra Leone Peninsula Mountains": ORANGE, "Kangari Hills": ORANGE, "Gori Hills": GREEN } },
   "us": { map: "us", colours: { "Montana": GREEN, "Utah": YELLOW, "Missouri": ORANGE, "Georgia": GREEN,
     "New York": YELLOW } },
   "british-isles": { map: "british_isles", view: [-12, 49.6, 4, 60.9], colours: { "Scotland": GREEN,
@@ -260,7 +263,17 @@ function mapOf(id) {
   if (missing.length) throw new Error(id + ": not on this map: " + missing.join(", "));
   const line = (w, c) => `stroke="${c}" stroke-width="${+(w * FINE).toFixed(2)}" stroke-linejoin="round"`;
   return `<g transform="scale(${+(1 / FINE).toFixed(6)})"><path fill="${OFF}" ${line(width, "#a8a8a8")} d="${grey.join("")}"/>` +
-    `<g ${line(width, "#1b1b1b")}>${together(mine)}</g></g>`;
+    `<g ${line(width, "#1b1b1b")}>${together(mine)}</g>${set.water ? waterOf(set.water, at, line) : ""}</g>`;
+}
+// The rivers (lines: their paths are open, so the "z" that closes a shape is taken off) and lakes of a physical map.
+function waterOf(map, at, line) {
+  const rivers = [], lakes = [];
+  shapes[map].regions.forEach(r => {
+    if (r.kind === "river" && !r.off) { const d = pathOf(rings(r.d), at.place); if (d) rivers.push(d.replace(/z/g, "")); }
+    if (r.kind === "lake") { const d = pathOf(rings(r.d), at.place); if (d) lakes.push(d); }
+  });
+  return `<path fill="none" ${line(0.9, "#2f72b4")} stroke-linecap="round" d="${rivers.join("")}"/>` +
+    `<path fill="#1c4f86" ${line(0.35, "#ffffff")} d="${lakes.join("")}"/>`;
 }
 
 // ---------- a set with no entry in SETS ----------

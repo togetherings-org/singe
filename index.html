@@ -183,6 +183,10 @@
   .mini .in, .mini circle { fill: #fbbf24; stroke: #0f2942; stroke-width: .8; vector-effect: non-scaling-stroke; } .mini.met .in, .mini.met circle { fill: var(--good); }
   html[data-theme="dark"] .mini path { fill: #3d6285; } html[data-theme="dark"] .mini .in { fill: #fbbf24; } html[data-theme="dark"] .mini.met .in { fill: var(--good); }
   .mini ~ .gameBox, .mini ~ .optional { clear: both; }
+  .cardFlag { float: right; max-width: 96px; max-height: 64px; width: auto; height: auto; margin: 2px 0 6px 14px;
+              border: 1px solid var(--eg-edge); }
+  html[dir="rtl"] .cardFlag { float: left; margin: 2px 14px 6px 0; }
+  .cardFlag ~ .gameBox, .cardFlag ~ .optional { clear: both; }
   /* A game's box: its button, and the small Learn button beside it, or under it where there isn't room */
   .gameBox { display: flex; flex-wrap: wrap; align-items: center; background: var(--eg-plain); border: 2px solid var(--eg-edge); border-radius: 12px; }
   .gameBox .modeBtn { flex: 1000 1 6rem; min-width: 0; align-self: stretch; justify-content: center; border: 0; border-radius: 10px; background: none; line-height: 1.35; }
@@ -482,6 +486,10 @@
 
   /* Learn's Flags page: the flags on the map (js/game.js, placeFlags). A flag that isn't on its place has a line to it. */
   .lflag { cursor: pointer; }
+  .llang { cursor: pointer; }
+  .llang rect { fill: var(--eg-card); stroke: var(--eg-edge); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .llang text { fill: var(--eg-ink); font-family: var(--eg-body-font); font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+  .llang:hover rect, .llang.hover rect { stroke-width: 3; }
   .lflag rect { fill: transparent; stroke: #000; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
   .lflag.hover rect, .lflag.kbd rect { display: inline !important; stroke: var(--line); stroke-width: 4; }
   /* The line from a moved circle or flag to its place's real spot */

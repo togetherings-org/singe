@@ -11,10 +11,12 @@
   "credit": "Boundaries: Natural Earth 5.1.2 (public domain, naturalearthdata.com); Yanbian and Changbai from geoBoundaries (PDDL), Kaesong from geoBoundaries (CC BY 3.0 IGO, WFP and OCHA), both at geoboundaries.org. Flags: Wikipedia (public domain).",
   "variants": {
     "east_asia": {
-      "name": "Japan, Korea, and Taiwan"
+      "name": "Japan, Korea, and Taiwan: countries",
+      "blurb": "Find Japan, the two Koreas, Taiwan, and their neighbours"
     },
     "east_asia_regions": {
-      "name": "Japan, Korea, and Taiwan: regions"
+      "name": "Japan, Korea, and Taiwan: regions",
+      "blurb": "Find the 26 regions, then the biggest city of each"
     }
   },
   "regions": {

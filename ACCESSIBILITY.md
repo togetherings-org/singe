@@ -17,7 +17,7 @@ we'd like to fix it.
 
 ## What Singe Maps does
 
-- **Keyboard:** a map on screen has the keyboard: Tab and Shift+Tab move through the places, the arrow keys go to the nearest place in that direction, Shift and the arrows move the map, and Enter chooses. Every key is in How to play, with keys chosen for other keyboard layouts too. In Learn, 1, 2, and 3 change page (Countries, Capitals, Flags) and P (or J) plays the game. On the menu, 1 to 9 open the map with that number.
+- **Keyboard:** a map on screen has the keyboard: Tab and Shift+Tab move through the places, the arrow keys go to the nearest place in that direction, Shift and the arrows move the map, and Enter chooses. Every key is in How to play, with keys chosen for other keyboard layouts too. In Learn, the number keys change page (1 Countries, 2 Capitals, 3 Flags; on the Guianas, 4 Languages) and P (or J) plays the game. On the menu, 1 to 9 open the map with that number.
 - **Screen readers:** the map is a labelled application area, so keys reach it; right and wrong answers are read out (`EduGame.say`), the highlighted place is described without giving the answer away, and flag questions are asked in words too. On the menu, each map is a named group, so its buttons ("Countries") are read with the map's name.
 - **Dark colours of its own:** the sea, land, borders, panels, rivers, lakes, and every map's places have their own
   dark colours, not inverted light ones.

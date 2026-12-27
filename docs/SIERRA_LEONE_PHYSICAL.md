@@ -1,6 +1,8 @@
 # Sierra Leone's physical maps: how they were drawn, and why the places have their names
 
-This page covers two maps in the Sierra Leone package:
+This page covers the two maps of the Physical Sierra Leone package (`sierra-leone-physical`, the first set under "Physical
+country maps" on the website's menu; the districts are a set of their own, `sierra-leone`). Both are needed to finish it:
+80% in Places on each.
 
 - **Land and mountains:** the land regions, the mountain ranges, and the highest peaks.
 - **Coast, rivers, and lakes:** the estuaries and bays, the shores, islands, and capes, the rivers, and the lakes.

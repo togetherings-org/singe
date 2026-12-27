@@ -31,6 +31,7 @@
   zoom_levels: 4,
   skip: true,
   pass_accuracy: { regions: 80, capitals: 0, flags: 0, languages: 0 },
+  group: 'review', required: ['regions'],   // (its one map: Learn for each game, and its main game finishes the set; docs/GUIDE.md)
   modes: { practice: true, regions: true, capitals: true, flags: true, languages: true },
   mode_labels: { regions: 'mode.guianas' },
   in_game: ['Guayana (Venezuela)', 'Guyana', 'Suriname', 'French Guiana', 'Amapá (Brazil)'],

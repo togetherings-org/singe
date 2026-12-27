@@ -42,15 +42,18 @@
   chains: true,
   variants: {
     east_asia: {
-      name: 'Japan, Korea, and Taiwan',
-      modes: { practice: false, regions: true, capitals: false, flags: true },
+      name: 'Japan, Korea, and Taiwan: countries',
+      blurb: 'Find Japan, the two Koreas, Taiwan, and their neighbours',
+      group: 'practice',
+      modes: { practice: true, regions: true, capitals: false, flags: true },
       mode_labels: { regions: 'mode.countries' },
       pass_accuracy: { regions: 80, flags: 0 },
       in_game: ['Japan', 'South Korea', 'North Korea', 'Taiwan', 'China', 'Russia']
     },
     east_asia_regions: {
       name: 'Japan, Korea, and Taiwan: regions',
-      card: 'east_asia',
+      blurb: 'Find the 26 regions, then the biggest city of each',
+      group: 'review', required: ['regions'],   // (only Regions finishes the set)
       modes: { practice: true, regions: true, capitals: true, flags: false },
       mode_labels: { capitals: 'mode.major_cities' },
       pass_accuracy: { regions: 80, capitals: 0 },

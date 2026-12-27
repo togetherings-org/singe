@@ -262,7 +262,10 @@ lang/pt.json,package.south_america_name,South American countries,Países da Amé
 lang/pt.json,package.south_america_about,"South America's countries by region (the Caribbean coast, Amazonia, and the Southern Cone), the whole continent, and every country and territory.","Os países da América do Sul por região (a costa das Caraíbas, a Amazónia e o Cone Sul), todo o continente e cada país e território.",,
 lang/pt.json,package.sierra_leone,Singe Maps: Sierra Leone,Mapas Singe: Serra Leoa,,
 lang/pt.json,package.sierra_leone_name,Sierra Leone,Serra Leoa,,
-lang/pt.json,package.sierra_leone_about,"Sierra Leone's 18 districts, its coast, rivers, and lakes, and its land and mountains.","Os 18 distritos da Serra Leoa, a sua costa, rios e lagos, e o seu relevo e montanhas.",,
+lang/pt.json,package.sierra_leone_about,Sierra Leone's 18 districts and their capitals.,Os 18 distritos da Serra Leoa e as suas capitais.,,
+lang/pt.json,package.sierra_leone_physical,Singe Maps: Physical Sierra Leone,Mapas Singe: Serra Leoa física,,
+lang/pt.json,package.sierra_leone_physical_name,Physical Sierra Leone,Serra Leoa física,,
+lang/pt.json,package.sierra_leone_physical_about,"Sierra Leone's coast, rivers, and lakes, and its land and mountains.","A costa, os rios e os lagos da Serra Leoa, e o seu relevo e montanhas.",,
 lang/pt.json,package.us,Singe Maps: United States,Mapas Singe: Estados Unidos,,
 lang/pt.json,package.us_name,United States,Estados Unidos,,
 lang/pt.json,package.us_about,"The 50 states, D.C. and 5 territories.","Os 50 estados, D.C. e 5 territórios.",,
@@ -274,6 +277,7 @@ lang/pt.json,package.france_name,France,França,,
 lang/pt.json,package.france_about,"The 18 regions of France, overseas regions included.","As 18 regiões de França, incluindo as ultramarinas.",,
 lang/pt.json,menu.world_heading,Countries of the world,Países do mundo,,"On the website only: the heading of the first card of the menu, which lists the sets of the continents' and the World's countries."
 lang/pt.json,menu.countries_heading,Country maps,Mapas de países,,"On the website only: the heading of the third card of the menu, which lists the maps of single countries (each card has its own ""x of y done"")."
+lang/pt.json,menu.physical_countries_heading,Physical country maps,Mapas físicos de países,,"On the website only: the heading of the fourth card of the menu, which lists the physical maps of single countries (rivers, coasts, land, and mountains)."
 lang/pt.json,menu.physical_heading,Physical geography,Geografia física,,"On the website only: the heading of the second card of the menu, which lists the physical maps (the globe maps of the land and the water)."
 lang/pt.json,kit.menu,Sets of maps,Coleções de mapas,,"On the website only: the link at the start of the header back to the page listing the sets of maps (the kit's word, ""Menu"" by default). Not the game's own map menu."
 lang/pt.json,kit.get_code_link,Singe Maps' code,,,
@@ -365,12 +369,21 @@ lang/pt.json,menu.group_review_about,All the parts together.,Todas as partes jun
 lang/pt.json,menu.group_extra,Extra,Extra,,
 lang/pt.json,menu.group_extra_about,More to explore after the final review.,Mais para explorar depois da revisão final.,,
 lang/pt.json,menu.needed,Needed to finish,Necessário para terminar,,On the final review's main button: this game finishes the set.
-lang/pt.json,menu.optional,Optional,Opcional,,Beside the Capitals and Flags buttons: they don't count towards finishing.
+lang/pt.json,menu.optional,More,Mais,,"Beside the Capitals and Flags buttons (more games on the same map): they don't count towards finishing. Short, and not ""Extra"", which is a group of maps."
 lang/pt.json,menu.sources,Where these maps come from,De onde vêm estes mapas,,At the bottom of the menu: opens the list of the maps' sources.
 lang/pt.json,keys.k_views,"1, 2, 3","1, 2, 3",,
 lang/pt.json,keys.t_views,In Learn: show another of its pages,Em Aprender: mostrar outra das suas páginas,,"Learn has a page for each game: Countries, Capitals, and Flags."
 lang/pt.json,keys.k_play,P,P ou J,,
 lang/pt.json,keys.t_play,In Learn: play the game,Em Aprender: jogar,,
+lang/pt.json,menu.finish_how_one,Reach {pct}% in {mode}.,Chega a {pct}% em {mode}.,,"In ""To finish this set"", for a set of one map (a country's): no final review to name. _each: a set where every map is needed, in the same game (Sierra Leone: physical)."
+lang/pt.json,menu.finished_how_one,You reached {pct}% in {mode}.,Chegaste a {pct}% em {mode}.,,
+lang/pt.json,menu.finish_how_each,Reach {pct}% in {mode} on each map.,Chega a {pct}% em {mode} em cada mapa.,,
+lang/pt.json,menu.finished_how_each,You reached {pct}% in {mode} on each map.,Chegaste a {pct}% em {mode} em cada mapa.,,
+lang/pt.json,menu.group_east_asia_practice,Practice,Prática,,"Japan, Korea, and Taiwan's menu: its two groups (headings, and a line under each), in place of the continents' words."
+lang/pt.json,menu.group_east_asia_practice_about,"The six countries and their flags, to get ready for the regions.","Os seis países e as suas bandeiras, para te preparares para as regiões.",,
+lang/pt.json,menu.group_east_asia_review,Final review,Revisão final,,
+lang/pt.json,menu.group_east_asia_review_about,The 26 regions and their biggest cities.,As 26 regiões e as suas maiores cidades.,,
+lang/pt.json,prompt.practice_languages,Learn: each place's main official language. Many other languages are spoken too.,Aprender: a principal língua oficial de cada lugar. Também se falam muitas outras línguas.,,"Learn's Languages page (the Guianas), where each place's language is written on it."
 lang/pt.json,_names [Singe],Singe,,,"Agreed name (Game): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/pt.json,_names [Studies in Geography],Studies in Geography,,,"Agreed name (Game): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/pt.json,_names [Sierra Leone],Sierra Leone,Serra Leoa,,"Agreed name (Places): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
@@ -794,8 +807,10 @@ maps/continents/lang/pt.json,models [15] [add],New: Madagascar,Novo: Madagáscar
 maps/east_asia/lang/pt.json,name,"Japan, Korea, and Taiwan","Japão, Coreia e Taiwan",,
 maps/east_asia/lang/pt.json,blurb,"Find the countries of Japan, the Korean Peninsula, and Taiwan, and their neighbours, then their regions and biggest cities","Encontre os países do Japão, da península da Coreia e de Taiwan e seus vizinhos, e depois suas regiões e maiores cidades",,
 maps/east_asia/lang/pt.json,credit,"Boundaries: Natural Earth 5.1.2 (public domain, naturalearthdata.com); Yanbian and Changbai from geoBoundaries (PDDL), Kaesong from geoBoundaries (CC BY 3.0 IGO, WFP and OCHA), both at geoboundaries.org. Flags: Wikipedia (public domain).",,,Where the map's data comes from. Names of organizations stay as they are.
-maps/east_asia/lang/pt.json,variants [east_asia] [name],"Japan, Korea, and Taiwan","Japão, Coreia e Taiwan",,
+maps/east_asia/lang/pt.json,variants [east_asia] [name],"Japan, Korea, and Taiwan: countries","Japão, Coreia e Taiwan: países",,
+maps/east_asia/lang/pt.json,variants [east_asia] [blurb],"Find Japan, the two Koreas, Taiwan, and their neighbours","Encontra o Japão, as duas Coreias, Taiwan e os seus vizinhos",,
 maps/east_asia/lang/pt.json,variants [east_asia_regions] [name],"Japan, Korea, and Taiwan: regions","Japão, Coreia e Taiwan: regiões",,
+maps/east_asia/lang/pt.json,variants [east_asia_regions] [blurb],"Find the 26 regions, then the biggest city of each",Encontra as 26 regiões e depois a maior cidade de cada uma,,
 maps/east_asia/lang/pt.json,regions [Japan] [name],Japan,Japão,,A blank name or capital is the same as in English: fill it in only if your language writes it another way. A blank note shows in English in the game.
 maps/east_asia/lang/pt.json,regions [Japan] [info],"An island country of four main islands (Honshu, Hokkaido, Kyushu, and Shikoku) and thousands of smaller ones. Its capital is Tokyo. Japan claims the southern Kuril Islands, which it calls the Northern Territories and which Russia has held since 1945, and the Liancourt Rocks (Takeshima), held by South Korea.",,,A blank name or capital is the same as in English: fill it in only if your language writes it another way. A blank note shows in English in the game.
 maps/east_asia/lang/pt.json,regions [South Korea] [name],South Korea,Coreia do Sul,,A blank name or capital is the same as in English: fill it in only if your language writes it another way. A blank note shows in English in the game.
